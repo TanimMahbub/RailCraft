@@ -4,7 +4,8 @@ import './element.js';
 import { railcraft, type RailOptions } from './index.js';
 
 const start = () =>
-  document.querySelectorAll<HTMLElement>('[data-railcraft]').forEach((el) => {
+  // A <rail-craft> has started itself by now, with its own attributes.
+  document.querySelectorAll<HTMLElement>('[data-railcraft]:not(rail-craft)').forEach((el) => {
     const { railcraft: theme, railHide, railDelay, railCursor, railArrows } = el.dataset;
     railcraft(el, {
       theme,

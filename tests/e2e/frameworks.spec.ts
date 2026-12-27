@@ -47,3 +47,16 @@ test('the Vue directive and the Svelte action work too', async ({ page }) => {
     await expect(bars).toHaveAttribute('theme', 'glass');
   }
 });
+
+test('the script tag also brings the <rail-craft> element, with all its options', async ({ page }) => {
+  await page.goto('frameworks/script.html');
+  const bars = page.locator('#tag > rail-bars');
+  await expect(bars).toHaveCount(1);
+  await expect(bars).toHaveAttribute('theme', 'glass');
+  await expect(bars).toHaveAttribute('hide', 'leave');
+  await expect(bars).toHaveAttribute('arrows', 'bold');
+  const handle = bars.locator('[axis=y] rail-handle');
+  const before = (await handle.boundingBox())!;
+  await page.locator('#tag').evaluate((el) => (el.scrollTop = 350));
+  await expect.poll(async () => (await handle.boundingBox())!.y).toBeGreaterThan(before.y + 50);
+});
