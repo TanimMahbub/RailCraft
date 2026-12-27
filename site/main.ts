@@ -7,6 +7,9 @@ import { setup } from './setup';
 
 type Icon = keyof typeof icons;
 
+/** The page has some forty scrollbars. They start one by one, so it answers to touch and clicks in between. */
+const soon = (work: () => void) => setTimeout(work);
+
 // The landscape
 const land = $('panorama');
 land.innerHTML = panorama();
@@ -39,11 +42,13 @@ const samples = Object.fromEntries(themes.map((theme) => [theme, cards.querySele
 for (const theme of themes) {
   const card = cards.querySelector(`.is-${theme}`)!;
   const area = card.querySelector<HTMLElement>('.panel')!;
-  rail(area, { theme, arrows: true });
-  // Some themes only show what they do once they are on the way.
-  if (['glass', 'zipper', 'aurora', 'trail', 'steel'].includes(theme)) {
-    area.scrollTop = (area.scrollHeight - area.clientHeight) * 0.4;
-  }
+  soon(() => {
+    rail(area, { theme, arrows: true });
+    // Some themes only show what they do once they are on the way.
+    if (['glass', 'zipper', 'aurora', 'trail', 'steel'].includes(theme)) {
+      area.scrollTop = (area.scrollHeight - area.clientHeight) * 0.4;
+    }
+  });
   card.querySelector('button')!.addEventListener('click', () => use(theme));
 }
 
@@ -142,7 +147,7 @@ form.addEventListener('reset', () => {
   touched.clear();
   setTimeout(play);
 });
-play();
+soon(play);
 
 // Behaviour: a list that grows
 const messages = [
@@ -164,7 +169,7 @@ const say = () => {
   grow.append(p);
 };
 for (let i = 0; i < 6; i++) say();
-rail(grow, { theme: 'dots' });
+soon(() => rail(grow, { theme: 'dots' }));
 $('more').addEventListener('click', () => {
   say();
   grow.scrollTo({ top: grow.scrollHeight, behavior: calm ? 'instant' : 'smooth' });
@@ -174,7 +179,7 @@ $('less').addEventListener('click', () => all('p', grow).at(-1)?.remove());
 // Behaviour: dark mode
 const mode = $('mode');
 mode.innerHTML = samples.trail;
-rail(mode, { theme: 'inset' });
+soon(() => rail(mode, { theme: 'inset' }));
 $('night').addEventListener('click', ({ currentTarget }) => {
   const on = mode.classList.toggle('dark');
   (currentTarget as HTMLElement).setAttribute('aria-pressed', `${on}`);
@@ -212,11 +217,11 @@ const board: [string, string[]][] = [
 $('board').innerHTML = `<div>${board
   .map(
     ([title, items]) =>
-      `<section><h4>${title}</h4><ul tabindex="0" aria-label="${title}">${items.map((item) => `<li>${item}</li>`).join('')}</ul></section>`,
+      `<section><strong>${title}</strong><ul tabindex="0" aria-label="${title}">${items.map((item) => `<li>${item}</li>`).join('')}</ul></section>`,
   )
   .join('')}</div>`;
-rail($('board'), { theme: 'line' });
-all('ul', $('board')).forEach((list) => rail(list, { theme: 'line' }));
+soon(() => rail($('board'), { theme: 'line' }));
+all('ul', $('board')).forEach((list) => soon(() => rail(list, { theme: 'line' })));
 
 // Setup
 const tabs = $('tabs');
@@ -245,5 +250,7 @@ tabList.forEach((tab, i) => {
     if (move) open((i + move + tabList.length) % tabList.length, true);
   });
 });
-open(0);
-rail(tabs, { theme: 'hairline', hide: 'leave' });
+soon(() => {
+  open(0);
+  rail(tabs, { theme: 'hairline', hide: 'leave' });
+});

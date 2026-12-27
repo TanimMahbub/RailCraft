@@ -60,7 +60,7 @@ const cards = (sizes: Record<string, number>) =>
   panels
     .map(
       ({ theme, note, html }) => `<article class="card is-${theme}">
-        <div class="panel ${theme}" role="group" tabindex="0" aria-label="${theme} theme sample">${html}</div>
+        <div class="panel ${theme}" data-railcraft="${theme}" role="group" tabindex="0" aria-label="${theme} theme sample">${html}</div>
         <div class="plate"><h3>${theme}</h3><p>${note}. <small>${theme === 'line' ? 'Built in' : `${sizes[theme]} bytes`}</small></p>
         <button class="btn small lamp" type="button" data-theme="${theme}">Try it</button></div>
       </article>`,
@@ -72,7 +72,7 @@ const tryIt = () => {
   const names = ['glass', 'railway', 'zipper', 'neon', 'aurora', 'ruler', 'trail', 'bead'];
   const { html } = panels.find(({ theme }) => theme === names[0])!;
   return `<div class="card try" id="try">
-          <div class="panel ${names[0]}" role="group" tabindex="0" aria-label="Live sample">${html}</div>
+          <div class="panel ${names[0]}" data-railcraft="${names[0]}" role="group" tabindex="0" aria-label="Live sample">${html}</div>
           <fieldset>
             <legend>Pick a theme, the code below follows</legend>
             <div class="segments">${names

@@ -1,8 +1,14 @@
 # RailCraft
 
-A custom way to have the scrollbar. 14 themes, about 2.7 KB of JavaScript, no dependencies.
+Beautiful custom scrollbars for any website. 14 themes, about 2.7 KB of JavaScript, no dependencies.
+
+[![Fourteen scrollbars side by side: a train on its track, frosted glass, a neon tube, a zipper, a ruler and more](https://railcraft.tanimmahbub.com/themes.jpg)](https://railcraft.tanimmahbub.com/)
 
 **[See the themes and try the playground](https://railcraft.tanimmahbub.com/)**
+
+Guides: [React](https://railcraft.tanimmahbub.com/react/), [Vue](https://railcraft.tanimmahbub.com/vue/),
+[Angular](https://railcraft.tanimmahbub.com/angular/), [Svelte](https://railcraft.tanimmahbub.com/svelte/),
+[Solid](https://railcraft.tanimmahbub.com/solid/), [WordPress](https://railcraft.tanimmahbub.com/wordpress/)
 
 - The browser still does the scrolling. Wheel, touch, keyboard, find in page and scroll snapping work as before.
 - The browser also moves the handle, with scroll-driven animations, so it stays smooth on a busy page.
@@ -38,7 +44,7 @@ railcraft(document.body); // the scrollbar of the whole page
 <div data-railcraft="glass" data-rail-hide="leave" style="height: 300px; overflow: auto">…</div>
 ```
 
-This also covers WordPress, Laravel, Rails, Django and anything else that prints HTML. For content that arrives later,
+This also covers [WordPress](https://railcraft.tanimmahbub.com/wordpress/), Laravel, Rails, Django and anything else that prints HTML. For content that arrives later,
 call `railcraft(element)`, or use the tag below, which starts by itself.
 
 ### HTML tag
@@ -219,6 +225,7 @@ npm run build:site   # dist/ and site-dist/
 npm test             # server rendering and theme rules
 npm run test:e2e     # real browsers, after build:site and `npx playwright install`
 npm run size         # fails if a file grows too big
+npm run share        # draws the link previews and the banners for posts
 npm run format       # one code style for every file
 ```
 
