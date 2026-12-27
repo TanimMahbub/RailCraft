@@ -26,6 +26,11 @@ export interface RailOptions {
   hide?: 'never' | 'scroll' | 'leave';
   /** How long it stays after the last scroll, in milliseconds. Default: `900`. */
   delay?: number;
+  /**
+   * The mouse pointer over the scrollbar. Default: `'arrow'`, like the browser's own scrollbar.
+   * `'hand'` is the pointing hand. `'grab'` is an open hand on the handle that closes while you drag.
+   */
+  cursor?: 'arrow' | 'hand' | 'grab';
 }
 
 export interface Rail {
@@ -238,6 +243,7 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
         box.setAttribute(FLAG, theme);
         bars.setAttribute('theme', theme);
         bars.setAttribute('hide', next.hide || 'never');
+        bars.setAttribute('cursor', next.cursor || 'arrow');
       }
       settle();
     },

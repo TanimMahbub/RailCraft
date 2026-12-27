@@ -14,15 +14,15 @@ import { railcraft, type RailOptions } from './index.js';
 /** Gives the element behind `ref` a RailCraft scrollbar: `<div ref={ref}>`. */
 export function useRailCraft<T extends HTMLElement>(
   ref: RefObject<T | null>,
-  { theme, hide, delay }: RailOptions = {},
+  { theme, hide, delay, cursor }: RailOptions = {},
 ): void {
   useEffect(() => {
     const el = ref.current;
     if (el) return () => railcraft(el).destroy();
   }, [ref]);
   useEffect(() => {
-    if (ref.current) railcraft(ref.current, { theme, hide, delay });
-  }, [ref, theme, hide, delay]);
+    if (ref.current) railcraft(ref.current, { theme, hide, delay, cursor });
+  }, [ref, theme, hide, delay, cursor]);
 }
 
 export interface RailCraftProps extends RailOptions, Omit<HTMLAttributes<HTMLElement>, 'hidden'> {
@@ -33,11 +33,11 @@ export interface RailCraftProps extends RailOptions, Omit<HTMLAttributes<HTMLEle
 
 /** A scrolling box with a RailCraft scrollbar. Extra props go to the element. */
 export const RailCraft = /* @__PURE__ */ forwardRef<HTMLElement, RailCraftProps>(function RailCraft(
-  { as = 'div', theme, hide, delay, ...props },
+  { as = 'div', theme, hide, delay, cursor, ...props },
   outer,
 ) {
   const ref = useRef<HTMLElement | null>(null);
-  useRailCraft(ref, { theme, hide, delay });
+  useRailCraft(ref, { theme, hide, delay, cursor });
   const setRef = useCallback(
     (node: HTMLElement | null) => {
       ref.current = node;

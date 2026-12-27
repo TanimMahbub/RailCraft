@@ -111,11 +111,16 @@ To change options later, pass a function: `ref={rail(() => ({ theme: theme() }))
 
 ## Options
 
-| Option  | Values                         | Starts as | What it does                                                                |
-| ------- | ------------------------------ | --------- | --------------------------------------------------------------------------- |
-| `theme` | any theme name                 | `'line'`  | How it looks                                                                |
-| `hide`  | `'never'`, `'scroll'`, `'leave'` | `'never'` | Fades out after scrolling, or when the pointer leaves the box               |
-| `delay` | milliseconds                   | `900`     | How long it stays after the last scroll                                     |
+| Option   | Values                           | Starts as | What it does                                                  |
+| -------- | -------------------------------- | --------- | ------------------------------------------------------------- |
+| `theme`  | any theme name                   | `'line'`  | How it looks                                                  |
+| `hide`   | `'never'`, `'scroll'`, `'leave'` | `'never'` | Fades out after scrolling, or when the pointer leaves the box |
+| `delay`  | milliseconds                     | `900`     | How long it stays after the last scroll                       |
+| `cursor` | `'arrow'`, `'hand'`, `'grab'`    | `'arrow'` | The mouse pointer over the scrollbar                          |
+
+With `'grab'`, the handle shows an open hand that closes while you drag, and the empty track shows a pointing hand.
+In HTML, write `data-rail-cursor="grab"`, or `cursor="grab"` on the `<rail-craft>` tag. In Angular, write
+`railCursor="grab"`.
 
 `rail.update(options)` replaces the options. `rail.destroy()` brings the native scrollbar back.
 

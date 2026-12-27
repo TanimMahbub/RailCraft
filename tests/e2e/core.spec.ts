@@ -239,6 +239,34 @@ test('hide: leave shows the bar while the pointer is over the area', async ({ pa
   await expect(track).toHaveCSS('opacity', '0');
 });
 
+test('cursor: an arrow, a hand, or a hand that grabs', async ({ page }) => {
+  // The box has a cursor of its own. The bar must not take it over.
+  await mount(page, TALL.replace('id="area"', 'id="area" style="cursor: help"'));
+  const track = page.locator('#area rail-track[axis=y]');
+  const handle = track.locator('rail-handle');
+  const cursors = async () => [
+    await track.evaluate((el) => getComputedStyle(el).cursor),
+    await handle.evaluate((el) => getComputedStyle(el).cursor),
+  ];
+  const use = (cursor?: 'arrow' | 'hand' | 'grab') =>
+    page.evaluate((cursor) => void window.railcraft('#area', { cursor }), cursor);
+
+  expect(await cursors()).toEqual(['default', 'default']);
+  await use('hand');
+  expect(await cursors()).toEqual(['pointer', 'pointer']);
+  await use('grab');
+  expect(await cursors()).toEqual(['pointer', 'grab']);
+
+  const box = (await handle.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + 10);
+  await page.mouse.down();
+  expect(await cursors()).toEqual(['grabbing', 'grabbing']);
+  await page.mouse.up();
+  expect(await cursors()).toEqual(['pointer', 'grab']);
+  await use();
+  expect(await cursors()).toEqual(['default', 'default']);
+});
+
 test('nested areas each get their own bar, and the inner one does not stretch the outer', async ({ page }) => {
   await mount(page, `<div id="outer" class="area" style="height: 250px">${TALL}<p>after</p></div>`);
   await page.evaluate(() => void window.railcraft('#outer'));

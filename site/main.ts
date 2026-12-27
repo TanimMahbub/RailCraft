@@ -18,6 +18,8 @@ type Icon = keyof typeof icons;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const all = <T extends HTMLElement>(selector: string, from: ParentNode = document) => [...from.querySelectorAll<T>(selector)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Every scrollbar on this page can be grabbed. */
+const rail = (el: HTMLElement, options?: RailOptions) => railcraft(el, { cursor: 'grab', ...options });
 const icon = (name: Icon) => `<i>${icons[name]}</i>`;
 
 // Icons, numbers and drawings that belong to the text in index.html
@@ -31,12 +33,12 @@ all('[data-ridge]').forEach((el) => {
 $('town').innerHTML = town('#04151c');
 
 // The page's own scrollbar
-const pageRail = railcraft(document.body);
+rail(document.body);
 
 // The landscape
 const land = $('panorama');
 land.innerHTML = panorama();
-railcraft(land, { theme: 'express' });
+rail(land, { theme: 'express' });
 land.addEventListener('pointerdown', () => $('hint').classList.add('done'), { once: true });
 
 if (!calm) {
@@ -80,7 +82,7 @@ for (const { theme, note, html } of panels) {
     <button class="btn small lamp" type="button" data-theme="${theme}" aria-label="Try ${theme} on this page"></button></div>`;
   cards.append(card);
   const area = card.querySelector<HTMLElement>('.panel')!;
-  railcraft(area, { theme });
+  rail(area, { theme });
   // Some themes only show what they do once they are on the way.
   if (['glass', 'zipper', 'aurora', 'trail', 'steel'].includes(theme)) {
     area.scrollTop = (area.scrollHeight - area.clientHeight) * 0.4;
@@ -89,7 +91,7 @@ for (const { theme, note, html } of panels) {
 }
 
 function use(theme: string) {
-  pageRail.update({ theme });
+  rail(document.body, { theme });
   all('button', cards).forEach((button) => {
     const on = button.dataset.theme === theme;
     button.setAttribute('aria-pressed', `${on}`);
@@ -121,7 +123,7 @@ function showCode(host: HTMLElement, blocks: string[]) {
     .join('');
   all('.block', host).forEach((block, i) => {
     block.querySelector('button')!.dataset.copy = blocks[i];
-    railcraft(block.querySelector('pre')!, { theme: 'hairline' });
+    rail(block.querySelector('pre')!, { theme: 'hairline' });
   });
 }
 
@@ -199,7 +201,7 @@ function play() {
   sheet.classList.toggle('wide', field('wide').checked);
   $('stage').classList.toggle('dark', field('dark').checked);
 
-  const options: RailOptions = { theme: value('theme'), hide: value('hide') as RailOptions['hide'] };
+  const options: RailOptions = { theme: value('theme'), hide: value('hide') as RailOptions['hide'], cursor: value('cursor') as RailOptions['cursor'] };
   railcraft(sheet, options);
 
   // Until a slider is moved, it shows what the theme uses.
@@ -213,7 +215,9 @@ function play() {
   $('o-theme').textContent = options.theme!;
   $('o-color').textContent = value('color') || 'from the theme';
 
-  const given = [`theme: '${options.theme}'`, ...(options.hide === 'never' ? [] : [`hide: '${options.hide}'`])];
+  const given = [`theme: '${options.theme}'`];
+  if (options.hide !== 'never') given.push(`hide: '${options.hide}'`);
+  if (options.cursor !== 'arrow') given.push(`cursor: '${options.cursor}'`);
   const js = `railcraft('.panel', { ${given.join(', ')} });`;
   const rules = css.map(([name, set]) => `  ${name}: ${set};`).join('\n');
   showCode($('play-code'), css.length ? [js, `.panel {\n${rules}\n}`] : [js]);
@@ -248,7 +252,7 @@ const say = () => {
   grow.append(p);
 };
 for (let i = 0; i < 6; i++) say();
-railcraft(grow, { theme: 'dots' });
+rail(grow, { theme: 'dots' });
 $('more').addEventListener('click', () => {
   say();
   grow.scrollTo({ top: grow.scrollHeight, behavior: calm ? 'instant' : 'smooth' });
@@ -258,7 +262,7 @@ $('less').addEventListener('click', () => all('p', grow).at(-1)?.remove());
 // Behaviour: dark mode
 const mode = $('mode');
 mode.innerHTML = panels.find(({ theme }) => theme === 'trail')!.html;
-railcraft(mode, { theme: 'inset' });
+rail(mode, { theme: 'inset' });
 $('night').addEventListener('click', ({ currentTarget }) => {
   const on = mode.classList.toggle('dark');
   (currentTarget as HTMLElement).setAttribute('aria-pressed', `${on}`);
@@ -273,8 +277,8 @@ const board: [string, string[]][] = [
 $('board').innerHTML = `<div>${board
   .map(([title, items]) => `<section><h4>${title}</h4><ul tabindex="0" aria-label="${title}">${items.map((item) => `<li>${item}</li>`).join('')}</ul></section>`)
   .join('')}</div>`;
-railcraft($('board'), { theme: 'line' });
-all('ul', $('board')).forEach((list) => railcraft(list, { theme: 'line' }));
+rail($('board'), { theme: 'line' });
+all('ul', $('board')).forEach((list) => rail(list, { theme: 'line' }));
 
 // Setup
 const tabs = $('tabs');
@@ -301,4 +305,4 @@ tabList.forEach((tab, i) => {
   });
 });
 open(0);
-railcraft(tabs, { theme: 'hairline', hide: 'leave' });
+rail(tabs, { theme: 'hairline', hide: 'leave' });
