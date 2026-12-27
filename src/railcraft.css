@@ -106,6 +106,7 @@ rail-view {
   overflow: clip;
 }
 
+/* The transform hint keeps the rail on whole screen pixels, so it grows evenly on both sides. */
 rail-track {
   --_along: to bottom;
   --_across: to right;
@@ -119,6 +120,7 @@ rail-track {
   cursor: default;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
+  will-change: transform;
 }
 
 rail-bars[rtl] rail-track {
