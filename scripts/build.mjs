@@ -1,12 +1,16 @@
 // Builds everything that goes to npm into dist/.
 import { execFile } from 'node:child_process';
 import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { browserslistToTargets, transform } from 'lightningcss';
 import { build } from 'vite';
 
 const run = promisify(execFile);
 const targets = browserslistToTargets(['chrome 111', 'safari 16.4', 'firefox 113']);
+// Angular's compiler, started with Node itself. Windows cannot start `npx` from a script.
+const angular = new URL(import.meta.resolve('@angular/compiler-cli/package.json'));
+const ngc = fileURLToPath(new URL(JSON.parse(await readFile(angular, 'utf8')).bin.ngc, angular));
 const external = ['react', 'vue', 'solid-js', '@angular/core', './index.js'];
 
 await rm('dist', { recursive: true, force: true });
@@ -52,7 +56,7 @@ await Promise.all([
   bundle('global', 'iife', 'railcraft.global.js', true),
   // Angular's own compiler writes the format that Angular apps expect from a library.
   // The same run writes the type definitions of every entry.
-  run('npx', ['ngc', '-p', 'tsconfig.build.json']),
+  run(process.execPath, [ngc, '-p', 'tsconfig.build.json']),
   minifyCss('src/railcraft.css', 'dist/railcraft.css'),
   Promise.all(themes.map((file) => minifyCss(`src/themes/${file}`, `dist/themes/${file}`))).then(
     (all) => writeFile('dist/themes/all.css', all.join('')),

@@ -10,7 +10,8 @@ const dist = `${root}dist/`;
 /** Gzipped sizes of the real build, so the numbers on the page are never typed by hand. */
 function sizes(): Record<string, number> {
   // A fresh clone has no dist/ yet, and without it the page has no numbers to show.
-  if (!existsSync(`${dist}themes/all.css`)) {
+  // angular.js is written last, so a build that stopped halfway is done again.
+  if (!existsSync(`${dist}angular.js`)) {
     execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: root, stdio: 'inherit' });
   }
   const size = (file: string) => gzipSync(readFileSync(dist + file), { level: 9 }).length;
