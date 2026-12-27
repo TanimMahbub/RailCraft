@@ -31,6 +31,11 @@ export interface RailOptions {
    * `'hand'` is the pointing hand. `'grab'` is an open hand on the handle that closes while you drag.
    */
   cursor?: 'arrow' | 'hand' | 'grab';
+  /**
+   * Arrow buttons at both ends. Default: `false`. `true` draws the ones that belong to the theme,
+   * a name picks the shape yourself. A click scrolls one step, holding it keeps scrolling.
+   */
+  arrows?: boolean | '' | 'chevron' | 'arrow' | 'bold' | 'triangle';
 }
 
 export interface Rail {
@@ -45,6 +50,11 @@ export interface Rail {
 const FLAG = 'data-railcraft';
 const FIX = 'data-railcraft-fix';
 const GRAB = 'data-railcraft-grab';
+
+/** What an arrow does: pixels for a click, milliseconds until it counts as held, then pixels per millisecond. */
+const STEP = 60;
+const HOLD = 350;
+const SPEED = 0.8;
 
 /** The running scrollbars, with the element each one sits in. */
 const rails = new WeakMap<Element, { rail: Rail; host: Element }>();
@@ -94,6 +104,11 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
     const position = y ? 'scrollTop' : 'scrollLeft';
     const track = add(view, 'rail-track');
     const handle = add(track, 'rail-handle');
+    const ends = ['start', 'end'].map((end) => {
+      const arrow = document.createElement('rail-arrow');
+      arrow.setAttribute('to', end);
+      return arrow;
+    });
     let animations: Animation[] = [];
     let travel = 0;
     let state = '';
@@ -133,8 +148,47 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
       'pointerdown',
       (down) => {
         if (down.button) return;
-        const point = (event: PointerEvent) => (y ? event.clientY : event.clientX);
         const edge = y ? 'top' : 'left';
+        const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        const drag = new AbortController();
+        const moves = { signal: drag.signal };
+        const release = (done: () => void) =>
+          track.addEventListener(
+            'lostpointercapture',
+            () => {
+              drag.abort();
+              box.removeAttribute(GRAB);
+              done();
+            },
+            moves,
+          );
+        track.setPointerCapture(down.pointerId);
+
+        const end = ends.indexOf(down.target as HTMLElement);
+        if (end >= 0) {
+          const sign = (end ? 1 : -1) * (rtl && !y ? -1 : 1);
+          const move = (by: number, behavior: ScrollBehavior) => el.scrollBy({ [edge]: sign * by, behavior });
+          let last = down.timeStamp + HOLD;
+          let turn = 0;
+          const run = (now: number) => {
+            if (now > last) {
+              box.setAttribute(GRAB, '');
+              move((now - last) * SPEED, 'instant');
+              last = now;
+            }
+            if (track.isConnected) turn = requestAnimationFrame(run);
+          };
+          ends[end].setAttribute('press', '');
+          move(STEP, smooth);
+          run(0);
+          release(() => {
+            cancelAnimationFrame(turn);
+            ends[end].removeAttribute('press');
+          });
+          return;
+        }
+
+        const point = (event: PointerEvent) => (y ? event.clientY : event.clientX);
         const length = y ? 'height' : 'width';
         const from = handle.getBoundingClientRect();
         // Grab the handle where it was pressed. A press on the track centres the handle there.
@@ -145,30 +199,17 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
           const at = Math.min(1, Math.max(0, part));
           el.scrollTo({ [y ? 'top' : 'left']: (rtl && !y ? at - 1 : at) * range(), behavior });
         };
-        const drag = new AbortController();
-        const moves = { signal: drag.signal };
 
-        track.setPointerCapture(down.pointerId);
         track.setAttribute('drag', '');
         box.setAttribute(GRAB, '');
-        if (down.target !== handle) {
-          go(down, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
-        }
+        if (down.target !== handle) go(down, smooth);
         track.addEventListener('pointermove', (event) => go(event, 'instant'), moves);
-        track.addEventListener(
-          'lostpointercapture',
-          () => {
-            drag.abort();
-            track.removeAttribute('drag');
-            box.removeAttribute(GRAB);
-          },
-          moves,
-        );
+        release(() => track.removeAttribute('drag'));
       },
       { signal },
     );
 
-    return { track, handle, fit, place };
+    return { track, handle, ends, fit, place };
   };
 
   const axes = [axis(true), axis(false)];
@@ -241,6 +282,12 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
         bars.setAttribute('theme', theme);
         bars.setAttribute('hide', next.hide || 'never');
         bars.setAttribute('cursor', next.cursor || 'arrow');
+        // HTML attributes bring text, so "true" and "false" count too.
+        const arrows = `${next.arrows ?? false}`.replace('true', '');
+        const none = arrows === 'false';
+        if (none) bars.removeAttribute('arrows');
+        else bars.setAttribute('arrows', arrows);
+        axes.forEach(({ track, ends }) => ends.forEach((arrow) => (none ? arrow.remove() : track.append(arrow))));
       }
       settle();
     },

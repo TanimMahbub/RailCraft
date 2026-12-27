@@ -20,3 +20,24 @@ rail-bars[theme='dots'] rail-track::before {
 rail-bars[theme='dots'] rail-handle::before {
   background: linear-gradient(var(--_color), var(--_color)) Canvas;
 }
+
+/* Dots again, five of them. */
+rail-bars[theme='dots'][arrows=''] {
+  --_glyph: 13px;
+}
+
+rail-bars[theme='dots'][arrows=''] rail-arrow {
+  --_dot: var(--_ink) 1.2px, transparent 1.8px;
+  --_shape: none;
+}
+
+rail-bars[theme='dots'][arrows=''] rail-arrow:is(:hover, [press]) {
+  --_ink: var(--_ink-on);
+}
+
+rail-bars[theme='dots'][arrows=''] rail-arrow::after {
+  background:
+    radial-gradient(circle at 50% 24%, var(--_dot)), radial-gradient(circle at 31% 47%, var(--_dot)),
+    radial-gradient(circle at 69% 47%, var(--_dot)), radial-gradient(circle at 12% 70%, var(--_dot)),
+    radial-gradient(circle at 88% 70%, var(--_dot));
+}

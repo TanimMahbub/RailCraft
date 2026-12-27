@@ -9,6 +9,9 @@ rail-bars[theme='railway'] {
   --_train: var(--rail-color, #c4262e);
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 24%, transparent));
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 34%, transparent));
+  --_glyph: 8px;
+  --_ink: var(--rail-arrow-color, #fff);
+  --_ink-on: var(--_ink);
 }
 
 /* Two rails on top of the sleepers. */
@@ -48,4 +51,12 @@ rail-bars[theme='railway'] rail-handle::before {
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.22),
     0 1px 5px rgb(0 0 0 / 0.4);
+}
+
+/* A round signal at each end of the line. */
+rail-bars[theme='railway'] rail-arrow::before {
+  content: '';
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--_train) 74%, #fff 80% 88%, var(--_train) 94%);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
 }

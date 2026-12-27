@@ -5,6 +5,10 @@ rail-bars[theme='steel'] {
   --_min: var(--rail-min, 44px);
   --_radius: var(--rail-radius, 4px);
   --_steel: var(--rail-color, #b9c0c9);
+  --_glyph: 8px;
+  --_ink: var(--rail-arrow-color, rgb(0 0 0 / 0.65));
+  --_ink-on: var(--rail-arrow-color, #000);
+  --_shape: var(--_triangle);
 }
 
 rail-bars[theme='steel'] rail-track::before {
@@ -14,7 +18,7 @@ rail-bars[theme='steel'] rail-track::before {
     0 0 0 1px rgb(255 255 255 / 0.1);
 }
 
-rail-bars[theme='steel'] rail-handle::before {
+rail-bars[theme='steel'] :is(rail-handle, rail-arrow)::before {
   inset-inline: 1px;
   inset-block-end: calc(var(--_gap) + 1px);
   block-size: calc(var(--_size) - 2px);
@@ -51,4 +55,9 @@ rail-bars[theme='steel'] rail-handle::after {
 
 rail-bars[theme='steel'] rail-track:is(:hover, [drag]) rail-handle::before {
   filter: brightness(1.08);
+}
+
+rail-bars[theme='steel'] rail-arrow::before {
+  content: '';
+  inline-size: calc(var(--_size) - 2px);
 }

@@ -44,7 +44,8 @@ rail-craft {
 rail-bars,
 rail-view,
 rail-track,
-rail-handle {
+rail-handle,
+rail-arrow {
   all: unset;
   display: block;
   box-sizing: border-box;
@@ -64,6 +65,16 @@ rail-bars {
   --_groove: var(--rail-track, transparent);
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 10%, transparent));
   --_hit: max(var(--_wide) + 2 * var(--_gap), 14px);
+  --_ends: 0px;
+  --_end: max(20px, var(--_size) + 6px);
+  --_glyph: 10px;
+  --_ink: var(--rail-arrow-color, var(--_color));
+  --_ink-on: var(--rail-arrow-color, var(--_color-on));
+  --_chevron: polygon(50% 18%, 100% 66%, 85% 82%, 50% 48%, 15% 82%, 0 66%);
+  --_arrow: polygon(50% 0, 95% 45%, 82% 58%, 59% 35%, 59% 100%, 41% 100%, 41% 35%, 18% 58%, 5% 45%);
+  --_bold: polygon(50% 0, 100% 52%, 70% 52%, 70% 100%, 30% 100%, 30% 52%, 0 52%);
+  --_triangle: polygon(50% 15%, 100% 85%, 0 85%);
+  --_shape: var(--_chevron);
 
   top: 0;
   inset-inline-start: 0;
@@ -87,6 +98,7 @@ rail-view {
   width: var(--_w, 100%);
   height: var(--_h, 100%);
   margin: 0 -1px -1px 0;
+  overflow: clip;
 }
 
 rail-track {
@@ -95,7 +107,7 @@ rail-track {
 
   writing-mode: vertical-lr;
   direction: ltr;
-  inset-inline: var(--_inset);
+  inset-inline: calc(var(--_inset) + var(--_ends));
   inset-block-end: 0;
   block-size: var(--_hit);
   pointer-events: auto;
@@ -113,18 +125,20 @@ rail-bars[rtl] rail-track {
 rail-bars rail-track[axis='x'] {
   --_along: to right;
   --_across: to bottom;
+  --_turn: -90deg;
 
   writing-mode: horizontal-tb;
 }
 
 rail-bars[rtl] rail-track[axis='x'] {
   --_along: to left;
+  --_turn: 90deg;
 
   direction: rtl;
 }
 
 rail-bars[both] rail-track {
-  inset-inline-end: var(--_hit);
+  inset-inline-end: calc(var(--_hit) + var(--_ends));
 }
 
 rail-track[hidden] {
@@ -159,6 +173,72 @@ rail-handle::before {
   background: var(--_color);
 }
 
+/*
+ * Arrows. They sit just outside the track, one at each end.
+ * ::after is the arrow itself, ::before is free for a theme to put a button behind it.
+ */
+rail-bars[arrows] {
+  --_ends: var(--rail-arrow-size, var(--_end));
+}
+
+rail-bars[arrows='chevron'] rail-track {
+  --_shape: var(--_chevron);
+}
+
+rail-bars[arrows='arrow'] rail-track {
+  --_shape: var(--_arrow);
+}
+
+rail-bars[arrows='bold'] rail-track {
+  --_shape: var(--_bold);
+}
+
+rail-bars[arrows='triangle'] rail-track {
+  --_shape: var(--_triangle);
+}
+
+rail-arrow {
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--_ends));
+  inline-size: var(--_ends);
+}
+
+rail-arrow[to='end'] {
+  --_flip: 180deg;
+
+  inset-inline-start: 100%;
+}
+
+rail-arrow::before,
+rail-arrow::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--_gap);
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  margin-inline: auto;
+  border-radius: var(--_radius);
+}
+
+rail-arrow::after {
+  content: '';
+  inset-block-end: max(1px, var(--_gap) + (var(--_size) - var(--_glyph)) / 2);
+  inline-size: var(--_glyph);
+  block-size: var(--_glyph);
+  border-radius: 0;
+  background: var(--_ink);
+  clip-path: var(--_shape);
+  rotate: calc(var(--_turn, 0deg) + var(--_flip, 0deg));
+}
+
+rail-arrow:is(:hover, [press])::after {
+  background: var(--_ink-on);
+}
+
+rail-arrow[press]::after {
+  scale: 0.8;
+}
+
 /* The mouse pointer. With "grab", the empty track keeps the pointing hand, because a click there jumps. */
 rail-bars:is([cursor='hand'], [cursor='grab']) rail-track {
   cursor: pointer;
@@ -186,6 +266,13 @@ rail-bars[hide='scroll']:not([on]) rail-track:not(:hover, [drag]),
 
   rail-bars[hide]:not([on]) rail-track:not(:hover, [drag]) {
     transition-duration: 0.4s;
+  }
+
+  rail-arrow::after {
+    transition:
+      inset 0.18s,
+      scale 0.1s,
+      background-color 0.18s;
   }
 
   rail-track::before,

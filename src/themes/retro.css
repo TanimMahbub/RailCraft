@@ -8,17 +8,36 @@ rail-bars[theme='retro'] {
   --_min: var(--rail-min, 24px);
   --_hit: calc(var(--_size) + 2 * var(--_gap));
   --_face: var(--rail-color, #c3c3c3);
+  --_end: var(--_size);
+  --_glyph: 8px;
+  --_ink: var(--rail-arrow-color, #0a0a0a);
+  --_ink-on: var(--_ink);
+  --_shape: var(--_triangle);
 }
 
 rail-bars[theme='retro'] rail-track::before {
   background: repeating-conic-gradient(var(--_face) 0 25%, #fff 0 50%) 0 0 / 2px 2px;
 }
 
-rail-bars[theme='retro'] rail-handle::before {
+rail-bars[theme='retro'] :is(rail-handle, rail-arrow)::before {
   background: var(--_face);
   box-shadow:
     inset -1px -1px #0a0a0a,
     inset 1px 1px #dfdfdf,
     inset -2px -2px #808080,
     inset 2px 2px #fff;
+}
+
+rail-bars[theme='retro'] rail-arrow::before {
+  content: '';
+}
+
+/* Pushed in. */
+rail-bars[theme='retro'] rail-arrow[press]::before {
+  box-shadow: inset 0 0 0 1px #808080;
+}
+
+rail-bars[theme='retro'] rail-arrow[press]::after {
+  scale: 1;
+  translate: 1px 1px;
 }

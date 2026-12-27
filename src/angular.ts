@@ -14,6 +14,7 @@ export class RailCraft implements OnChanges, OnDestroy {
   @Input() railHide?: RailOptions['hide'];
   @Input() railDelay?: number;
   @Input() railCursor?: RailOptions['cursor'];
+  @Input() railArrows?: RailOptions['arrows'];
 
   readonly #el: HTMLElement = inject(ElementRef).nativeElement;
   #live = false;
@@ -27,6 +28,7 @@ export class RailCraft implements OnChanges, OnDestroy {
       hide: this.railHide,
       delay: this.railDelay,
       cursor: this.railCursor,
+      arrows: this.railArrows,
     });
   }
 

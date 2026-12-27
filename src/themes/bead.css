@@ -27,3 +27,27 @@ rail-bars[theme='bead'] rail-handle::before {
 rail-bars[theme='bead'] rail-track:is(:hover, [drag]) rail-handle::before {
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--_color-on) 18%, transparent);
 }
+
+/* Two more beads, with the arrow cut out of them. */
+rail-bars[theme='bead'][arrows=''] {
+  --_glyph: var(--_size);
+  --_shape: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    50% 26%,
+    79% 55%,
+    70% 64%,
+    50% 45%,
+    30% 64%,
+    21% 55%,
+    50% 26%
+  );
+}
+
+rail-bars[theme='bead'][arrows=''] rail-arrow::after {
+  border-radius: 50%;
+}

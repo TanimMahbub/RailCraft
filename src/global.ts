@@ -5,12 +5,13 @@ import { railcraft, type RailOptions } from './index.js';
 
 const start = () =>
   document.querySelectorAll<HTMLElement>('[data-railcraft]').forEach((el) => {
-    const { railcraft: theme, railHide, railDelay, railCursor } = el.dataset;
+    const { railcraft: theme, railHide, railDelay, railCursor, railArrows } = el.dataset;
     railcraft(el, {
       theme,
       hide: railHide as RailOptions['hide'],
       delay: railDelay ? +railDelay : undefined,
       cursor: railCursor as RailOptions['cursor'],
+      arrows: railArrows as RailOptions['arrows'],
     });
   });
 

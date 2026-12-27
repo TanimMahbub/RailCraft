@@ -17,7 +17,10 @@
     import '../../src/railcraft.css';
     const files = import.meta.glob('../../src/themes/*.css', { eager: true });
     const names = ['line', ...Object.keys(files).map((f) => f.match(/([^/]+)\.css$/)[1])];
-    const single = new URLSearchParams(location.search).get('axis') === 'y';
+    const params = new URLSearchParams(location.search);
+    const single = params.get('axis') === 'y';
+    const arrows = params.get('arrows') ?? false;
+    if (params.has('rtl')) document.documentElement.dir = 'rtl';
     for (const section of document.querySelectorAll('section')) {
       for (const name of names) {
         const el = document.createElement('div');
@@ -25,7 +28,7 @@
         el.innerHTML = `<div><b>${name}</b><br>${'The quick brown fox jumps over the lazy dog. '.repeat(26)}</div>`;
         if (single) el.firstChild.style.width = 'auto';
         section.append(el);
-        railcraft(el, { theme: name });
+        railcraft(el, { theme: name, arrows });
       }
     }
     window.ready = true;
