@@ -71,6 +71,9 @@ const sections = new IntersectionObserver(
 );
 all('main > section').forEach((section) => sections.observe(section));
 
+// The way back up shows once the landscape is out of sight.
+new IntersectionObserver(([{ isIntersecting }]) => $('to-top').classList.toggle('on', !isIntersecting)).observe($('start'));
+
 // Themes
 const cards = $('cards');
 for (const { theme, note, html } of panels) {

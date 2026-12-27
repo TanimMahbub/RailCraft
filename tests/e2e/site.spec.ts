@@ -52,6 +52,12 @@ for (const width of [390, 720, 1440]) {
 
     await page.getByRole('tab', { name: 'Angular' }).click();
     await expect(page.locator('#setup-code')).toContainText("from 'railcraft/angular'");
+
+    // Go back up.
+    const up = page.getByRole('link', { name: 'Back to the top' });
+    await up.click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(up).toBeHidden();
     expect(problems).toEqual([]);
   });
 }

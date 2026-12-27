@@ -17,7 +17,7 @@
 }
 
 html {
-  scroll-padding-top: 64px;
+  scroll-padding-top: 68px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -208,6 +208,14 @@ i svg {
       background-color 0.15s;
   }
 
+  .to-top {
+    transition:
+      translate 0.2s,
+      box-shadow 0.12s,
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+
   .lamp::before {
     transition: background-color 0.2s;
   }
@@ -294,6 +302,23 @@ body > rail-bars {
 
 [data-dark] > rail-bars {
   color: #fff;
+}
+
+/* The way back up. It keeps clear of the page's scrollbar. */
+.to-top {
+  position: fixed;
+  z-index: 2;
+  right: 36px;
+  bottom: 28px;
+  width: 52px;
+  padding: 0;
+  font-size: 19px;
+}
+
+.to-top:not(.on) {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 16px;
 }
 
 /* Hero */
@@ -1491,8 +1516,9 @@ footer {
     flex: 1 1 100%;
   }
 
-  .end .btn {
-    min-width: 230px;
+  .to-top {
+    right: 20px;
+    bottom: 22px;
   }
 
   .hint {
