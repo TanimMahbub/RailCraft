@@ -575,6 +575,7 @@ footer {
 
 .plate .btn {
   grid-area: 1 / 2 / span 2;
+  align-self: start;
   min-width: 100px;
 }
 
