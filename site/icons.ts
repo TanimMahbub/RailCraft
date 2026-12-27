@@ -1,4 +1,14 @@
-import { siAngular, siGithub, siHtml5, siJavascript, siReact, siSolid, siSvelte, siVuedotjs } from 'simple-icons';
+import {
+  siAngular,
+  siGithub,
+  siHtml5,
+  siJavascript,
+  siReact,
+  siSolid,
+  siSvelte,
+  siVuedotjs,
+  siWordpress,
+} from 'simple-icons';
 
 const logo = ({ path }: { path: string }) =>
   `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -37,4 +47,5 @@ export const icons = {
   Angular: logo(siAngular),
   Svelte: logo(siSvelte),
   Solid: logo(siSolid),
+  WordPress: logo(siWordpress),
 };

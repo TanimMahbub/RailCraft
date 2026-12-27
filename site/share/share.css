@@ -1,0 +1,405 @@
+/*
+ * The pictures for link previews and posts. `npm run share` draws them.
+ * One unit (--u) is a hundredth of the picture's short side, so a card works in more than one shape.
+ */
+body {
+  background: #444;
+}
+
+.art {
+  --u: 6.3px;
+
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: #0c1230;
+}
+
+.art > * {
+  position: absolute;
+}
+
+.scene {
+  inset: 0;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene.turned svg {
+  scale: -1 1;
+}
+
+/* The far layers sit where the page puts them when the bay is on screen. */
+.scene .far {
+  transform: translateX(370px);
+}
+
+.scene .middle {
+  transform: translateX(145px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: calc(1.7 * var(--u));
+  font: 700 calc(6.2 * var(--u)) / 1 var(--display);
+}
+
+.logo img {
+  width: calc(7.4 * var(--u));
+  height: calc(7.4 * var(--u));
+}
+
+.art h1 {
+  font-size: calc(13.6 * var(--u));
+  line-height: 0.96;
+  letter-spacing: -0.005em;
+}
+
+.art p {
+  font-size: calc(4.3 * var(--u));
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* The train on its rail, along the bottom */
+.track {
+  inset: auto 0 0;
+  height: calc(11.2 * var(--u));
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(0.9 * var(--u));
+  background: linear-gradient(#d3d8df 45%, #4b5260 0);
+}
+
+.track img {
+  position: absolute;
+  bottom: calc(100% - 0.25 * var(--u));
+  height: calc(12 * var(--u));
+}
+
+/* Real scrollbars, only larger */
+.bars {
+  display: flex;
+  gap: calc(1.9 * var(--u));
+}
+
+.slot {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+}
+
+.slot b {
+  padding-top: calc(2.4 * var(--u));
+  font: 700 calc(2.7 * var(--u)) / 1 var(--display);
+}
+
+.bar {
+  border-radius: calc(2.6 * var(--u));
+  overflow: clip;
+  box-shadow:
+    0 0 0 calc(0.55 * var(--u)) #fff,
+    0 calc(1.5 * var(--u)) 0 calc(0.3 * var(--u)) #b9c7ce,
+    0 calc(4 * var(--u)) calc(7 * var(--u)) rgb(12 10 40 / 0.45);
+}
+
+.bar .panel {
+  zoom: var(--zoom);
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  overflow: auto;
+}
+
+.bar :is(.line, .dots, .inset, .trail) {
+  color: var(--ink);
+}
+
+.bar .panel > i {
+  display: block;
+  height: 260%;
+}
+
+.bar rail-track[axis='y'] {
+  inset-block-end: calc(50% - var(--_hit) / 2);
+}
+
+/* Hard edges, so the blur has something to blur. */
+.bar .panel.glass {
+  background: linear-gradient(
+    160deg,
+    #ffd9a0 24%,
+    #f59a55 24.5% 44%,
+    #e2554a 44.5% 62%,
+    #7a3e8e 62.5% 80%,
+    #2f3a7a 80.5%
+  );
+}
+
+/* Facts on small white signs */
+.signs {
+  display: flex;
+  gap: calc(1.6 * var(--u));
+}
+
+.signs span {
+  padding: calc(1.2 * var(--u)) calc(2.2 * var(--u)) calc(1.3 * var(--u));
+  border-radius: calc(1.5 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(0.6 * var(--u)) 0 #b9c7ce;
+  color: var(--ink);
+  font: 700 calc(4 * var(--u)) / 1.05 var(--display);
+}
+
+/* The link preview */
+.og .logo {
+  top: 48px;
+  left: 56px;
+}
+
+.og h1 {
+  top: 118px;
+  left: 56px;
+  width: 520px;
+}
+
+.og .signs {
+  top: 394px;
+  left: 56px;
+}
+
+.og .bars {
+  --zoom: 2.5;
+
+  top: 56px;
+  right: 56px;
+  width: 520px;
+  height: 392px;
+}
+
+.og .track img {
+  left: 56px;
+}
+
+/* Every theme side by side, for the README */
+.themes:not(.tall, .wide) .bars {
+  --zoom: 2.3;
+
+  inset: 60px 56px 72px;
+}
+
+/* Posts */
+.url {
+  font-weight: 600;
+}
+
+.tall > * {
+  left: 80px;
+}
+
+.wide > * {
+  left: 96px;
+}
+
+.art > :is(.scene, .track) {
+  left: 0;
+}
+
+.tall .logo,
+.wide .logo {
+  top: 76px;
+}
+
+.tall .url {
+  bottom: 50px;
+}
+
+.wide .url {
+  bottom: 42px;
+}
+
+.tall h1 {
+  top: 184px;
+}
+
+.wide h1 {
+  top: 178px;
+}
+
+.tall .track img {
+  left: 40px;
+}
+
+.wide .track img {
+  left: 96px;
+}
+
+.launch.tall h1 {
+  width: 760px;
+}
+
+.launch.tall p:not(.url) {
+  top: 486px;
+  width: 800px;
+}
+
+.launch.wide p:not(.url) {
+  top: 320px;
+  width: 760px;
+}
+
+.light h1 b {
+  display: block;
+  font-size: 2.1em;
+  line-height: 0.9;
+}
+
+.light.tall p:not(.url) {
+  top: 622px;
+}
+
+.light.wide h1 {
+  top: 170px;
+  font-size: 104px;
+}
+
+.light.wide p:not(.url) {
+  top: 490px;
+}
+
+.art.themes {
+  background: linear-gradient(#0c1230, #37407c);
+}
+
+.themes.tall h1 {
+  width: 900px;
+}
+
+.themes.tall .bars {
+  --zoom: 2;
+
+  inset: 532px 80px 140px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 36px 24px;
+}
+
+.themes.wide h1 {
+  top: 72px;
+  left: auto;
+  right: 96px;
+  font-size: 84px;
+}
+
+.themes.wide .bars {
+  --zoom: 2.6;
+
+  inset: 214px 96px 138px;
+}
+
+/* A line map with one stop for each framework */
+.route {
+  background: #f4f1e8;
+  color: var(--ink);
+}
+
+.route ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route ol::before {
+  content: '';
+  position: absolute;
+  border-radius: 99px;
+  background: var(--red);
+}
+
+.route li {
+  position: relative;
+  display: grid;
+  align-items: center;
+  font: 700 60px/1 var(--display);
+}
+
+.route li i {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: 12px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 44px;
+}
+
+.route.tall ol {
+  inset: 490px 400px 140px 80px;
+  grid-auto-rows: 1fr;
+}
+
+.route.tall ol::before {
+  inset: 40px auto -400px 30px;
+  width: 20px;
+}
+
+.route.tall li {
+  grid-template-columns: 80px 1fr;
+  gap: 34px;
+}
+
+.route.tall li i {
+  width: 80px;
+  height: 80px;
+  border-width: 9px;
+  font-size: 36px;
+}
+
+.route.tall .url {
+  left: 194px;
+}
+
+.route.tall .bars {
+  --zoom: 5.4;
+
+  inset: 500px 70px 60px auto;
+  width: 200px;
+}
+
+.route.wide ol {
+  inset: 440px 96px auto;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.route.wide ol::before {
+  inset: 58px -200px auto 40px;
+  height: 28px;
+}
+
+.route.wide li {
+  justify-items: start;
+  gap: 34px;
+  font-size: 46px;
+}
+
+.route.wide li i {
+  width: 144px;
+  height: 144px;
+  border-width: 14px;
+  font-size: 62px;
+}

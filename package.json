@@ -80,6 +80,7 @@
     "build": "node scripts/build.mjs",
     "build:site": "npm run build && vite build site",
     "size": "node scripts/size.mjs",
+    "share": "node scripts/share.mjs",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run",
