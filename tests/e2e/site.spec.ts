@@ -11,7 +11,9 @@ for (const width of [390, 720, 1440]) {
 
     await expect(page.locator('.panel > rail-bars')).toHaveCount(14);
     await expect(page.locator('body')).not.toContainText(/NaN|undefined|SimpleBar|OverlayScrollbars|malihu/i);
-    const spare = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const spare = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
     expect(spare).toBe(0);
 
     // Drag the train.
@@ -52,6 +54,12 @@ for (const width of [390, 720, 1440]) {
 
     await page.getByRole('tab', { name: 'Angular' }).click();
     await expect(page.locator('#setup-code')).toContainText("from 'railcraft/angular'");
+
+    // Go back up.
+    const up = page.getByRole('link', { name: 'Back to the top' });
+    await up.click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(up).toBeHidden();
     expect(problems).toEqual([]);
   });
 }
@@ -68,7 +76,10 @@ test('the scrollbar samples stay below the sticky top bar', async ({ page }) => 
     tracks
       .map((track) => track.getBoundingClientRect())
       .filter(({ top }) => top < 50)
-      .map(({ left, top, width }) => document.elementFromPoint(left + width / 2, top + 10)?.closest('.top, .tile')?.className),
+      .map(
+        ({ left, top, width }) =>
+          document.elementFromPoint(left + width / 2, top + 10)?.closest('.top, .tile')?.className,
+      ),
   );
   expect(onTop).toEqual(Array(7).fill('top'));
 });

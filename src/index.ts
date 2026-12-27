@@ -46,10 +46,10 @@ const FLAG = 'data-railcraft';
 const FIX = 'data-railcraft-fix';
 const GRAB = 'data-railcraft-grab';
 
-const rails = new WeakMap<Element, Rail>();
+/** The running scrollbars, with the element each one sits in. */
+const rails = new WeakMap<Element, { rail: Rail; host: Element }>();
 
-const add = (parent: Element, name: string) =>
-  parent.appendChild(document.createElement(name));
+const add = (parent: Element, name: string) => parent.appendChild(document.createElement(name));
 
 /**
  * Gives a scrolling element a RailCraft scrollbar. Pass `document.body` for the whole page.
@@ -68,10 +68,12 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
   const host = page ? body : found;
 
   const known = rails.get(box);
-  if (known) {
-    known.update(options);
-    return known;
+  if (known?.host === host) {
+    known.rail.update(options);
+    return known.rail;
   }
+  // A router put a new <body> in the page, and the old scrollbar went with the old one.
+  known?.rail.destroy();
 
   const listeners = new AbortController();
   const { signal } = listeners;
@@ -91,15 +93,14 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
     const size = y ? 'Height' : 'Width';
     const position = y ? 'scrollTop' : 'scrollLeft';
     const track = add(view, 'rail-track');
-    const handle = add(track, 'rail-handle') as HTMLElement;
+    const handle = add(track, 'rail-handle');
     let animations: Animation[] = [];
     let travel = 0;
     let state = '';
     track.setAttribute('axis', y ? 'y' : 'x');
 
     const range = () => el[`scroll${size}`] - el[`client${size}`];
-    const shift = (part: number) =>
-      `translate${y ? 'Y' : 'X'}(${travel * part * (rtl && !y ? -1 : 1)}px)`;
+    const shift = (part: number) => `translate${y ? 'Y' : 'X'}(${travel * part * (rtl && !y ? -1 : 1)}px)`;
 
     /** Moves the handle by hand, in browsers without scroll timelines. */
     const place = () => {
@@ -140,7 +141,7 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
         const grip = down.target === handle ? point(down) - from[edge] : from[length] / 2;
         const go = (event: PointerEvent, behavior: ScrollBehavior) => {
           const area = track.getBoundingClientRect();
-          const part = (point(event) - grip - area[edge]) / (area[length] - from[length]);
+          const part = (point(event) - grip - area[edge]) / Math.max(1, area[length] - from[length]);
           const at = Math.min(1, Math.max(0, part));
           el.scrollTo({ [y ? 'top' : 'left']: (rtl && !y ? at - 1 : at) * range(), behavior });
         };
@@ -206,17 +207,13 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
   const settle = () => {
     if (!page) {
       box.removeAttribute(FIX);
-      const fix =
-        (css.position === 'static' ? 'position ' : '') +
-        (css.overflow === 'visible' ? 'overflow' : '');
+      const fix = (css.position === 'static' ? 'position ' : '') + (css.overflow === 'visible' ? 'overflow' : '');
       if (fix) box.setAttribute(FIX, fix);
     }
     measure();
   };
 
-  const sizes = new ResizeObserver((entries) =>
-    entries.some((entry) => entry.target === el) ? settle() : measure(),
-  );
+  const sizes = new ResizeObserver((entries) => (entries.some((entry) => entry.target === el) ? settle() : measure()));
   const content = new MutationObserver((records) => {
     for (const { target: parent, addedNodes, removedNodes } of records) {
       if (parent !== host) continue;
@@ -260,7 +257,7 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
     },
   };
 
-  rails.set(box, rail);
+  rails.set(box, { rail, host });
   rail.update(options);
 
   new Set([el, host, ...host.children]).forEach((node) => node !== bars && sizes.observe(node));

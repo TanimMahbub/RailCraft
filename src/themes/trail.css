@@ -14,11 +14,7 @@ rail-bars[theme='trail'] {
 rail-bars[theme='trail'] rail-track::before {
   inset-block-end: calc(var(--_gap) + var(--_size) / 2 - 2px);
   block-size: 4px;
-  background: linear-gradient(
-    var(--_along),
-    var(--_fill) calc(var(--rail-progress) * 100%),
-    var(--_groove) 0
-  );
+  background: linear-gradient(var(--_along), var(--_fill) calc(var(--rail-progress) * 100%), var(--_groove) 0);
 }
 
 rail-bars[theme='trail'] rail-handle::before {

@@ -26,7 +26,7 @@
 
     <main>
       <section class="hero" id="start">
-        <div class="panorama" id="panorama" tabindex="0" aria-label="Landscape from sunrise to night. Scroll it sideways."></div>
+        <div class="panorama" id="panorama" role="group" tabindex="0" aria-label="Landscape from sunrise to night. Scroll it sideways."></div>
         <div class="sign">
           <h1>Beautiful scrollbars for any website</h1>
           <p>
@@ -60,7 +60,7 @@
         <div class="play">
           <div class="window" id="stage">
             <div class="chrome"><i></i><i></i><i></i><span>yoursite.com</span></div>
-            <div class="sheet" id="sheet"></div>
+            <div class="sheet" id="sheet" role="group" tabindex="0" aria-label="Preview page"></div>
           </div>
           <form class="controls" id="controls">
             <fieldset class="tiles-pick">
@@ -110,7 +110,7 @@
         </div>
         <div class="demos">
           <article>
-            <div class="box" id="grow"></div>
+            <div class="box" id="grow" role="group" tabindex="0" aria-label="Messages"></div>
             <h3>Keeps up with your content</h3>
             <p>Lists that grow, tabs that open, boxes that resize. There is no refresh call to remember.</p>
             <div class="actions">
@@ -119,7 +119,7 @@
             </div>
           </article>
           <article>
-            <div class="box paper" id="mode"></div>
+            <div class="box paper" id="mode" role="group" tabindex="0" aria-label="Article"></div>
             <h3>Follows your dark mode</h3>
             <p>Quiet themes take their colour from your text, so one theme fits light and dark pages.</p>
             <div class="actions">
@@ -190,10 +190,10 @@
         <p>RailCraft is free under the MIT licence.</p>
         <div class="actions">
           <a class="btn red" href="https://github.com/TanimMahbub/RailCraft"><i data-icon="github"></i>Get the code</a>
-          <a class="btn" href="#start"><i data-icon="up"></i>Back to the top</a>
         </div>
       </div>
       <div class="town" id="town"></div>
+      <a class="btn red to-top" id="to-top" href="#top" aria-label="Back to the top" title="Back to the top"><i data-icon="up"></i></a>
     </footer>
     <script type="module" src="./main.ts"></script>
   </body>

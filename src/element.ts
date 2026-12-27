@@ -1,6 +1,6 @@
 import { railcraft, type RailOptions } from './index.js';
 
-const Base = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
+const Base = globalThis.HTMLElement ?? (class {} as typeof HTMLElement);
 
 /** `<rail-craft theme="glass" hide="leave">…</rail-craft>`, a scrolling box for any page or framework. */
 export class RailCraftElement extends Base {

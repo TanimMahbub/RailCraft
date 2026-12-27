@@ -50,16 +50,14 @@ const minifyCss = async (from, to) => {
 const themes = (await readdir('src/themes')).filter((file) => file.endsWith('.css')).sort();
 
 await Promise.all([
-  ...['index', 'element', 'react', 'vue', 'svelte', 'solid'].map((entry) =>
-    bundle(entry, 'es', `${entry}.js`, true),
-  ),
+  ...['index', 'element', 'react', 'vue', 'svelte', 'solid'].map((entry) => bundle(entry, 'es', `${entry}.js`, true)),
   bundle('global', 'iife', 'railcraft.global.js', true),
   // Angular's own compiler writes the format that Angular apps expect from a library.
   // The same run writes the type definitions of every entry.
   run(process.execPath, [ngc, '-p', 'tsconfig.build.json']),
   minifyCss('src/railcraft.css', 'dist/railcraft.css'),
-  Promise.all(themes.map((file) => minifyCss(`src/themes/${file}`, `dist/themes/${file}`))).then(
-    (all) => writeFile('dist/themes/all.css', all.join('')),
+  Promise.all(themes.map((file) => minifyCss(`src/themes/${file}`, `dist/themes/${file}`))).then((all) =>
+    writeFile('dist/themes/all.css', all.join('')),
   ),
 ]);
 
@@ -69,5 +67,8 @@ for (const file of await readdir('dist/.ngc')) {
   }
 }
 await rm('dist/.ngc', { recursive: true });
+
+// TypeScript 6 refuses to import a CSS file that has no types.
+await writeFile('dist/css.d.ts', 'export {};\n');
 
 console.log(`Built dist/ with ${themes.length} extra themes.`);

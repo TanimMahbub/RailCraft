@@ -110,7 +110,14 @@ for (const [name, style] of [
     }, html);
     await page.evaluate(() => void window.railcraft('#area'));
 
-    for (const [top, left] of [[0, 0], [13, 5], [500, 400], [9999, 0], [9999, 9999], [0, 9999]]) {
+    for (const [top, left] of [
+      [0, 0],
+      [13, 5],
+      [500, 400],
+      [9999, 0],
+      [9999, 9999],
+      [0, 9999],
+    ]) {
       await scrollTo(page, top, left);
       const now = await look(page);
       const at = `scrolled to ${top}, ${left}`;
@@ -198,10 +205,7 @@ test('it follows content that grows, shrinks, is replaced or disappears', async 
 });
 
 test('right-to-left puts the bar on the left and reverses the bottom one', async ({ page }) => {
-  await mount(
-    page,
-    '<div id="area" class="area" dir="rtl" style="padding: 20px"><div class="tall wide"></div></div>',
-  );
+  await mount(page, '<div id="area" class="area" dir="rtl" style="padding: 20px"><div class="tall wide"></div></div>');
   const start = await look(page);
   expect(start.y.left).toBe(0);
   expect(Math.abs(start.handleX.right - start.x.right)).toBeLessThanOrEqual(1);
@@ -289,13 +293,15 @@ test('calling it twice updates, and destroy leaves nothing behind', async ({ pag
     return { same: one === two, theme, count, html: document.querySelector('#stage')!.innerHTML };
   });
   expect(result).toEqual({ same: true, theme: 'glass', count: 1, html: TALL });
-  expect(await page.evaluate(() => {
-    try {
-      window.railcraft('#nope');
-    } catch (error) {
-      return (error as Error).message;
-    }
-  })).toContain('#nope');
+  expect(
+    await page.evaluate(() => {
+      try {
+        window.railcraft('#nope');
+      } catch (error) {
+        return (error as Error).message;
+      }
+    }),
+  ).toContain('#nope');
 });
 
 test('it works inside a dialog in the top layer', async ({ page }) => {
@@ -342,6 +348,30 @@ test('browsers without scroll timelines get the same result', async ({ page }) =
   await scrollTo(page, 9999);
   const end = await look(page);
   expect(Math.abs(end.handleY.bottom - end.y.bottom)).toBeLessThanOrEqual(1);
+});
+
+test('a router that swaps the body can start the page bar again', async ({ page }) => {
+  await page.goto('core.html');
+  await page.waitForFunction(() => window.ready);
+  await page.evaluate(() => {
+    window.railcraft(document.body);
+    const next = document.createElement('body');
+    next.innerHTML = '<div style="height: 3000px"></div>';
+    document.body.replaceWith(next);
+    window.railcraft(document.body);
+  });
+  await expect(page.locator('body > rail-bars')).toHaveCount(1);
+  await expect(page.locator('body > rail-bars [axis=y]')).toBeVisible();
+});
+
+test('in a very low box the handle stays on its track', async ({ page }) => {
+  await mount(page, TALL.replace('id="area"', 'id="area" style="height: 24px"'));
+  for (const top of [0, 9999]) {
+    await scrollTo(page, top);
+    const { y, handleY } = await look(page);
+    expect(handleY.top).toBeGreaterThanOrEqual(y.top);
+    expect(handleY.bottom).toBeLessThanOrEqual(y.bottom);
+  }
 });
 
 test('high contrast mode gets the native scrollbar', async ({ page, browserName }) => {

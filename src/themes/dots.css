@@ -13,8 +13,7 @@ rail-bars[theme='dots'] {
 
 rail-bars[theme='dots'] rail-track::before {
   border-radius: 0;
-  background: radial-gradient(circle, var(--_groove) 1.2px, transparent 1.8px) center /
-    var(--_size) var(--_size) round;
+  background: radial-gradient(circle, var(--_groove) 1.2px, transparent 1.8px) center / var(--_size) var(--_size) round;
 }
 
 /* The dots must not show through the pill. */

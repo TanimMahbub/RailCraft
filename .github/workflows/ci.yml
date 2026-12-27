@@ -36,6 +36,7 @@ jobs:
           done
           exit 1
       - run: npm run build
+      - run: npx prettier --check .
       - run: npm run typecheck
       - run: npm test
       - run: npm run size

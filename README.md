@@ -2,7 +2,7 @@
 
 A custom way to have the scrollbar. 14 themes, about 2.4 KB of JavaScript, no dependencies.
 
-**[See the themes and try the playground](https://tanimmahbub.github.io/RailCraft/)**
+**[See the themes and try the playground](https://railcraft.pages.dev/)**
 
 - The browser still does the scrolling. Wheel, touch, keyboard, find in page and scroll snapping work as before.
 - The browser also moves the handle, with scroll-driven animations, so it stays smooth on a busy page.
@@ -151,15 +151,15 @@ In HTML, write `data-rail-cursor="grab"`, or `cursor="grab"` on the `<rail-craft
 Set these on the scrolling box or on any parent. The quiet themes take their colour from your text, so they follow
 your dark mode by themselves.
 
-| Variable                                   | What it sets               |
-| ------------------------------------------ | -------------------------- |
-| `--rail-size`, `--rail-size-hover`         | Thickness                  |
-| `--rail-gap`                               | Distance from the edge     |
-| `--rail-inset`                             | Space at both ends         |
-| `--rail-min`, `--rail-max`                 | Handle length limits       |
-| `--rail-radius`                            | Corner radius              |
-| `--rail-color`, `--rail-color-hover`       | Handle colour              |
-| `--rail-track`, `--rail-track-hover`       | Groove colour              |
+| Variable                             | What it sets           |
+| ------------------------------------ | ---------------------- |
+| `--rail-size`, `--rail-size-hover`   | Thickness              |
+| `--rail-gap`                         | Distance from the edge |
+| `--rail-inset`                       | Space at both ends     |
+| `--rail-min`, `--rail-max`           | Handle length limits   |
+| `--rail-radius`                      | Corner radius          |
+| `--rail-color`, `--rail-color-hover` | Handle colour          |
+| `--rail-track`, `--rail-track-hover` | Groove colour          |
 
 Themes with a fixed shape, such as `zipper`, ignore the variables that would break them.
 
@@ -190,6 +190,8 @@ Set `--rail-live: 1` on `rail-bars` to get `--rail-progress`, a number from 0 to
 - The bar floats above the content, so give the box some padding on that side.
 - A `<textarea>` cannot hold other elements. Let it grow with `field-sizing: content`, where supported, inside a box that has the bar.
 - The bar is the last child of the box. A rule like `.box > :last-child` will no longer match your own last element.
+- Some routers replace the whole `<body>`, such as Turbo and Astro's `<ClientRouter />`. Call `railcraft(document.body)`
+  again after each page change.
 - High contrast mode, printing and pages without JavaScript use the browser's own scrollbar.
 
 ## Browsers
@@ -206,6 +208,7 @@ npm run build:site   # dist/ and site-dist/
 npm test             # server rendering and theme rules
 npm run test:e2e     # real browsers, after build:site and `npx playwright install`
 npm run size         # fails if a file grows too big
+npm run format       # one code style for every file
 ```
 
 ## Thanks
