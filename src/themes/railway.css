@@ -1,0 +1,57 @@
+/* The one RailCraft is named after. Seen from above. */
+rail-bars[theme='railway'] {
+  --_size: var(--rail-size, 16px);
+  --_wide: var(--rail-size-hover, 16px);
+  --_gap: var(--rail-gap, 3px);
+  --_inset: var(--rail-inset, 0px);
+  --_min: var(--rail-min, 52px);
+  --_max: var(--rail-max, 96px);
+  --_train: var(--rail-color, #c4262e);
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 24%, transparent));
+  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 34%, transparent));
+}
+
+/* Two rails on top of the sleepers. */
+rail-bars[theme='railway'] rail-track::before {
+  --_steel: color-mix(in srgb, currentColor 62%, transparent);
+
+  border-radius: 0;
+  background:
+    linear-gradient(
+      var(--_across),
+      transparent 3px,
+      var(--_steel) 3px 4.5px,
+      transparent 4.5px calc(100% - 4.5px),
+      var(--_steel) calc(100% - 4.5px) calc(100% - 3px),
+      transparent 0
+    ),
+    repeating-linear-gradient(var(--_along), transparent 0 3px, var(--_groove) 3px 6px, transparent 6px 9px);
+}
+
+/* The train: dark windscreens at both ends, a pale stripe along the roof. */
+rail-bars[theme='railway'] rail-handle::before {
+  --_glass: #1d2733;
+
+  inset-block-end: calc(var(--_gap) + 1px);
+  block-size: calc(var(--_size) - 2px);
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      var(--_along),
+      transparent 5px,
+      var(--_glass) 5px 9px,
+      transparent 9px calc(100% - 9px),
+      var(--_glass) calc(100% - 9px) calc(100% - 5px),
+      transparent 0
+    ),
+    linear-gradient(
+      var(--_across),
+      transparent 38%,
+      rgb(255 255 255 / 0.85) 38% 62%,
+      transparent 62%
+    ),
+    var(--_train);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.22),
+    0 1px 5px rgb(0 0 0 / 0.4);
+}

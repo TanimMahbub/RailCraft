@@ -1,0 +1,23 @@
+/* A dotted line with a pill sliding over it. */
+rail-bars[theme='dots'] {
+  --_size: var(--rail-size, 8px);
+  --_wide: var(--rail-size-hover, 8px);
+  --_gap: var(--rail-gap, 5px);
+  --_inset: var(--rail-inset, 6px);
+  --_min: var(--rail-min, 24px);
+  --_color: var(--rail-color, color-mix(in srgb, currentColor 80%, transparent));
+  --_color-on: var(--rail-color-hover, var(--rail-color, currentColor));
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 42%, transparent));
+  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 65%, transparent));
+}
+
+rail-bars[theme='dots'] rail-track::before {
+  border-radius: 0;
+  background: radial-gradient(circle, var(--_groove) 1.2px, transparent 1.8px) center /
+    var(--_size) var(--_size) round;
+}
+
+/* The dots must not show through the pill. */
+rail-bars[theme='dots'] rail-handle::before {
+  background: linear-gradient(var(--_color), var(--_color)) Canvas;
+}

@@ -1,0 +1,70 @@
+/* A measuring scale with a needle. Hover it to read the percentage. */
+rail-bars[theme='ruler'] {
+  --rail-live: 1;
+  --_size: var(--rail-size, 16px);
+  --_wide: var(--rail-size-hover, 16px);
+  --_gap: var(--rail-gap, 0px);
+  --_inset: var(--rail-inset, 6px);
+  --_min: 17px;
+  --_max: 17px;
+  --_needle: var(--rail-color, #e0342b);
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 48%, transparent));
+  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 75%, transparent));
+}
+
+/* Long marks every 40px, short ones every 8px. The 8px lead-in lines 0% up with the needle. */
+rail-bars[theme='ruler'] rail-track::before {
+  --_mark: var(--_groove) 0 1px, transparent 1px;
+
+  inset-inline: 8px;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(var(--_along), var(--_mark) 40px) 100% 100% / var(--_long) no-repeat,
+    repeating-linear-gradient(var(--_along), var(--_mark) 8px) 100% 100% / var(--_short) no-repeat;
+}
+
+rail-bars[theme='ruler'] rail-track {
+  --_long: 75% 100%;
+  --_short: 40% 100%;
+}
+
+rail-bars[theme='ruler'] rail-track[axis='x'] {
+  --_long: 100% 75%;
+  --_short: 100% 40%;
+}
+
+rail-bars[theme='ruler'] rail-handle::before {
+  inset-inline: 7px;
+  border-radius: 1px;
+  background: var(--_needle);
+}
+
+rail-bars[theme='ruler'] rail-handle::after {
+  counter-reset: rail calc(var(--rail-progress) * 100);
+  content: counter(rail) '%';
+  writing-mode: horizontal-tb;
+  direction: ltr;
+  position: absolute;
+  inset: 50% calc(100% + 2px) auto auto;
+  translate: 0 -50%;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: var(--_needle);
+  color: #fff;
+  font: 600 11px/1.2 ui-monospace, monospace;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+rail-bars[theme='ruler'][rtl] rail-handle::after {
+  inset: 50% auto auto calc(100% + 2px);
+}
+
+rail-bars[theme='ruler'] rail-track[axis='x'] rail-handle::after {
+  inset: auto auto calc(100% + 2px) 50%;
+  translate: -50%;
+}
+
+rail-bars[theme='ruler'] rail-track:is(:hover, [drag]) rail-handle::after {
+  opacity: 1;
+}

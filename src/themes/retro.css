@@ -1,0 +1,24 @@
+/* Square, grey and proud of it. */
+rail-bars[theme='retro'] {
+  --_size: var(--rail-size, 16px);
+  --_wide: var(--rail-size-hover, 16px);
+  --_gap: var(--rail-gap, 0px);
+  --_inset: var(--rail-inset, 0px);
+  --_radius: var(--rail-radius, 0px);
+  --_min: var(--rail-min, 24px);
+  --_hit: calc(var(--_size) + 2 * var(--_gap));
+  --_face: var(--rail-color, #c3c3c3);
+}
+
+rail-bars[theme='retro'] rail-track::before {
+  background: repeating-conic-gradient(var(--_face) 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+}
+
+rail-bars[theme='retro'] rail-handle::before {
+  background: var(--_face);
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080,
+    inset 2px 2px #fff;
+}

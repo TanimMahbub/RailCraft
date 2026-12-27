@@ -1,0 +1,20 @@
+/* The colour drifts from green to violet to pink on the way down. */
+rail-bars[theme='aurora'] {
+  --rail-live: 1;
+  --_size: var(--rail-size, 8px);
+  --_wide: var(--rail-size-hover, 12px);
+  --_gap: var(--rail-gap, 4px);
+  --_min: var(--rail-min, 44px);
+}
+
+rail-bars[theme='aurora'] rail-track {
+  --_hue: calc(var(--rail-hue, 165) + var(--rail-progress) * 170);
+}
+
+rail-bars[theme='aurora'] rail-handle::before {
+  --_start: oklch(0.74 0.17 var(--_hue));
+  --_end: oklch(0.66 0.21 calc(var(--_hue) + 55));
+
+  background: linear-gradient(var(--_along), var(--_start), var(--_end));
+  box-shadow: 0 0 14px -1px color-mix(in srgb, var(--_end) 70%, transparent);
+}
