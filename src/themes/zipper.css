@@ -9,6 +9,11 @@ rail-bars[theme='zipper'] {
   --_max: 34px;
   --_metal: var(--rail-color, #d2a24c);
   --_tape: var(--rail-track, #27364d);
+  --_end: var(--_size);
+  --_glyph: 8px;
+  --_ink: var(--rail-arrow-color, rgb(0 0 0 / 0.65));
+  --_ink-on: var(--rail-arrow-color, #000);
+  --_shape: var(--_triangle);
 }
 
 rail-bars[theme='zipper'] rail-track {
@@ -85,4 +90,16 @@ rail-bars[theme='zipper'] rail-handle::after {
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.3),
     0 2px 3px rgb(0 0 0 / 0.4);
+}
+
+/* The metal stops, riveted to the tape. */
+rail-bars[theme='zipper'] rail-arrow::before {
+  content: '';
+  inline-size: 100%;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--_across), rgb(255 255 255 / 0.5), transparent 40% 65%, rgb(0 0 0 / 0.25)) 50% / 14px 14px
+      no-repeat,
+    linear-gradient(var(--_metal), var(--_metal)) 50% / 14px 14px no-repeat,
+    var(--_tape);
 }

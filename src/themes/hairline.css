@@ -6,4 +6,6 @@ rail-bars[theme='hairline'] {
   --_inset: var(--rail-inset, 2px);
   --_color: var(--rail-color, color-mix(in srgb, currentColor 55%, transparent));
   --_groove-on: var(--rail-track-hover, transparent);
+  --_glyph: 9px;
+  --_shape: polygon(50% 22%, 100% 70%, 92% 78%, 50% 38%, 8% 78%, 0 70%);
 }

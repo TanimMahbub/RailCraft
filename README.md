@@ -1,6 +1,6 @@
 # RailCraft
 
-A custom way to have the scrollbar. 14 themes, about 2.4 KB of JavaScript, no dependencies.
+A custom way to have the scrollbar. 14 themes, about 2.7 KB of JavaScript, no dependencies.
 
 **[See the themes and try the playground](https://railcraft.tanimmahbub.com/)**
 
@@ -111,16 +111,25 @@ To change options later, pass a function: `ref={rail(() => ({ theme: theme() }))
 
 ## Options
 
-| Option   | Values                           | Starts as | What it does                                                  |
-| -------- | -------------------------------- | --------- | ------------------------------------------------------------- |
-| `theme`  | any theme name                   | `'line'`  | How it looks                                                  |
-| `hide`   | `'never'`, `'scroll'`, `'leave'` | `'never'` | Fades out after scrolling, or when the pointer leaves the box |
-| `delay`  | milliseconds                     | `900`     | How long it stays after the last scroll                       |
-| `cursor` | `'arrow'`, `'hand'`, `'grab'`    | `'arrow'` | The mouse pointer over the scrollbar                          |
+| Option   | Values                                                          | Starts as | What it does                                                  |
+| -------- | --------------------------------------------------------------- | --------- | ------------------------------------------------------------- |
+| `theme`  | any theme name                                                  | `'line'`  | How it looks                                                  |
+| `hide`   | `'never'`, `'scroll'`, `'leave'`                                | `'never'` | Fades out after scrolling, or when the pointer leaves the box |
+| `delay`  | milliseconds                                                    | `900`     | How long it stays after the last scroll                       |
+| `cursor` | `'arrow'`, `'hand'`, `'grab'`                                   | `'arrow'` | The mouse pointer over the scrollbar                          |
+| `arrows` | `true`, `false`, `'chevron'`, `'arrow'`, `'bold'`, `'triangle'` | `false`   | Arrow buttons at both ends of the scrollbar                   |
+
+With `arrows: true`, every theme draws its own arrows: up and down on the vertical scrollbar, left and right on the
+horizontal one. A name picks another shape. A click scrolls one step, and holding the button keeps scrolling.
 
 With `'grab'`, the handle shows an open hand that closes while you drag, and the empty track shows a pointing hand.
-In HTML, write `data-rail-cursor="grab"`, or `cursor="grab"` on the `<rail-craft>` tag. In Angular, write
-`railCursor="grab"`.
+
+| In             | Write                                                             |
+| -------------- | ----------------------------------------------------------------- |
+| HTML           | `data-rail-hide="leave" data-rail-cursor="grab" data-rail-arrows` |
+| `<rail-craft>` | `hide="leave" cursor="grab" arrows`                               |
+| React, Vue     | `hide="leave" cursor="grab" arrows`                               |
+| Angular        | `railHide="leave" railCursor="grab" [railArrows]="true"`          |
 
 `rail.update(options)` replaces the options. `rail.destroy()` brings the native scrollbar back.
 
@@ -151,15 +160,17 @@ In HTML, write `data-rail-cursor="grab"`, or `cursor="grab"` on the `<rail-craft
 Set these on the scrolling box or on any parent. The quiet themes take their colour from your text, so they follow
 your dark mode by themselves.
 
-| Variable                             | What it sets           |
-| ------------------------------------ | ---------------------- |
-| `--rail-size`, `--rail-size-hover`   | Thickness              |
-| `--rail-gap`                         | Distance from the edge |
-| `--rail-inset`                       | Space at both ends     |
-| `--rail-min`, `--rail-max`           | Handle length limits   |
-| `--rail-radius`                      | Corner radius          |
-| `--rail-color`, `--rail-color-hover` | Handle colour          |
-| `--rail-track`, `--rail-track-hover` | Groove colour          |
+| Variable                             | What it sets              |
+| ------------------------------------ | ------------------------- |
+| `--rail-size`, `--rail-size-hover`   | Thickness                 |
+| `--rail-gap`                         | Distance from the edge    |
+| `--rail-inset`                       | Space at both ends        |
+| `--rail-min`, `--rail-max`           | Handle length limits      |
+| `--rail-radius`                      | Corner radius             |
+| `--rail-color`, `--rail-color-hover` | Handle colour             |
+| `--rail-track`, `--rail-track-hover` | Groove colour             |
+| `--rail-arrow-size`                  | Length of an arrow button |
+| `--rail-arrow-color`                 | Arrow colour              |
 
 Themes with a fixed shape, such as `zipper`, ignore the variables that would break them.
 

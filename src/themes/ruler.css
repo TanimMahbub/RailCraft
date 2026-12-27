@@ -10,6 +10,9 @@ rail-bars[theme='ruler'] {
   --_needle: var(--rail-color, #e0342b);
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 48%, transparent));
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 75%, transparent));
+  --_ink: var(--rail-arrow-color, var(--_groove-on));
+  --_ink-on: var(--rail-arrow-color, var(--_needle));
+  --_shape: var(--_arrow);
 }
 
 /* Long marks every 40px, short ones every 8px. The 8px lead-in lines 0% up with the needle. */

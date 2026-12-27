@@ -4,7 +4,7 @@ export const setup: Record<string, string> = {
 import 'railcraft/railcraft.css';
 import 'railcraft/themes/glass.css';
 
-const rail = railcraft('.panel', { theme: 'glass', hide: 'leave' });
+const rail = railcraft('.panel', { theme: 'glass', hide: 'leave', arrows: true });
 
 // The whole page
 railcraft(document.body);`,

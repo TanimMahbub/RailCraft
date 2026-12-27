@@ -26,7 +26,8 @@
   "sideEffects": [
     "**/*.css",
     "./dist/element.js",
-    "./dist/railcraft.global.js"
+    "./dist/railcraft.global.js",
+    "./src/element.ts"
   ],
   "files": [
     "dist"

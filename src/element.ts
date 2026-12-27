@@ -4,7 +4,7 @@ const Base = globalThis.HTMLElement ?? (class {} as typeof HTMLElement);
 
 /** `<rail-craft theme="glass" hide="leave">…</rail-craft>`, a scrolling box for any page or framework. */
 export class RailCraftElement extends Base {
-  static observedAttributes = ['theme', 'hide', 'delay', 'cursor'];
+  static observedAttributes = ['theme', 'hide', 'delay', 'cursor', 'arrows'];
 
   connectedCallback() {
     railcraft(this, this.#options());
@@ -26,6 +26,7 @@ export class RailCraftElement extends Base {
       hide: read('hide') as RailOptions['hide'],
       delay: delay ? +delay : undefined,
       cursor: read('cursor') as RailOptions['cursor'],
+      arrows: read('arrows') as RailOptions['arrows'],
     };
   }
 }

@@ -35,7 +35,7 @@ all('[data-ridge]').forEach((el) => {
 $('town').innerHTML = town('#04151c');
 
 // The page's own scrollbar
-rail(document.body);
+rail(document.body, { arrows: true });
 
 // The landscape
 const land = $('panorama');
@@ -89,7 +89,7 @@ for (const { theme, note, html } of panels) {
     <button class="btn small lamp" type="button" data-theme="${theme}"></button></div>`;
   cards.append(card);
   const area = card.querySelector<HTMLElement>('.panel')!;
-  rail(area, { theme });
+  rail(area, { theme, arrows: true });
   // Some themes only show what they do once they are on the way.
   if (['glass', 'zipper', 'aurora', 'trail', 'steel'].includes(theme)) {
     area.scrollTop = (area.scrollHeight - area.clientHeight) * 0.4;
@@ -98,7 +98,7 @@ for (const { theme, note, html } of panels) {
 }
 
 function use(theme: string) {
-  rail(document.body, { theme });
+  rail(document.body, { theme, arrows: true });
   all('button', cards).forEach((button) => {
     const on = button.dataset.theme === theme;
     button.setAttribute('aria-pressed', `${on}`);
@@ -220,6 +220,7 @@ function play() {
     theme: value('theme'),
     hide: value('hide') as RailOptions['hide'],
     cursor: value('cursor') as RailOptions['cursor'],
+    arrows: ({ true: true, false: false }[value('arrows')] ?? value('arrows')) as RailOptions['arrows'],
   };
   railcraft(sheet, options);
 
@@ -237,7 +238,8 @@ function play() {
   const given = [`theme: '${options.theme}'`];
   if (options.hide !== 'never') given.push(`hide: '${options.hide}'`);
   if (options.cursor !== 'arrow') given.push(`cursor: '${options.cursor}'`);
-  const js = `railcraft('.panel', { ${given.join(', ')} });`;
+  if (options.arrows) given.push(options.arrows === true ? 'arrows: true' : `arrows: '${options.arrows}'`);
+  const js = `railcraft('.panel', {\n  ${given.join(',\n  ')},\n});`;
   const rules = css.map(([name, set]) => `  ${name}: ${set};`).join('\n');
   showCode($('play-code'), css.length ? [js, `.panel {\n${rules}\n}`] : [js]);
 }

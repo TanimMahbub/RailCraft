@@ -6,9 +6,12 @@ rail-bars[theme='glass'] {
   --_min: var(--rail-min, 44px);
   --_color: var(--rail-color, color-mix(in srgb, currentColor 14%, transparent));
   --_color-on: var(--rail-color-hover, color-mix(in srgb, currentColor 22%, transparent));
+  --_glyph: 8px;
+  --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 75%, transparent));
+  --_ink-on: var(--rail-arrow-color, currentColor);
 }
 
-rail-bars[theme='glass'] rail-handle::before {
+rail-bars[theme='glass'] :is(rail-handle, rail-arrow)::before {
   -webkit-backdrop-filter: blur(5px) saturate(1.8);
   backdrop-filter: blur(5px) saturate(1.8);
   box-shadow:
@@ -16,4 +19,9 @@ rail-bars[theme='glass'] rail-handle::before {
     inset 1px 2px 2px -1px rgb(255 255 255 / 0.75),
     inset -1px -2px 2px -1px rgb(255 255 255 / 0.35),
     0 1px 5px rgb(0 0 0 / 0.24);
+}
+
+rail-bars[theme='glass'] rail-arrow::before {
+  content: '';
+  background: var(--_color);
 }

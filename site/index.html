@@ -6,7 +6,7 @@
     <title>RailCraft scrollbars</title>
     <meta
       name="description"
-      content="Beautiful custom scrollbars for any website. 14 themes, about 2 KB, no dependencies. Works with plain HTML, React, Vue, Angular, Svelte and Solid."
+      content="Beautiful custom scrollbars for any website. 14 themes, under 3 KB, no dependencies. Works with plain HTML, React, Vue, Angular, Svelte and Solid."
     />
     <link rel="canonical" href="https://railcraft.tanimmahbub.com/" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -47,7 +47,7 @@
       <section class="band sky" id="themes">
         <div class="intro">
           <h2>Pick a bar and pull it</h2>
-          <p>Every panel really scrolls. “Try it” puts that theme on the scrollbar at the edge of your window.</p>
+          <p>Every panel really scrolls, and every theme has its own arrows. “Try it” puts that theme on the scrollbar at the edge of your window.</p>
         </div>
         <div class="cards" id="cards"></div>
       </section>
@@ -74,6 +74,17 @@
                 <label><input type="radio" name="hide" value="never" checked /><span>Never</span></label>
                 <label><input type="radio" name="hide" value="scroll" /><span>After scrolling</span></label>
                 <label><input type="radio" name="hide" value="leave" /><span>On leave</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Arrows</legend>
+              <div class="segments shapes">
+                <label><input type="radio" name="arrows" value="false" /><span>None</span></label>
+                <label><input type="radio" name="arrows" value="true" checked /><span>Theme</span></label>
+                <label title="chevron"><input type="radio" name="arrows" value="chevron" aria-label="chevron" /><span><i data-icon="chevron"></i></span></label>
+                <label title="arrow"><input type="radio" name="arrows" value="arrow" aria-label="arrow" /><span><i data-icon="up"></i></span></label>
+                <label title="bold"><input type="radio" name="arrows" value="bold" aria-label="bold" /><span><i data-icon="bold"></i></span></label>
+                <label title="triangle"><input type="radio" name="arrows" value="triangle" aria-label="triangle" /><span><i data-icon="triangle"></i></span></label>
               </div>
             </fieldset>
             <fieldset>
@@ -163,6 +174,7 @@
             <tbody>
               <tr><th scope="row">theme</th><td>Name of the theme. <code>'line'</code> is built in, the others are one CSS file each.</td></tr>
               <tr><th scope="row">hide</th><td><code>'never'</code>, <code>'scroll'</code> or <code>'leave'</code>. Starts as <code>'never'</code>.</td></tr>
+              <tr><th scope="row">arrows</th><td><code>true</code> for the theme's own arrow buttons, or <code>'chevron'</code>, <code>'arrow'</code>, <code>'bold'</code>, <code>'triangle'</code>. Starts as <code>false</code>.</td></tr>
               <tr><th scope="row">cursor</th><td><code>'arrow'</code>, <code>'hand'</code> or <code>'grab'</code>, which closes while you drag. Starts as <code>'arrow'</code>.</td></tr>
               <tr><th scope="row">delay</th><td>Milliseconds before it fades. Starts as <code>900</code>.</td></tr>
               <tr><th scope="row">update(options)</th><td>Changes the options later.</td></tr>
@@ -179,6 +191,8 @@
               <tr><th scope="row">--rail-radius</th><td>Corner radius.</td></tr>
               <tr><th scope="row">--rail-color</th><td>Handle colour. Also takes <code>-hover</code>.</td></tr>
               <tr><th scope="row">--rail-track</th><td>Groove colour. Also takes <code>-hover</code>.</td></tr>
+              <tr><th scope="row">--rail-arrow-size</th><td>Length of an arrow button.</td></tr>
+              <tr><th scope="row">--rail-arrow-color</th><td>Arrow colour.</td></tr>
             </tbody>
           </table>
         </div>

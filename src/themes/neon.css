@@ -7,6 +7,8 @@ rail-bars[theme='neon'] {
   --_neon: var(--rail-color, #ff3d8b);
   --_groove: var(--rail-track, color-mix(in srgb, var(--_neon) 20%, transparent));
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, var(--_neon) 32%, transparent));
+  --_ink: var(--rail-arrow-color, color-mix(in srgb, var(--_neon) 70%, white));
+  --_ink-on: var(--rail-arrow-color, color-mix(in srgb, var(--_neon) 30%, white));
 }
 
 rail-bars[theme='neon'] rail-handle::before {
@@ -26,4 +28,8 @@ rail-bars[theme='neon'] rail-track:is(:hover, [drag]) rail-handle::before {
   box-shadow:
     0 0 5px var(--_neon),
     0 0 20px 2px var(--_neon);
+}
+
+rail-bars[theme='neon'] rail-arrow {
+  filter: drop-shadow(0 0 2px var(--_neon)) drop-shadow(0 0 5px var(--_neon));
 }

@@ -5,6 +5,9 @@ rail-bars[theme='aurora'] {
   --_wide: var(--rail-size-hover, 12px);
   --_gap: var(--rail-gap, 4px);
   --_min: var(--rail-min, 44px);
+  --_ink: var(--rail-arrow-color, oklch(0.72 0.17 var(--rail-hue, 165)));
+  --_ink-on: var(--_ink);
+  --_shape: var(--_bold);
 }
 
 rail-bars[theme='aurora'] rail-track {
@@ -17,4 +20,10 @@ rail-bars[theme='aurora'] rail-handle::before {
 
   background: linear-gradient(var(--_along), var(--_start), var(--_end));
   box-shadow: 0 0 14px -1px color-mix(in srgb, var(--_end) 70%, transparent);
+}
+
+/* The first arrow has the first colour, the last arrow the last one. */
+rail-bars[theme='aurora'] rail-arrow[to='end'] {
+  --_ink: var(--rail-arrow-color, oklch(0.66 0.21 calc(var(--rail-hue, 165) + 180)));
+  --_ink-on: var(--_ink);
 }

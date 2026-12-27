@@ -8,7 +8,7 @@ createApp({
   template: `
     <button id="theme" @click="theme = 'glass'">theme</button>
     <button id="remove" @click="on = false">remove</button>
-    <RailCraft v-if="on" id="area" :theme="theme" hide="leave" cursor="grab" style="height: 200px; overflow: auto">
+    <RailCraft v-if="on" id="area" :theme="theme" hide="leave" cursor="grab" arrows style="height: 200px; overflow: auto">
       <div style="height: 900px">content</div>
     </RailCraft>
     <div v-if="on" id="second" v-rail="{ theme }" style="height: 200px; overflow: auto">

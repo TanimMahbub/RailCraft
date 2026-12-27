@@ -26,6 +26,9 @@ for (const width of [390, 720, 1440]) {
     await page.mouse.up();
     expect(await land.evaluate((el) => el.scrollLeft)).toBeGreaterThan(300);
 
+    // Every theme shows its arrows, up and down.
+    await expect(page.locator('.panel > rail-bars [axis=y] > rail-arrow')).toHaveCount(28);
+
     // Put another theme on the page.
     const neon = page.locator('[data-theme=neon]');
     await neon.click();
@@ -41,6 +44,12 @@ for (const width of [390, 720, 1440]) {
     await page.getByText('Hand', { exact: true }).click();
     await expect(page.locator('#play-code')).toContainText("cursor: 'hand'");
     await expect(page.locator('#sheet > rail-bars')).toHaveAttribute('cursor', 'hand');
+    await expect(page.locator('#play-code')).toContainText('arrows: true');
+    await page.getByTitle('triangle', { exact: true }).click();
+    await expect(page.locator('#play-code')).toContainText("arrows: 'triangle'");
+    await page.getByText('None', { exact: true }).click();
+    await expect(page.locator('#play-code')).not.toContainText('arrows');
+    await expect(page.locator('#sheet rail-arrow')).toHaveCount(0);
     await page.locator('#swatches label').nth(3).click();
     await expect(page.locator('#play-code')).toContainText('--rail-color: #1f9d63');
     await page.getByRole('button', { name: 'Start over' }).click();

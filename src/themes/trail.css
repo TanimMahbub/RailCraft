@@ -9,6 +9,9 @@ rail-bars[theme='trail'] {
   --_fill: var(--rail-color, #e8552d);
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 16%, transparent));
   --_groove-on: var(--_groove);
+  --_ink: var(--rail-arrow-color, var(--_fill));
+  --_ink-on: var(--_ink);
+  --_shape: var(--_bold);
 }
 
 rail-bars[theme='trail'] rail-track::before {
