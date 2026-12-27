@@ -239,7 +239,7 @@ function play() {
   if (options.hide !== 'never') given.push(`hide: '${options.hide}'`);
   if (options.cursor !== 'arrow') given.push(`cursor: '${options.cursor}'`);
   if (options.arrows) given.push(options.arrows === true ? 'arrows: true' : `arrows: '${options.arrows}'`);
-  const js = `railcraft('.panel', { ${given.join(', ')} });`;
+  const js = `railcraft('.panel', {\n  ${given.join(',\n  ')},\n});`;
   const rules = css.map(([name, set]) => `  ${name}: ${set};`).join('\n');
   showCode($('play-code'), css.length ? [js, `.panel {\n${rules}\n}`] : [js]);
 }
