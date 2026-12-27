@@ -5,6 +5,7 @@ rail-bars[theme='glass'] {
   --_gap: var(--rail-gap, 3px);
   --_min: var(--rail-min, 44px);
   --_button: max(var(--_wide) + 2px, 18px);
+  --_unit: 18px;
   --_color: var(--rail-color, color-mix(in srgb, currentColor 14%, transparent));
   --_color-on: var(--rail-color-hover, color-mix(in srgb, currentColor 24%, transparent));
   --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 85%, transparent));

@@ -5,6 +5,7 @@ rail-bars[theme='steel'] {
   --_min: var(--rail-min, 44px);
   --_radius: var(--rail-radius, 4px);
   --_steel: var(--rail-color, #b9c0c9);
+  --_unit: 17px;
   --_ink: var(--rail-arrow-color, rgb(0 0 0 / 0.65));
   --_ink-on: var(--rail-arrow-color, #000);
   --_shape: var(--_triangle);
@@ -61,8 +62,4 @@ rail-bars[theme='steel'] rail-arrow::before {
   content: '';
   inline-size: calc(var(--_button) - 2px);
   block-size: calc(var(--_button) - 2px);
-}
-
-rail-bars[theme='steel'] rail-arrow::after {
-  scale: 0.84;
 }

@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 const budgets = {
   'index.js': 2800,
   'railcraft.global.js': 3000,
-  'railcraft.css': 1700,
+  'railcraft.css': 1750,
   'element.js': 500,
   'react.js': 600,
   'vue.js': 600,
@@ -14,7 +14,7 @@ const budgets = {
   'angular.js': 900,
 };
 for (const file of await readdir('dist/themes')) {
-  if (file !== 'all.css') budgets[`themes/${file}`] = 800;
+  if (file !== 'all.css') budgets[`themes/${file}`] = 850;
 }
 
 let failed = false;

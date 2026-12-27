@@ -67,6 +67,7 @@ rail-bars {
   --_hit: max(var(--_wide) + 2 * var(--_gap), 14px);
   --_ends: 0px;
   --_button: max(var(--_wide), 14px);
+  --_unit: 14px;
   --_end: max(var(--_button) + 6px, 20px);
   --_ink: var(--rail-arrow-color, var(--_color));
   --_ink-on: var(--rail-arrow-color, var(--_color-on));
@@ -224,7 +225,10 @@ rail-arrow::after {
   border-radius: var(--_radius);
 }
 
-/* The shapes are drawn on 12 by 12 pixels and point up. */
+/*
+ * The shapes are drawn on 12 by 12 pixels and point up. They grow with the button, which --_unit gives
+ * the size for 1 to 1. tan(atan2()) divides one length by another in every browser.
+ */
 rail-arrow::after {
   content: '';
   inline-size: 12px;
@@ -233,6 +237,7 @@ rail-arrow::after {
   background: var(--_ink);
   clip-path: var(--_shape);
   rotate: calc(var(--_turn, 0deg) + var(--_flip, 0deg));
+  scale: tan(atan2(var(--_button), var(--_unit)));
 }
 
 rail-arrow:is(:hover, [press])::after {

@@ -3,6 +3,7 @@ rail-bars[theme='inset'] {
   --_size: var(--rail-size, 14px);
   --_wide: var(--rail-size-hover, var(--_size));
   --_button: max(var(--_wide), 16px);
+  --_unit: 16px;
   --_color: var(--rail-color, color-mix(in srgb, currentColor 46%, transparent));
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 11%, transparent));
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 15%, transparent));

@@ -8,6 +8,7 @@ rail-bars[theme='railway'] {
   --_max: var(--rail-max, 96px);
   --_train: var(--rail-color, #c4262e);
   --_button: max(var(--_wide) + 2px, 18px);
+  --_unit: 18px;
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 26%, transparent));
   --_groove-on: var(--rail-track-hover, var(--_groove));
   --_ink: var(--rail-arrow-color, #1d2733);

@@ -4,6 +4,8 @@ rail-bars[theme='bead'] {
   --_wide: var(--rail-size-hover, var(--_size));
   --_gap: var(--rail-gap, 5px);
   --_inset: var(--rail-inset, 8px);
+  --_button: max(var(--_wide) + 2px, 16px);
+  --_unit: 16px;
   --_min: var(--_wide);
   --_max: var(--_wide);
   --_color: var(--rail-color, color-mix(in srgb, currentColor 78%, Canvas));
