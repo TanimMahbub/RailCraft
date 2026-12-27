@@ -10,6 +10,7 @@ for (const width of [390, 720, 1440]) {
     await page.goto('http://localhost:4174/');
 
     await expect(page.locator('.panel > rail-bars')).toHaveCount(14);
+    await expect(page.locator('body')).not.toContainText(/NaN|undefined|SimpleBar|OverlayScrollbars|malihu/i);
     const spare = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(spare).toBe(0);
 
@@ -24,17 +25,47 @@ for (const width of [390, 720, 1440]) {
     expect(await land.evaluate((el) => el.scrollLeft)).toBeGreaterThan(300);
 
     // Put another theme on the page.
-    await page.locator('figure', { has: page.locator('.panel.neon') }).getByRole('button').click();
+    const neon = page.locator('[data-theme=neon]');
+    await neon.click();
+    await expect(neon).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('body > rail-bars')).toHaveAttribute('theme', 'neon');
 
     // Change a setting and read the code it gives.
-    await page.selectOption('#p-theme', 'bead');
+    await page.locator('#tiles label', { has: page.locator('[value=bead]') }).click();
     await page.locator('#p-size').fill('20');
     await expect(page.locator('#play-code')).toContainText("theme: 'bead'");
     await expect(page.locator('#play-code')).toContainText('--rail-size: 20px');
+
+    await page.locator('#swatches label').nth(3).click();
+    await expect(page.locator('#play-code')).toContainText('--rail-color: #1f9d63');
+    await page.getByRole('button', { name: 'Start over' }).click();
+    await expect(page.locator('#play-code')).not.toContainText('--rail-size');
+
+    // The live boxes.
+    const lines = page.locator('#grow p');
+    const before = await lines.count();
+    await page.getByRole('button', { name: 'Add a message' }).click();
+    await expect(lines).toHaveCount(before + 1);
 
     await page.getByRole('tab', { name: 'Angular' }).click();
     await expect(page.locator('#setup-code')).toContainText("from 'railcraft/angular'");
     expect(problems).toEqual([]);
   });
 }
+
+test('the scrollbar samples stay below the sticky top bar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto('http://localhost:4174/');
+  await expect(page.locator('.tile rail-track')).toHaveCount(14);
+  // The samples ignore the mouse. Undo that, so the browser can say what is on top.
+  await page.addStyleTag({ content: '.tile * { pointer-events: auto !important }' });
+  await page.locator('#tiles').evaluate((el) => scrollBy(0, el.getBoundingClientRect().top - 20));
+  const onTop = await page.locator('.tile rail-track').evaluateAll((tracks) =>
+    tracks
+      .map((track) => track.getBoundingClientRect())
+      .filter(({ top }) => top < 50)
+      .map(({ left, top, width }) => document.elementFromPoint(left + width / 2, top + 10)?.closest('.top, .tile')?.className),
+  );
+  expect(onTop).toEqual(Array(7).fill('top'));
+});
