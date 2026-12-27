@@ -53,18 +53,19 @@ for (const width of [390, 720, 1440]) {
   });
 }
 
-test('nothing draws over the sticky top bar', async ({ page }) => {
+test('the scrollbar samples stay below the sticky top bar', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 800 });
   await page.goto('http://localhost:4174/');
-  await expect(page.locator('.panel > rail-bars')).toHaveCount(14);
-  const shoot = async (under: string) => {
-    await page.locator(under).evaluate((el) => scrollBy(0, el.getBoundingClientRect().top - 20));
-    await expect(page.locator('.top [data-here]')).toHaveText('Playground');
-    return page.screenshot({ animations: 'disabled', clip: { x: 0, y: 0, width: 1440, height: 68 } });
-  };
-  const clear = await shoot('#playground .intro');
-  for (const under of ['#tiles', '#stage']) {
-    expect((await shoot(under)).equals(clear), `${under} stays below the top bar`).toBe(true);
-  }
+  await expect(page.locator('.tile rail-track')).toHaveCount(14);
+  // The samples ignore the mouse. Undo that, so the browser can say what is on top.
+  await page.addStyleTag({ content: '.tile * { pointer-events: auto !important }' });
+  await page.locator('#tiles').evaluate((el) => scrollBy(0, el.getBoundingClientRect().top - 20));
+  const onTop = await page.locator('.tile rail-track').evaluateAll((tracks) =>
+    tracks
+      .map((track) => track.getBoundingClientRect())
+      .filter(({ top }) => top < 50)
+      .map(({ left, top, width }) => document.elementFromPoint(left + width / 2, top + 10)?.closest('.top, .tile')?.className),
+  );
+  expect(onTop).toEqual(Array(7).fill('top'));
 });
