@@ -17,7 +17,7 @@ function App() {
       <Show when={on()}>
         <div
           id="area"
-          ref={rail(() => ({ theme: theme(), hide: 'leave', cursor: 'grab' }))}
+          ref={rail(() => ({ theme: theme(), hide: 'leave', cursor: 'grab', arrows: true }))}
           style="height: 200px; overflow: auto"
         >
           <div style="height: 900px">content</div>

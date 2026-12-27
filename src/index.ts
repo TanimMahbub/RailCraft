@@ -171,12 +171,13 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
           let last = down.timeStamp + HOLD;
           let turn = 0;
           const run = (now: number) => {
+            if (!track.isConnected) return;
             if (now > last) {
               box.setAttribute(GRAB, '');
               move((now - last) * SPEED, 'instant');
               last = now;
             }
-            if (track.isConnected) turn = requestAnimationFrame(run);
+            turn = requestAnimationFrame(run);
           };
           ends[end].setAttribute('press', '');
           move(STEP, smooth);

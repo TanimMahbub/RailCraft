@@ -12,7 +12,14 @@ document.getElementById('app')!.innerHTML = '<app-root></app-root>';
     <button id="theme" (click)="theme.set('glass')">theme</button>
     <button id="remove" (click)="on.set(false)">remove</button>
     @if (on()) {
-      <div id="area" [railCraft]="theme()" railHide="leave" railCursor="grab" style="height: 200px; overflow: auto">
+      <div
+        id="area"
+        [railCraft]="theme()"
+        railHide="leave"
+        railCursor="grab"
+        [railArrows]="true"
+        style="height: 200px; overflow: auto"
+      >
         <div style="height: 900px">content</div>
       </div>
     }

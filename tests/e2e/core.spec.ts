@@ -271,6 +271,117 @@ test('cursor: an arrow, a hand, or a hand that grabs', async ({ page }) => {
   expect(await cursors()).toEqual(['default', 'default']);
 });
 
+const WIDE = '<div id="area" class="area"><div class="tall wide"></div></div>';
+
+/** The middle of an arrow button, on the screen. */
+const arrowAt = async (page: Page, axis: 'x' | 'y', to: 'start' | 'end') => {
+  const box = (await page.locator(`#area [axis=${axis}] > rail-arrow[to=${to}]`).boundingBox())!;
+  return [box.x + box.width / 2, box.y + box.height / 2] as const;
+};
+const scrolled = (page: Page) =>
+  page.evaluate(() => {
+    const { scrollTop, scrollLeft } = document.querySelector('#area')!;
+    return [Math.round(scrollTop), Math.round(scrollLeft)];
+  });
+
+test('arrows: off by default, and removed again when turned off', async ({ page }) => {
+  await mount(page, WIDE);
+  const arrows = page.locator('#area rail-arrow');
+  const track = page.locator('#area rail-track[axis=y]');
+  await expect(arrows).toHaveCount(0);
+  const full = (await track.boundingBox())!.height;
+
+  for (const [value, name] of [
+    [true, ''],
+    ['', ''],
+    ['true', ''],
+    ['bold', 'bold'],
+  ] as const) {
+    await page.evaluate((arrows) => void window.railcraft('#area', { arrows: arrows as boolean }), value);
+    await expect(arrows).toHaveCount(4);
+    await expect(page.locator('#area > rail-bars')).toHaveAttribute('arrows', name);
+    expect((await track.boundingBox())!.height).toBeCloseTo(full - 40, 0);
+  }
+  for (const value of ['false', false]) {
+    await page.evaluate(() => void window.railcraft('#area', { arrows: true }));
+    await page.evaluate((arrows) => void window.railcraft('#area', { arrows: arrows as boolean }), value);
+    await expect(arrows).toHaveCount(0);
+    expect((await track.boundingBox())!.height).toBeCloseTo(full, 0);
+  }
+});
+
+test('arrows: sit at the four ends without touching each other', async ({ page }) => {
+  await mount(page, WIDE, { arrows: true });
+  const area = (await page.locator('#area').boundingBox())!;
+  const [up, down] = [await arrowAt(page, 'y', 'start'), await arrowAt(page, 'y', 'end')];
+  const [left, right] = [await arrowAt(page, 'x', 'start'), await arrowAt(page, 'x', 'end')];
+  expect(up[1]).toBeLessThan(area.y + 20);
+  expect(down[1]).toBeGreaterThan(area.y + area.height - 40);
+  expect(down[1]).toBeLessThan(left[1] - 10);
+  expect(left[0]).toBeLessThan(area.x + 20);
+  expect(right[0]).toBeGreaterThan(area.x + area.width - 40);
+  expect(right[0]).toBeLessThan(down[0] - 10);
+});
+
+test('arrows: a click scrolls one step, in all four directions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mount(page, WIDE, { arrows: true });
+  await page.mouse.click(...(await arrowAt(page, 'y', 'end')));
+  await page.mouse.click(...(await arrowAt(page, 'y', 'end')));
+  expect(await scrolled(page)).toEqual([120, 0]);
+  await page.mouse.click(...(await arrowAt(page, 'x', 'end')));
+  await page.mouse.click(...(await arrowAt(page, 'x', 'end')));
+  expect(await scrolled(page)).toEqual([120, 120]);
+  await page.mouse.click(...(await arrowAt(page, 'y', 'start')));
+  await page.mouse.click(...(await arrowAt(page, 'x', 'start')));
+  expect(await scrolled(page)).toEqual([60, 60]);
+  // Only the main button counts.
+  await page.mouse.click(...(await arrowAt(page, 'y', 'end')), { button: 'right' });
+  expect(await scrolled(page)).toEqual([60, 60]);
+});
+
+test('arrows: holding one keeps scrolling until it is let go', async ({ page }) => {
+  await mount(page, WIDE, { arrows: true });
+  const arrow = page.locator('#area [axis=y] > rail-arrow[to=end]');
+  await page.mouse.move(...(await arrowAt(page, 'y', 'end')));
+  await page.mouse.down();
+  await expect(arrow).toHaveAttribute('press');
+  await expect.poll(async () => (await scrolled(page))[0]).toBeGreaterThan(300);
+  await page.mouse.up();
+  await expect(arrow).not.toHaveAttribute('press');
+  await settle(page);
+  const [stopped] = await scrolled(page);
+  await page.waitForTimeout(150);
+  expect((await scrolled(page))[0]).toBe(stopped);
+
+  // Taking the scrollbar away stops it too, and leaves nothing behind.
+  await scrollTo(page, 0);
+  await page.mouse.down();
+  await expect.poll(async () => (await scrolled(page))[0]).toBeGreaterThan(150);
+  await page.evaluate(() => window.railcraft('#area')!.destroy());
+  await settle(page);
+  const [left] = await scrolled(page);
+  await page.waitForTimeout(150);
+  expect((await scrolled(page))[0]).toBe(left);
+  expect(await page.locator('#area').evaluate((el) => el.getAttributeNames())).toEqual(['id', 'class']);
+});
+
+test('arrows: right to left', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mount(page, WIDE.replace('id="area"', 'id="area" dir="rtl"'), { arrows: true });
+  const [start] = await arrowAt(page, 'x', 'start');
+  const end = await arrowAt(page, 'x', 'end');
+  expect(end[0]).toBeLessThan(start);
+  await page.mouse.click(...end);
+  expect(await scrolled(page)).toEqual([0, -60]);
+});
+
+test('arrows: never make a low box scroll further than its content', async ({ page }) => {
+  await mount(page, TALL.replace('id="area"', 'id="area" style="height: 30px"'), { arrows: true });
+  await scrollTo(page, 9999);
+  expect(await page.locator('#area').evaluate((el) => el.scrollHeight)).toBe(1500);
+});
+
 test('nested areas each get their own bar, and the inner one does not stretch the outer', async ({ page }) => {
   await mount(page, `<div id="outer" class="area" style="height: 250px">${TALL}<p>after</p></div>`);
   await page.evaluate(() => void window.railcraft('#outer'));

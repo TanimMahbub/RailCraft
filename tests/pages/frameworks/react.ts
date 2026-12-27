@@ -13,7 +13,7 @@ function App() {
     on &&
       h(
         RailCraft,
-        { id: 'area', theme, hide: 'leave', cursor: 'grab', style: { height: 200, overflow: 'auto' } },
+        { id: 'area', theme, hide: 'leave', cursor: 'grab', arrows: true, style: { height: 200, overflow: 'auto' } },
         h('div', { style: { height: 900 } }, 'content'),
       ),
   );
