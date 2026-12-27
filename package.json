@@ -1,6 +1,6 @@
 {
   "name": "railcraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Beautiful custom scrollbars for any website. 14 themes, under 3 KB, no dependencies. For React, Vue, Angular, Svelte, Solid, WordPress and plain HTML.",
   "keywords": [
     "scrollbar",
