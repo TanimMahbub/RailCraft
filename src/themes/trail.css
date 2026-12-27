@@ -2,20 +2,17 @@
 rail-bars[theme='trail'] {
   --rail-live: 1;
   --_size: var(--rail-size, 10px);
-  --_wide: var(--rail-size-hover, 12px);
+  --_wide: var(--rail-size-hover, max(var(--_size), 12px));
   --_gap: var(--rail-gap, 4px);
   --_min: var(--rail-min, 28px);
   --_max: var(--rail-max, 28px);
   --_fill: var(--rail-color, #e8552d);
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 16%, transparent));
   --_groove-on: var(--_groove);
-  --_ink: var(--rail-arrow-color, var(--_fill));
-  --_ink-on: var(--_ink);
   --_shape: var(--_bold);
 }
 
 rail-bars[theme='trail'] rail-track::before {
-  inset-block-end: calc(var(--_gap) + var(--_size) / 2 - 2px);
   block-size: 4px;
   background: linear-gradient(var(--_along), var(--_fill) calc(var(--rail-progress) * 100%), var(--_groove) 0);
 }
@@ -23,4 +20,18 @@ rail-bars[theme='trail'] rail-track::before {
 rail-bars[theme='trail'] rail-handle::before {
   background: var(--_fill);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+rail-bars[theme='trail'] rail-arrow {
+  --_ink: var(--rail-arrow-color, var(--_fill));
+  --_ink-on: color-mix(in srgb, var(--_ink) 78%, currentColor);
+}
+
+/* The last arrow lights up when the line reaches it. */
+rail-bars[theme='trail'] rail-arrow[to='end'] {
+  --_there: clamp(0%, (var(--rail-progress) - 0.97) * 4000%, 100%);
+  --_ink: var(
+    --rail-arrow-color,
+    color-mix(in srgb, var(--_fill) var(--_there), color-mix(in srgb, currentColor 38%, transparent))
+  );
 }

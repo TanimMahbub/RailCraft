@@ -1,11 +1,11 @@
 /* A machined bar with a grip, in a milled channel. */
 rail-bars[theme='steel'] {
   --_size: var(--rail-size, 14px);
-  --_wide: var(--rail-size-hover, 14px);
+  --_wide: var(--rail-size-hover, var(--_size));
   --_min: var(--rail-min, 44px);
   --_radius: var(--rail-radius, 4px);
   --_steel: var(--rail-color, #b9c0c9);
-  --_glyph: 8px;
+  --_unit: 17px;
   --_ink: var(--rail-arrow-color, rgb(0 0 0 / 0.65));
   --_ink-on: var(--rail-arrow-color, #000);
   --_shape: var(--_triangle);
@@ -20,7 +20,6 @@ rail-bars[theme='steel'] rail-track::before {
 
 rail-bars[theme='steel'] :is(rail-handle, rail-arrow)::before {
   inset-inline: 1px;
-  inset-block-end: calc(var(--_gap) + 1px);
   block-size: calc(var(--_size) - 2px);
   border-radius: calc(var(--_radius) - 1px);
   background:
@@ -43,7 +42,8 @@ rail-bars[theme='steel'] rail-handle::after {
   position: absolute;
   inset-inline-start: calc(50% - 7px);
   inline-size: 14px;
-  inset-block-end: calc(var(--_gap) + 3px);
+  inset-block: 0;
+  margin-block: auto;
   block-size: calc(var(--_size) - 6px);
   background: repeating-linear-gradient(
     var(--_along),
@@ -53,11 +53,13 @@ rail-bars[theme='steel'] rail-handle::after {
   );
 }
 
-rail-bars[theme='steel'] rail-track:is(:hover, [drag]) rail-handle::before {
+rail-bars[theme='steel'] rail-track:is(:hover, [drag]) rail-handle::before,
+rail-bars[theme='steel'] rail-arrow:is(:hover, [press])::before {
   filter: brightness(1.08);
 }
 
 rail-bars[theme='steel'] rail-arrow::before {
   content: '';
-  inline-size: calc(var(--_size) - 2px);
+  inline-size: calc(var(--_button) - 2px);
+  block-size: calc(var(--_button) - 2px);
 }

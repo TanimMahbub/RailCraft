@@ -1,11 +1,11 @@
 /* Almost nothing, until you reach for it. */
 rail-bars[theme='hairline'] {
   --_size: var(--rail-size, 2px);
-  --_wide: var(--rail-size-hover, 6px);
+  --_wide: var(--rail-size-hover, max(var(--_size), 6px));
   --_gap: var(--rail-gap, 2px);
   --_inset: var(--rail-inset, 2px);
+  --_hit: max(var(--_wide) + 2 * var(--_gap), 12px);
   --_color: var(--rail-color, color-mix(in srgb, currentColor 55%, transparent));
   --_groove-on: var(--rail-track-hover, transparent);
-  --_glyph: 9px;
-  --_shape: polygon(50% 22%, 100% 70%, 92% 78%, 50% 38%, 8% 78%, 0 70%);
+  --_shape: path('M1.6 7.5l4-3.9a.6.6 0 0 1 .8 0l4 3.9a.6.6 0 0 1-.8.9L6 4.9 2.4 8.4a.6.6 0 0 1-.8-.9z');
 }

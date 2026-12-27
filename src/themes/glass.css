@@ -1,13 +1,14 @@
 /* A frosted lens. The content behind it blurs as it passes. */
 rail-bars[theme='glass'] {
   --_size: var(--rail-size, 12px);
-  --_wide: var(--rail-size-hover, 16px);
-  --_gap: var(--rail-gap, 4px);
+  --_wide: var(--rail-size-hover, max(var(--_size), 16px));
+  --_gap: var(--rail-gap, 3px);
   --_min: var(--rail-min, 44px);
+  --_button: max(var(--_wide) + 2px, 18px);
+  --_unit: 18px;
   --_color: var(--rail-color, color-mix(in srgb, currentColor 14%, transparent));
-  --_color-on: var(--rail-color-hover, color-mix(in srgb, currentColor 22%, transparent));
-  --_glyph: 8px;
-  --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 75%, transparent));
+  --_color-on: var(--rail-color-hover, color-mix(in srgb, currentColor 24%, transparent));
+  --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 85%, transparent));
   --_ink-on: var(--rail-arrow-color, currentColor);
 }
 
@@ -24,4 +25,8 @@ rail-bars[theme='glass'] :is(rail-handle, rail-arrow)::before {
 rail-bars[theme='glass'] rail-arrow::before {
   content: '';
   background: var(--_color);
+}
+
+rail-bars[theme='glass'] rail-arrow:is(:hover, [press])::before {
+  background: color-mix(in srgb, currentColor 34%, transparent);
 }

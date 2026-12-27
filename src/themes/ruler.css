@@ -2,15 +2,15 @@
 rail-bars[theme='ruler'] {
   --rail-live: 1;
   --_size: var(--rail-size, 16px);
-  --_wide: var(--rail-size-hover, 16px);
+  --_wide: var(--rail-size-hover, var(--_size));
   --_gap: var(--rail-gap, 0px);
   --_inset: var(--rail-inset, 6px);
   --_min: 17px;
   --_max: 17px;
   --_needle: var(--rail-color, #e0342b);
-  --_groove: var(--rail-track, color-mix(in srgb, currentColor 48%, transparent));
-  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 75%, transparent));
-  --_ink: var(--rail-arrow-color, var(--_groove-on));
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 55%, transparent));
+  --_groove-on: var(--rail-track-hover, var(--_groove));
+  --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 72%, transparent));
   --_ink-on: var(--rail-arrow-color, var(--_needle));
   --_shape: var(--_arrow);
 }

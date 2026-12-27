@@ -1,34 +1,25 @@
 /* A dotted line with a pill sliding over it. */
 rail-bars[theme='dots'] {
   --_size: var(--rail-size, 8px);
-  --_wide: var(--rail-size-hover, 8px);
+  --_wide: var(--rail-size-hover, var(--_size));
   --_gap: var(--rail-gap, 5px);
   --_inset: var(--rail-inset, 6px);
   --_min: var(--rail-min, 24px);
-  --_color: var(--rail-color, color-mix(in srgb, currentColor 80%, transparent));
+  --_color: var(--rail-color, color-mix(in srgb, currentColor 78%, Canvas));
   --_color-on: var(--rail-color-hover, var(--rail-color, currentColor));
-  --_groove: var(--rail-track, color-mix(in srgb, currentColor 42%, transparent));
-  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 65%, transparent));
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 48%, transparent));
+  --_groove-on: var(--rail-track-hover, var(--_groove));
 }
 
 rail-bars[theme='dots'] rail-track::before {
+  block-size: 8px;
   border-radius: 0;
-  background: radial-gradient(circle, var(--_groove) 1.2px, transparent 1.8px) center / var(--_size) var(--_size) round;
-}
-
-/* The dots must not show through the pill. */
-rail-bars[theme='dots'] rail-handle::before {
-  background: linear-gradient(var(--_color), var(--_color)) Canvas;
+  background: radial-gradient(circle, var(--_groove) 1.2px, transparent 1.8px) center / 8px 8px round;
 }
 
 /* Dots again, five of them. */
-rail-bars[theme='dots'][arrows=''] {
-  --_glyph: 13px;
-}
-
 rail-bars[theme='dots'][arrows=''] rail-arrow {
-  --_dot: var(--_ink) 1.2px, transparent 1.8px;
-  --_shape: none;
+  --_dot: var(--_ink) 1.4px, transparent 2px;
 }
 
 rail-bars[theme='dots'][arrows=''] rail-arrow:is(:hover, [press]) {
@@ -36,8 +27,11 @@ rail-bars[theme='dots'][arrows=''] rail-arrow:is(:hover, [press]) {
 }
 
 rail-bars[theme='dots'][arrows=''] rail-arrow::after {
+  inline-size: 16px;
+  block-size: 16px;
   background:
-    radial-gradient(circle at 50% 24%, var(--_dot)), radial-gradient(circle at 31% 47%, var(--_dot)),
-    radial-gradient(circle at 69% 47%, var(--_dot)), radial-gradient(circle at 12% 70%, var(--_dot)),
-    radial-gradient(circle at 88% 70%, var(--_dot));
+    radial-gradient(circle at 8px 4px, var(--_dot)), radial-gradient(circle at 5px 7px, var(--_dot)),
+    radial-gradient(circle at 11px 7px, var(--_dot)), radial-gradient(circle at 2px 10px, var(--_dot)),
+    radial-gradient(circle at 14px 10px, var(--_dot));
+  clip-path: none;
 }

@@ -1,13 +1,14 @@
 /* A pill resting in a carved groove. */
 rail-bars[theme='inset'] {
   --_size: var(--rail-size, 14px);
-  --_wide: var(--rail-size-hover, 14px);
+  --_wide: var(--rail-size-hover, var(--_size));
+  --_button: max(var(--_wide), 16px);
+  --_unit: 16px;
   --_color: var(--rail-color, color-mix(in srgb, currentColor 46%, transparent));
   --_groove: var(--rail-track, color-mix(in srgb, currentColor 11%, transparent));
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 15%, transparent));
-  --_glyph: 8px;
-  --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 60%, transparent));
-  --_ink-on: var(--rail-arrow-color, color-mix(in srgb, currentColor 85%, transparent));
+  --_ink: var(--rail-arrow-color, color-mix(in srgb, currentColor 58%, transparent));
+  --_ink-on: var(--rail-arrow-color, color-mix(in srgb, currentColor 90%, transparent));
 }
 
 rail-bars[theme='inset'] :is(rail-track, rail-arrow)::before {
@@ -18,11 +19,14 @@ rail-bars[theme='inset'] :is(rail-track, rail-arrow)::before {
 
 rail-bars[theme='inset'] rail-handle::before {
   inset-inline: 3px;
-  inset-block-end: calc(var(--_gap) + 3px);
   block-size: calc(var(--_size) - 6px);
 }
 
 rail-bars[theme='inset'] rail-arrow::before {
   content: '';
   background: var(--_groove);
+}
+
+rail-bars[theme='inset'] rail-arrow:is(:hover, [press])::before {
+  background: color-mix(in srgb, currentColor 22%, transparent);
 }

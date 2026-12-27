@@ -117,7 +117,9 @@ i svg {
   --face: #fff;
   --side-face: #a9bcc6;
   --text: var(--ink);
+  --moved: 0px;
 
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -136,10 +138,18 @@ i svg {
     inset 0 0 0 1px rgb(0 0 0 / 0.07),
     0 4px 0 var(--side-face),
     0 10px 18px rgb(6 30 40 / 0.22);
+  translate: 0 var(--moved);
+}
+
+/* The key moves, the area that feels the pointer does not. Without this the edges flicker. */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--moved)) 0 calc(var(--moved) - 4px);
 }
 
 .btn:hover {
-  translate: 0 -1px;
+  --moved: -1px;
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.07),
     0 5px 0 var(--side-face),
@@ -148,7 +158,7 @@ i svg {
 
 .btn:active,
 .btn[aria-pressed='true'] {
-  translate: 0 3px;
+  --moved: 3px;
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.1),
     0 1px 0 var(--side-face),
@@ -241,7 +251,9 @@ i svg {
   height: 68px;
   padding: 0 var(--side);
   background: #fff;
-  box-shadow: 0 1px 0 rgb(6 30 40 / 0.12);
+  box-shadow:
+    0 1px 0 rgb(6 30 40 / 0.12),
+    0 -2px 0 #fff;
 }
 
 .top .btn {
@@ -404,8 +416,9 @@ rail-bars[theme='express'] {
 }
 
 rail-bars[theme='express'] rail-track::before {
+  inset-block: auto calc(var(--_gap) - 5px);
+  margin: 0;
   block-size: 5px;
-  inset-block-end: calc(var(--_gap) - 5px);
   border-radius: 0;
   background: linear-gradient(#c9ced6 2px, #4b5260 0);
 }
