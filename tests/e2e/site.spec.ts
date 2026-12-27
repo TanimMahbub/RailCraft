@@ -11,7 +11,9 @@ for (const width of [390, 720, 1440]) {
 
     await expect(page.locator('.panel > rail-bars')).toHaveCount(14);
     await expect(page.locator('body')).not.toContainText(/NaN|undefined|SimpleBar|OverlayScrollbars|malihu/i);
-    const spare = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const spare = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
     expect(spare).toBe(0);
 
     // Drag the train.
@@ -74,7 +76,10 @@ test('the scrollbar samples stay below the sticky top bar', async ({ page }) => 
     tracks
       .map((track) => track.getBoundingClientRect())
       .filter(({ top }) => top < 50)
-      .map(({ left, top, width }) => document.elementFromPoint(left + width / 2, top + 10)?.closest('.top, .tile')?.className),
+      .map(
+        ({ left, top, width }) =>
+          document.elementFromPoint(left + width / 2, top + 10)?.closest('.top, .tile')?.className,
+      ),
   );
   expect(onTop).toEqual(Array(7).fill('top'));
 });

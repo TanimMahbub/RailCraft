@@ -51,7 +51,9 @@ rail-bars[theme='ruler'] rail-handle::after {
   border-radius: 3px;
   background: var(--_needle);
   color: #fff;
-  font: 600 11px/1.2 ui-monospace, monospace;
+  font:
+    600 11px/1.2 ui-monospace,
+    monospace;
   opacity: 0;
   transition: opacity 0.15s;
 }

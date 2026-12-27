@@ -22,7 +22,8 @@ const random = () => {
   return seed / 2147483647;
 };
 const between = (from: number, to: number) => from + random() * (to - from);
-const times_ = (count: number, draw: (i: number) => string) => Array.from({ length: count }, (_, i) => draw(i)).join('');
+const times_ = (count: number, draw: (i: number) => string) =>
+  Array.from({ length: count }, (_, i) => draw(i)).join('');
 
 const gradient = (id: string, colors: string[]) =>
   `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${W}">${colors
@@ -39,7 +40,12 @@ const bay = (x: number, centre: number, half: number) => {
 };
 const nearBay = (x: number) => bay(x, 2840, 480);
 
-const farTop = (x: number) => 400 - 74 * Math.abs(Math.sin(x / 210 + 1)) ** 1.4 - 46 * Math.sin(x / 520) - 20 * Math.sin(x / 63) + bay(x, 2450, 760) * 190;
+const farTop = (x: number) =>
+  400 -
+  74 * Math.abs(Math.sin(x / 210 + 1)) ** 1.4 -
+  46 * Math.sin(x / 520) -
+  20 * Math.sin(x / 63) +
+  bay(x, 2450, 760) * 190;
 const midTop = (x: number) => 470 - 46 * Math.sin(x / 330 + 2) - 16 * Math.sin(x / 120) + bay(x, 2690, 640) * 170;
 const nearTop = (x: number) => 552 - 30 * Math.sin(x / 250) - 14 * Math.sin(x / 97 + 1) + nearBay(x) * 130;
 
@@ -63,7 +69,9 @@ const tree = (x: number) => {
 const turbine = (x: number, tall: number, turn: number) => {
   const y = midTop(x) + 6;
   const blade = `<path d="M0 0q5 ${-tall * 0.2} 0 ${-tall * 0.55}q-4 ${tall * 0.3} 0 ${tall * 0.55}"/>`;
-  return `<g fill="#fff"><path d="M${x - 2} ${y}l1-${tall}h2l1 ${tall}z"/><g transform="translate(${x} ${y - tall}) rotate(${turn})">${[0, 120, 240]
+  return `<g fill="#fff"><path d="M${x - 2} ${y}l1-${tall}h2l1 ${tall}z"/><g transform="translate(${x} ${y - tall}) rotate(${turn})">${[
+    0, 120, 240,
+  ]
     .map((angle) => `<g transform="rotate(${angle})">${blade}</g>`)
     .join('')}</g></g>`;
 };
@@ -78,18 +86,20 @@ const house = (x: number, ground = nearTop(x) + 14, wall = '#0b102c') => {
       if (random() > 0.42) windows += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="5" height="7"/>`;
     }
   }
-  const roof = random() > 0.5 ? `<path fill="${wall}" d="M${x - 3} ${top}l${wide / 2 + 3}-18 ${wide / 2 + 3} 18z"/>` : '';
+  const roof =
+    random() > 0.5 ? `<path fill="${wall}" d="M${x - 3} ${top}l${wide / 2 + 3}-18 ${wide / 2 + 3} 18z"/>` : '';
   return `${roof}<rect fill="${wall}" x="${x}" y="${top}" width="${wide}" height="${tall + 30}"/><g fill="#ffd57e">${windows}</g>`;
 };
 
-const arch = (x: number) =>
-  `<path d="M${x} ${TRACK + 6}h96v${H - TRACK}h-14v-14a34 34 0 0 0-68 0v14h-14z"/>`;
+const arch = (x: number) => `<path d="M${x} ${TRACK + 6}h96v${H - TRACK}h-14v-14a34 34 0 0 0-68 0v14h-14z"/>`;
 
 /** The long landscape in the hero. It runs from sunrise to night. */
 export function panorama(): string {
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
   <defs>
-    ${Object.entries(palette).map(([id, colors]) => gradient(id, colors)).join('')}
+    ${Object.entries(palette)
+      .map(([id, colors]) => gradient(id, colors))
+      .join('')}
     <linearGradient id="fade" x2="0" y2="1"><stop offset=".25" stop-color="#000"/><stop offset=".72" stop-color="#fff"/></linearGradient>
     <mask id="lower"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
     <radialGradient id="glow"><stop stop-color="#ffe9b0"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9d5c" stop-opacity="0"/></radialGradient>
@@ -149,6 +159,10 @@ export function ridge(far: string, near: string, phase: number): string {
 
 /** The town at the end of the line. */
 export function town(wall: string): string {
-  const stars = times_(90, () => `<circle cx="${between(0, 2400).toFixed(0)}" cy="${between(0, 150).toFixed(0)}" r="${between(0.6, 1.8).toFixed(1)}" opacity="${between(0.3, 0.9).toFixed(2)}"/>`);
+  const stars = times_(
+    90,
+    () =>
+      `<circle cx="${between(0, 2400).toFixed(0)}" cy="${between(0, 150).toFixed(0)}" r="${between(0.6, 1.8).toFixed(1)}" opacity="${between(0.3, 0.9).toFixed(2)}"/>`,
+  );
   return `<svg viewBox="0 0 2400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff">${stars}</g>${times_(40, (i) => house(i * 61, 214, wall))}<path fill="${wall}" d="M0 212h2400v28H0z"/></svg>`;
 }

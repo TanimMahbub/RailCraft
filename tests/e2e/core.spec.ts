@@ -110,7 +110,14 @@ for (const [name, style] of [
     }, html);
     await page.evaluate(() => void window.railcraft('#area'));
 
-    for (const [top, left] of [[0, 0], [13, 5], [500, 400], [9999, 0], [9999, 9999], [0, 9999]]) {
+    for (const [top, left] of [
+      [0, 0],
+      [13, 5],
+      [500, 400],
+      [9999, 0],
+      [9999, 9999],
+      [0, 9999],
+    ]) {
       await scrollTo(page, top, left);
       const now = await look(page);
       const at = `scrolled to ${top}, ${left}`;
@@ -198,10 +205,7 @@ test('it follows content that grows, shrinks, is replaced or disappears', async 
 });
 
 test('right-to-left puts the bar on the left and reverses the bottom one', async ({ page }) => {
-  await mount(
-    page,
-    '<div id="area" class="area" dir="rtl" style="padding: 20px"><div class="tall wide"></div></div>',
-  );
+  await mount(page, '<div id="area" class="area" dir="rtl" style="padding: 20px"><div class="tall wide"></div></div>');
   const start = await look(page);
   expect(start.y.left).toBe(0);
   expect(Math.abs(start.handleX.right - start.x.right)).toBeLessThanOrEqual(1);
@@ -289,13 +293,15 @@ test('calling it twice updates, and destroy leaves nothing behind', async ({ pag
     return { same: one === two, theme, count, html: document.querySelector('#stage')!.innerHTML };
   });
   expect(result).toEqual({ same: true, theme: 'glass', count: 1, html: TALL });
-  expect(await page.evaluate(() => {
-    try {
-      window.railcraft('#nope');
-    } catch (error) {
-      return (error as Error).message;
-    }
-  })).toContain('#nope');
+  expect(
+    await page.evaluate(() => {
+      try {
+        window.railcraft('#nope');
+      } catch (error) {
+        return (error as Error).message;
+      }
+    }),
+  ).toContain('#nope');
 });
 
 test('it works inside a dialog in the top layer', async ({ page }) => {

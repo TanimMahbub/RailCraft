@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  createElement,
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  type HTMLAttributes,
-  type RefObject,
-} from 'react';
+import { createElement, forwardRef, useCallback, useEffect, useRef, type HTMLAttributes, type RefObject } from 'react';
 import { railcraft, type RailOptions } from './index.js';
 
 /** Gives the element behind `ref` a RailCraft scrollbar: `<div ref={ref}>`. */

@@ -16,7 +16,9 @@ declare const __SIZES__: Record<string, number>;
 type Icon = keyof typeof icons;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const all = <T extends HTMLElement>(selector: string, from: ParentNode = document) => [...from.querySelectorAll<T>(selector)];
+const all = <T extends HTMLElement>(selector: string, from: ParentNode = document) => [
+  ...from.querySelectorAll<T>(selector),
+];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Every scrollbar on this page can be grabbed. */
 const rail = (el: HTMLElement, options?: RailOptions) => railcraft(el, { cursor: 'grab', ...options });
@@ -72,7 +74,9 @@ const sections = new IntersectionObserver(
 all('main > section').forEach((section) => sections.observe(section));
 
 // The way back up shows once the landscape is out of sight.
-new IntersectionObserver(([{ isIntersecting }]) => $('to-top').classList.toggle('on', !isIntersecting)).observe($('start'));
+new IntersectionObserver(([{ isIntersecting }]) => $('to-top').classList.toggle('on', !isIntersecting)).observe(
+  $('start'),
+);
 
 // Themes
 const cards = $('cards');
@@ -176,13 +180,20 @@ const colors = ['#d8352a', '#f2a51a', '#1f9d63', '#1683c9', '#7a4fd0', '#10222b'
 // Each tile holds a still copy of the real scrollbar.
 $('tiles').innerHTML = themes
   .map(
-    (theme, i) => `<label title="${theme}"><input type="radio" name="theme" value="${theme}" aria-label="${theme}" ${i ? '' : 'checked'} />
+    (
+      theme,
+      i,
+    ) => `<label title="${theme}"><input type="radio" name="theme" value="${theme}" aria-label="${theme}" ${i ? '' : 'checked'} />
       <span class="tile ${theme}"><rail-bars theme="${theme}"><rail-view><rail-track axis="y"><rail-handle></rail-handle></rail-track></rail-view></rail-bars></span></label>`,
   )
   .join('');
-$('swatches').innerHTML = `<label title="From the theme"><input type="radio" name="color" value="" aria-label="From the theme" checked /><span class="auto"></span></label>${colors
-  .map((color) => `<label title="${color}"><input type="radio" name="color" value="${color}" aria-label="${color}" /><span style="background:${color}"></span></label>`)
-  .join('')}`;
+$('swatches').innerHTML =
+  `<label title="From the theme"><input type="radio" name="color" value="" aria-label="From the theme" checked /><span class="auto"></span></label>${colors
+    .map(
+      (color) =>
+        `<label title="${color}"><input type="radio" name="color" value="${color}" aria-label="${color}" /><span style="background:${color}"></span></label>`,
+    )
+    .join('')}`;
 sheet.innerHTML = `<div>${panels
   .filter(({ theme }) => ['line', 'trail', 'aurora', 'bead'].includes(theme))
   .map(({ html }) => `<section>${html}</section>`)
@@ -205,7 +216,11 @@ function play() {
   sheet.classList.toggle('wide', field('wide').checked);
   $('stage').classList.toggle('dark', field('dark').checked);
 
-  const options: RailOptions = { theme: value('theme'), hide: value('hide') as RailOptions['hide'], cursor: value('cursor') as RailOptions['cursor'] };
+  const options: RailOptions = {
+    theme: value('theme'),
+    hide: value('hide') as RailOptions['hide'],
+    cursor: value('cursor') as RailOptions['cursor'],
+  };
   railcraft(sheet, options);
 
   // Until a slider is moved, it shows what the theme uses.
@@ -274,12 +289,38 @@ $('night').addEventListener('click', ({ currentTarget }) => {
 
 // Behaviour: boxes inside a box
 const board: [string, string[]][] = [
-  ['Waiting', ['Repaint the signal box', 'Order new benches', 'Plan the summer timetable', 'Fix the station clock', 'Count the lost umbrellas', 'Test the snow plough']],
-  ['On track', ['Replace platform lamps', 'Print the night map', 'Train the new guard', 'Clean the glass roof', 'Oil the points']],
-  ['Arrived', ['Open the café at six', 'Number every coach', 'Plant the flower beds', 'Mend the footbridge', 'Polish the bell', 'Thank the volunteers']],
+  [
+    'Waiting',
+    [
+      'Repaint the signal box',
+      'Order new benches',
+      'Plan the summer timetable',
+      'Fix the station clock',
+      'Count the lost umbrellas',
+      'Test the snow plough',
+    ],
+  ],
+  [
+    'On track',
+    ['Replace platform lamps', 'Print the night map', 'Train the new guard', 'Clean the glass roof', 'Oil the points'],
+  ],
+  [
+    'Arrived',
+    [
+      'Open the café at six',
+      'Number every coach',
+      'Plant the flower beds',
+      'Mend the footbridge',
+      'Polish the bell',
+      'Thank the volunteers',
+    ],
+  ],
 ];
 $('board').innerHTML = `<div>${board
-  .map(([title, items]) => `<section><h4>${title}</h4><ul tabindex="0" aria-label="${title}">${items.map((item) => `<li>${item}</li>`).join('')}</ul></section>`)
+  .map(
+    ([title, items]) =>
+      `<section><h4>${title}</h4><ul tabindex="0" aria-label="${title}">${items.map((item) => `<li>${item}</li>`).join('')}</ul></section>`,
+  )
   .join('')}</div>`;
 rail($('board'), { theme: 'line' });
 all('ul', $('board')).forEach((list) => rail(list, { theme: 'line' }));
@@ -289,7 +330,10 @@ const tabs = $('tabs');
 const panel = $('setup-code');
 const names = Object.keys(setup);
 tabs.innerHTML = names
-  .map((name, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="setup-code">${icon(name as Icon)}${name}</button>`)
+  .map(
+    (name, i) =>
+      `<button type="button" role="tab" id="tab-${i}" aria-controls="setup-code">${icon(name as Icon)}${name}</button>`,
+  )
   .join('');
 const tabList = all('button', tabs);
 function open(index: number, focus = false) {

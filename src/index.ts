@@ -49,8 +49,7 @@ const GRAB = 'data-railcraft-grab';
 /** The running scrollbars, with the element each one sits in. */
 const rails = new WeakMap<Element, { rail: Rail; host: Element }>();
 
-const add = (parent: Element, name: string) =>
-  parent.appendChild(document.createElement(name));
+const add = (parent: Element, name: string) => parent.appendChild(document.createElement(name));
 
 /**
  * Gives a scrolling element a RailCraft scrollbar. Pass `document.body` for the whole page.
@@ -101,8 +100,7 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
     track.setAttribute('axis', y ? 'y' : 'x');
 
     const range = () => el[`scroll${size}`] - el[`client${size}`];
-    const shift = (part: number) =>
-      `translate${y ? 'Y' : 'X'}(${travel * part * (rtl && !y ? -1 : 1)}px)`;
+    const shift = (part: number) => `translate${y ? 'Y' : 'X'}(${travel * part * (rtl && !y ? -1 : 1)}px)`;
 
     /** Moves the handle by hand, in browsers without scroll timelines. */
     const place = () => {
@@ -209,17 +207,13 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
   const settle = () => {
     if (!page) {
       box.removeAttribute(FIX);
-      const fix =
-        (css.position === 'static' ? 'position ' : '') +
-        (css.overflow === 'visible' ? 'overflow' : '');
+      const fix = (css.position === 'static' ? 'position ' : '') + (css.overflow === 'visible' ? 'overflow' : '');
       if (fix) box.setAttribute(FIX, fix);
     }
     measure();
   };
 
-  const sizes = new ResizeObserver((entries) =>
-    entries.some((entry) => entry.target === el) ? settle() : measure(),
-  );
+  const sizes = new ResizeObserver((entries) => (entries.some((entry) => entry.target === el) ? settle() : measure()));
   const content = new MutationObserver((records) => {
     for (const { target: parent, addedNodes, removedNodes } of records) {
       if (parent !== host) continue;
