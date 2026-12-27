@@ -11,7 +11,7 @@ function App() {
       <button id="theme" onClick={() => setTheme('glass')}>theme</button>
       <button id="remove" onClick={() => setOn(false)}>remove</button>
       <Show when={on()}>
-        <div id="area" ref={rail(() => ({ theme: theme(), hide: 'leave' }))} style="height: 200px; overflow: auto">
+        <div id="area" ref={rail(() => ({ theme: theme(), hide: 'leave', cursor: 'grab' }))} style="height: 200px; overflow: auto">
           <div style="height: 900px">content</div>
         </div>
       </Show>

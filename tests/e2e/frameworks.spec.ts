@@ -16,6 +16,7 @@ for (const name of ['react', 'vue', 'angular', 'svelte', 'solid', 'element', 'sc
     await expect(bars).toHaveCount(1);
     await expect(bars).toHaveAttribute('theme', 'line');
     await expect(bars).toHaveAttribute('hide', 'leave');
+    await expect(bars).toHaveAttribute('cursor', 'grab');
     await expect(bars.locator('rail-track[axis=y]')).toBeAttached();
     await expect(bars.locator('rail-track[axis=x]')).toBeHidden();
 
@@ -26,6 +27,7 @@ for (const name of ['react', 'vue', 'angular', 'svelte', 'solid', 'element', 'sc
 
     await page.click('#theme');
     await expect(bars).toHaveAttribute('theme', 'glass');
+    await expect(bars).toHaveAttribute('cursor', 'grab');
     await expect(bars).toHaveCount(1);
     await page.click('#remove');
     await expect(page.locator('#area > rail-bars')).toHaveCount(0);

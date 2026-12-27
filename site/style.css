@@ -382,14 +382,6 @@ rail-bars[theme='express'] rail-handle::before {
   background: url('./train.svg') right / auto 100% no-repeat;
 }
 
-rail-bars[theme='express'] rail-handle {
-  cursor: grab;
-}
-
-rail-bars[theme='express'] rail-track[drag] rail-handle {
-  cursor: grabbing;
-}
-
 @container (width < 700px) {
   rail-bars[theme='express'] {
     --_length: 36.2cqh;
@@ -1024,6 +1016,25 @@ label:hover > .tile {
   font-weight: 600;
   text-align: center;
   line-height: 1.15;
+}
+
+.pointers span {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Each choice shows its own pointer. */
+.pointers [value='arrow'] + span {
+  cursor: default;
+}
+
+.pointers [value='grab'] + span {
+  cursor: grab;
+}
+
+.pointers [value='grab'] + span:active {
+  cursor: grabbing;
 }
 
 .segments span:hover {

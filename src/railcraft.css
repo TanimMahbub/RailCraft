@@ -99,6 +99,7 @@ rail-track {
   inset-block-end: 0;
   block-size: var(--_hit);
   pointer-events: auto;
+  cursor: default;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -156,6 +157,20 @@ rail-handle::before {
 
 rail-handle::before {
   background: var(--_color);
+}
+
+/* The mouse pointer. With "grab", the empty track keeps the pointing hand, because a click there jumps. */
+rail-bars:is([cursor='hand'], [cursor='grab']) rail-track {
+  cursor: pointer;
+}
+
+rail-bars[cursor='grab'] rail-handle {
+  cursor: grab;
+}
+
+rail-bars[cursor='grab'] rail-track[drag],
+rail-bars[cursor='grab'] rail-track[drag] rail-handle {
+  cursor: grabbing;
 }
 
 /* Fading out */

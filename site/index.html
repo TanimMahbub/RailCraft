@@ -75,6 +75,14 @@
                 <label><input type="radio" name="hide" value="leave" /><span>On leave</span></label>
               </div>
             </fieldset>
+            <fieldset>
+              <legend>Mouse pointer</legend>
+              <div class="segments pointers">
+                <label><input type="radio" name="cursor" value="arrow" /><span><i data-icon="arrow"></i>Arrow</span></label>
+                <label><input type="radio" name="cursor" value="hand" /><span><i data-icon="point"></i>Hand</span></label>
+                <label><input type="radio" name="cursor" value="grab" checked /><span><i data-icon="hand"></i>Grab</span></label>
+              </div>
+            </fieldset>
             <div class="pair">
               <label for="p-size">Thickness <output id="o-size"></output><input id="p-size" name="size" type="range" min="2" max="32" /></label>
               <label for="p-gap">Edge distance <output id="o-gap"></output><input id="p-gap" name="gap" type="range" min="0" max="20" /></label>
@@ -154,6 +162,7 @@
             <tbody>
               <tr><th scope="row">theme</th><td>Name of the theme. <code>'line'</code> is built in, the others are one CSS file each.</td></tr>
               <tr><th scope="row">hide</th><td><code>'never'</code>, <code>'scroll'</code> or <code>'leave'</code>. Starts as <code>'never'</code>.</td></tr>
+              <tr><th scope="row">cursor</th><td><code>'arrow'</code>, <code>'hand'</code> or <code>'grab'</code>, which closes while you drag. Starts as <code>'arrow'</code>.</td></tr>
               <tr><th scope="row">delay</th><td>Milliseconds before it fades. Starts as <code>900</code>.</td></tr>
               <tr><th scope="row">update(options)</th><td>Changes the options later.</td></tr>
               <tr><th scope="row">destroy()</th><td>Brings the native scrollbar back.</td></tr>

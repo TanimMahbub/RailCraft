@@ -19,14 +19,15 @@ export const RailCraft = /* @__PURE__ */ defineComponent({
     theme: String,
     hide: String as PropType<RailOptions['hide']>,
     delay: Number,
+    cursor: String as PropType<RailOptions['cursor']>,
   },
   setup(props, { slots, expose }) {
     const el = ref<HTMLElement>();
     expose({ el });
     onMounted(() =>
       watchEffect(() => {
-        const { theme, hide, delay } = props;
-        railcraft(el.value!, { theme, hide, delay });
+        const { theme, hide, delay, cursor } = props;
+        railcraft(el.value!, { theme, hide, delay, cursor });
       }),
     );
     onBeforeUnmount(() => railcraft(el.value!).destroy());

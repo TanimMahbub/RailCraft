@@ -36,6 +36,9 @@ for (const width of [390, 720, 1440]) {
     await expect(page.locator('#play-code')).toContainText("theme: 'bead'");
     await expect(page.locator('#play-code')).toContainText('--rail-size: 20px');
 
+    await page.getByText('Hand', { exact: true }).click();
+    await expect(page.locator('#play-code')).toContainText("cursor: 'hand'");
+    await expect(page.locator('#sheet > rail-bars')).toHaveAttribute('cursor', 'hand');
     await page.locator('#swatches label').nth(3).click();
     await expect(page.locator('#play-code')).toContainText('--rail-color: #1f9d63');
     await page.getByRole('button', { name: 'Start over' }).click();

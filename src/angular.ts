@@ -13,6 +13,7 @@ export class RailCraft implements OnChanges, OnDestroy {
   @Input() railCraft?: string;
   @Input() railHide?: RailOptions['hide'];
   @Input() railDelay?: number;
+  @Input() railCursor?: RailOptions['cursor'];
 
   readonly #el: HTMLElement = inject(ElementRef).nativeElement;
   #live = false;
@@ -21,7 +22,12 @@ export class RailCraft implements OnChanges, OnDestroy {
     // Angular also runs this on the server, where there is nothing to scroll.
     if (typeof ResizeObserver === 'undefined') return;
     this.#live = true;
-    railcraft(this.#el, { theme: this.railCraft, hide: this.railHide, delay: this.railDelay });
+    railcraft(this.#el, {
+      theme: this.railCraft,
+      hide: this.railHide,
+      delay: this.railDelay,
+      cursor: this.railCursor,
+    });
   }
 
   ngOnDestroy() {
