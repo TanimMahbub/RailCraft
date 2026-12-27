@@ -12,7 +12,7 @@ export const panels: Panel[] = [
   {
     theme: 'railway',
     note: 'The one it is named after',
-    html: `<h4>Night train to the coast</h4><ul class="stops">${rows([
+    html: `<strong>Night train to the coast</strong><ul class="stops">${rows([
       ['18:04', 'Harbour Road', 'Platform 2'],
       ['18:31', 'Old Mill', 'Platform 1'],
       ['18:52', 'Three Bridges', 'Platform 4'],
@@ -28,7 +28,7 @@ export const panels: Panel[] = [
   {
     theme: 'line',
     note: 'The default. Grows when you reach for it',
-    html: `<h4>Release notes</h4><p>Search now looks inside attachments, so an invoice number finds the invoice.</p><p>Shared folders keep their order for everyone. Before, each person saw their own.</p><p>Exports finish in the background. You can close the tab and pick the file up later.</p><p>Keyboard users can move between panels with F6.</p><p>Fixed a date that showed one day early near midnight.</p><p>Fixed a table header that slid under the toolbar.</p>`,
+    html: `<strong>Release notes</strong><p>Search now looks inside attachments, so an invoice number finds the invoice.</p><p>Shared folders keep their order for everyone. Before, each person saw their own.</p><p>Exports finish in the background. You can close the tab and pick the file up later.</p><p>Keyboard users can move between panels with F6.</p><p>Fixed a date that showed one day early near midnight.</p><p>Fixed a table header that slid under the toolbar.</p>`,
   },
   {
     theme: 'glass',
@@ -38,7 +38,7 @@ export const panels: Panel[] = [
   {
     theme: 'zipper',
     note: 'Closed above, open below',
-    html: `<h4>Packing list</h4><ul class="checks">${rows([
+    html: `<strong>Packing list</strong><ul class="checks">${rows([
       ['Rain jacket'],
       ['Two jumpers'],
       ['Walking boots'],
@@ -56,12 +56,12 @@ export const panels: Panel[] = [
   {
     theme: 'aurora',
     note: 'Changes colour on the way down',
-    html: `<h4>Sky log, north ridge</h4><p>21:10. Clear, no moon. First pale arc low in the north.</p><p>21:35. The arc splits in two. Slow green curtains from west to east.</p><p>22:05. Fast rays overhead, white at the tips.</p><p>22:20. Violet on the lower edge for about a minute.</p><p>22:50. Pulsing patches, the whole sky breathing.</p><p>23:30. Fades to a grey band. Two satellites cross it.</p><p>23:55. Packed up. Minus eleven, no wind.</p>`,
+    html: `<strong>Sky log, north ridge</strong><p>21:10. Clear, no moon. First pale arc low in the north.</p><p>21:35. The arc splits in two. Slow green curtains from west to east.</p><p>22:05. Fast rays overhead, white at the tips.</p><p>22:20. Violet on the lower edge for about a minute.</p><p>22:50. Pulsing patches, the whole sky breathing.</p><p>23:30. Fades to a grey band. Two satellites cross it.</p><p>23:55. Packed up. Minus eleven, no wind.</p>`,
   },
   {
     theme: 'ruler',
     note: 'Hover to read the percentage',
-    html: `<h4>Bookshelf, cut list</h4><ul class="pairs">${rows([
+    html: `<strong>Bookshelf, cut list</strong><ul class="pairs">${rows([
       ['Sides, 2', '1800 × 280'],
       ['Top', '864 × 280'],
       ['Bottom', '864 × 280'],
@@ -78,12 +78,12 @@ export const panels: Panel[] = [
   {
     theme: 'trail',
     note: 'Fills up as you read',
-    html: `<h4>How a lighthouse lens works</h4><p>A flame sends light in every direction. Most of it is wasted on the sky and the floor.</p><p>A curved lens can gather that light, but one big enough for a lighthouse would weigh several tonnes.</p><p>The answer was to cut the lens into rings and keep only the curved surface of each. The rings bend the light just as well, with a fraction of the glass.</p><p>Prisms above and below catch what the rings miss and turn it towards the horizon.</p><p>The result is a flat, bright beam that a ship can see from thirty kilometres away.</p>`,
+    html: `<strong>How a lighthouse lens works</strong><p>A flame sends light in every direction. Most of it is wasted on the sky and the floor.</p><p>A curved lens can gather that light, but one big enough for a lighthouse would weigh several tonnes.</p><p>The answer was to cut the lens into rings and keep only the curved surface of each. The rings bend the light just as well, with a fraction of the glass.</p><p>Prisms above and below catch what the rings miss and turn it towards the horizon.</p><p>The result is a flat, bright beam that a ship can see from thirty kilometres away.</p>`,
   },
   {
     theme: 'steel',
     note: 'Machined, with a grip',
-    html: `<h4>Lathe 4, shift log</h4><ul class="pairs">${rows([
+    html: `<strong>Lathe 4, shift log</strong><ul class="pairs">${rows([
       ['06:00', 'Started, oil checked'],
       ['06:20', 'Batch 118, 40 shafts'],
       ['07:45', 'Tool changed'],
@@ -99,7 +99,7 @@ export const panels: Panel[] = [
   {
     theme: 'neon',
     note: 'A lit tube for dark pages',
-    html: `<h4>Tonight on the jukebox</h4><ul class="pairs">${rows([
+    html: `<strong>Tonight on the jukebox</strong><ul class="pairs">${rows([
       ['Midnight Diner', '3:41'],
       ['Chrome Horses', '4:02'],
       ['Last Bus Home', '2:58'],
@@ -115,7 +115,7 @@ export const panels: Panel[] = [
   {
     theme: 'bead',
     note: 'A bead on a wire',
-    html: `<h4>Lemon drizzle loaf</h4><p>Heat the oven to 180 °C and line a loaf tin.</p><p>Beat 175 g butter with 175 g sugar until pale.</p><p>Add three eggs, one at a time.</p><p>Fold in 175 g flour and the zest of two lemons.</p><p>Bake for 45 minutes, until a skewer comes out clean.</p><p>Stir the lemon juice into 80 g sugar and pour it over while the cake is warm.</p><p>Wait until it is cold. This is the hard part.</p>`,
+    html: `<strong>Lemon drizzle loaf</strong><p>Heat the oven to 180 °C and line a loaf tin.</p><p>Beat 175 g butter with 175 g sugar until pale.</p><p>Add three eggs, one at a time.</p><p>Fold in 175 g flour and the zest of two lemons.</p><p>Bake for 45 minutes, until a skewer comes out clean.</p><p>Stir the lemon juice into 80 g sugar and pour it over while the cake is warm.</p><p>Wait until it is cold. This is the hard part.</p>`,
   },
   {
     theme: 'dots',
@@ -125,7 +125,7 @@ export const panels: Panel[] = [
   {
     theme: 'inset',
     note: 'A pill in a carved groove',
-    html: `<h4>Notifications</h4><ul class="pairs">${rows([
+    html: `<strong>Notifications</strong><ul class="pairs">${rows([
       ['Comments', 'On'],
       ['Mentions', 'On'],
       ['New followers', 'Off'],

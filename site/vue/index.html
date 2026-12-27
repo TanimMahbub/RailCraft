@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vue 3 custom scrollbar: component and directive | RailCraft</title>
+    <meta
+      name="description"
+      content="Add a custom scrollbar to any Vue 3 component. One component, one directive and 14 themes in under 3 KB, with no dependencies. Works with Nuxt."
+    />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- top -->
+
+    <main>
+      <section class="band sky">
+        <div class="lead">
+          <div class="intro">
+            <p class="crumbs"><i data-icon="Vue"></i>Vue guide</p>
+            <h1>Custom scrollbars for Vue</h1>
+            <p>A component, a directive, or a few lines for the whole page. The browser still does the scrolling, so touch, the keyboard and your <code>@scroll</code> handlers work as before.</p>
+            <div class="actions">
+              <button class="btn code" type="button" data-copy="npm install railcraft">
+                <code>npm install railcraft</code><i data-icon="copy"></i>
+              </button>
+            </div>
+          </div>
+          <!-- try -->
+        </div>
+      </section>
+
+      <section class="band forest">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <ol class="steps">
+          <li>
+            <div><h2>Import the styles once</h2><p>In <code>main.js</code>. In Nuxt, list the same two files under <code>css</code> in <code>nuxt.config.ts</code>.</p></div>
+            <!-- code -->
+import 'railcraft/railcraft.css';
+import 'railcraft/themes/glass.css';
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Wrap what scrolls</h2><p><code>&lt;RailCraft&gt;</code> is the scrolling box. Classes, styles and listeners go to the element, and <code>as="ul"</code> changes the tag.</p></div>
+            <!-- code -->
+<script setup>
+import { RailCraft } from 'railcraft/vue';
+
+defineProps({ items: Array });
+</script>
+
+<template>
+  <RailCraft theme="glass" hide="leave" style="height: 320px; overflow: auto">
+    <p v-for="item in items" :key="item.id">{{ item.text }}</p>
+  </RailCraft>
+</template>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Or use the directive</h2><p>For an element you already have. It cleans up after itself when the element goes away.</p></div>
+            <!-- code -->
+<script setup>
+import { vRail } from 'railcraft/vue';
+</script>
+
+<template>
+  <ul v-rail="{ theme: 'glass', arrows: true }" class="files">
+    <slot />
+  </ul>
+</template>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>The scrollbar of the whole page</h2><p>Put this in <code>App.vue</code>, or in your default layout in Nuxt.</p></div>
+            <!-- code -->
+<script setup>
+import { onBeforeUnmount, onMounted } from 'vue';
+import { railcraft } from 'railcraft';
+
+let rail;
+onMounted(() => (rail = railcraft(document.body, { theme: 'glass' })));
+onBeforeUnmount(() => rail?.destroy());
+</script>
+            <!-- /code -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="band night">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Good to know</h2>
+        </div>
+        <div class="notes">
+          <div><h3>Nuxt and server rendering</h3><p>Both the component and the directive render on the server. The bar itself starts in the browser.</p></div>
+          <div><h3>Changing it later</h3><p>Bind the options, such as <code>:theme="theme"</code>. The bar changes in place and the scroll position stays.</p></div>
+          <div><h3>Using it everywhere</h3><p>Register it once with <code>app.component('RailCraft', RailCraft)</code> or <code>app.directive('rail', vRail)</code>.</p></div>
+          <div><h3>TypeScript</h3><p>The types are in the package, for the props and for the directive.</p></div>
+          <div><h3>Nothing shows up?</h3><p>The box needs a limited height and more content than fits. Give it a <code>height</code> or a <code>max-height</code>, like any scrolling box.</p></div>
+          <div><h3>The bar covers my text</h3><p>It floats above the content and takes no space. Add some padding on that side of the box.</p></div>
+        </div>
+        <p class="next">Colours, sizes and every option are in the <a href="/#reference">reference</a>. To see all 14 themes at work, go to the <a href="/#themes">theme cards</a>.</p>
+      </section>
+    </main>
+
+    <!-- end -->
+    <script type="module" src="/guide.ts"></script>
+  </body>
+</html>

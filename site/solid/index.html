@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SolidJS custom scrollbar in one line | RailCraft</title>
+    <meta
+      name="description"
+      content="Add a custom scrollbar to any element in SolidJS. One ref function and 14 themes in under 3 KB, with no dependencies. Works with SolidStart."
+    />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- top -->
+
+    <main>
+      <section class="band sky">
+        <div class="lead">
+          <div class="intro">
+            <p class="crumbs"><i data-icon="Solid"></i>Solid guide</p>
+            <h1>Custom scrollbars for Solid</h1>
+            <p>One function in the <code>ref</code> of the element that scrolls. The browser still does the scrolling, so touch, the keyboard and your <code>onScroll</code> handlers work as before.</p>
+            <div class="actions">
+              <button class="btn code" type="button" data-copy="npm install railcraft">
+                <code>npm install railcraft</code><i data-icon="copy"></i>
+              </button>
+            </div>
+          </div>
+          <!-- try -->
+        </div>
+      </section>
+
+      <section class="band forest">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <ol class="steps">
+          <li>
+            <div><h2>Import the styles once</h2><p>In the file that starts your app, such as <code>index.jsx</code>, or <code>app.jsx</code> in SolidStart. Import only the themes you use.</p></div>
+            <!-- code -->
+import 'railcraft/railcraft.css';
+import 'railcraft/themes/glass.css';
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Put it on what scrolls</h2><p>It cleans up after itself when the component goes away.</p></div>
+            <!-- code -->
+import { For } from 'solid-js';
+import { rail } from 'railcraft/solid';
+
+export function Messages(props) {
+  return (
+    <div ref={rail({ theme: 'glass', hide: 'leave' })} style="height: 320px; overflow: auto">
+      <For each={props.items}>{(item) => <p>{item.text}</p>}</For>
+    </div>
+  );
+}
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Change it later</h2><p>Pass a function that reads your signals. The bar changes in place and the scroll position stays.</p></div>
+            <!-- code -->
+import { createSignal } from 'solid-js';
+import { rail } from 'railcraft/solid';
+
+const [theme, setTheme] = createSignal('glass');
+
+<div ref={rail(() => ({ theme: theme(), arrows: true }))} class="panel">
+  …
+</div>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>The scrollbar of the whole page</h2><p>Call this inside your root component.</p></div>
+            <!-- code -->
+import { onSettled } from 'solid-js';
+import { railcraft } from 'railcraft';
+
+onSettled(() => {
+  const rail = railcraft(document.body, { theme: 'glass' });
+  return () => rail.destroy();
+});
+            <!-- /code -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="band night">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Good to know</h2>
+        </div>
+        <div class="notes">
+          <div><h3>SolidStart</h3><p>A <code>ref</code> only runs in the browser, so server rendering needs nothing extra.</p></div>
+          <div><h3>Solid 1</h3><p>Everything here works there too. Only <code>onSettled</code> is new in Solid 2, so use <code>onMount</code> with <code>onCleanup</code> instead.</p></div>
+          <div><h3>An element you also need yourself</h3><p>Write <code>ref={(el) => { box = el; bar(el); }}</code>, with <code>const bar = rail({ … })</code> above it.</p></div>
+          <div><h3>TypeScript</h3><p>The types are in the package. Theme names complete while you type, and your own names are allowed too.</p></div>
+          <div><h3>Your own theme</h3><p>A theme is a few lines of CSS. The <a href="https://github.com/TanimMahbub/RailCraft#make-your-own-theme">README</a> has a short example.</p></div>
+          <div><h3>Nothing shows up?</h3><p>The box needs a limited height and more content than fits. Give it a <code>height</code> or a <code>max-height</code>, like any scrolling box.</p></div>
+          <div><h3>The bar covers my text</h3><p>It floats above the content and takes no space. Add some padding on that side of the box.</p></div>
+        </div>
+        <p class="next">Colours, sizes and every option are in the <a href="/#reference">reference</a>. To see all 14 themes at work, go to the <a href="/#themes">theme cards</a>.</p>
+      </section>
+    </main>
+
+    <!-- end -->
+    <script type="module" src="/guide.ts"></script>
+  </body>
+</html>

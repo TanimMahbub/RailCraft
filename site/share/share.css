@@ -1,0 +1,610 @@
+/*
+ * The pictures for link previews and posts. `npm run share` draws them.
+ * Every picture is a piece of the front page: its landscape by day, the white sign, the red train and the real scrollbar.
+ */
+body {
+  background: #444;
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#bfe3f5, #eaf6fb 70%);
+}
+
+/* The edge of the platform, as below the landscape on the page */
+.art:not(.themes)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  background: #ffd257;
+}
+
+.art > * {
+  position: absolute;
+}
+
+.scene {
+  inset: 0;
+}
+
+.scene svg {
+  display: block;
+}
+
+/* Where the layers stand when the wind turbines are in view */
+.scene .far {
+  animation: none;
+  transform: translateX(560px);
+}
+
+.scene .middle {
+  animation: none;
+  transform: translateX(var(--middle, 220px));
+}
+
+.art .turbine:nth-child(-n + 2 of .turbine) {
+  display: none;
+}
+
+/* The sign */
+.art .sign {
+  --edge: 7px;
+
+  width: auto;
+  padding: var(--pad);
+  border-radius: calc(var(--edge) * 3.4);
+  box-shadow:
+    inset 0 0 0 var(--edge) #fff,
+    inset 0 0 0 calc(var(--edge) * 1.75) var(--red),
+    0 var(--edge) 0 #b9c7ce,
+    0 30px 60px rgb(12 18 48 / 0.32);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.36em;
+  font: 700 var(--logo) / 1 var(--display);
+}
+
+.logo img {
+  width: 1.24em;
+  height: 1.24em;
+}
+
+.art .sign h1 {
+  margin-top: 0.36em;
+  font-size: var(--title);
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.art .sign p {
+  max-width: none;
+  margin: 0.62em 0 0;
+  font-size: var(--text);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.art .sign .address {
+  font-weight: 600;
+}
+
+/* The train on its rail */
+.rail {
+  inset: auto 0 var(--ground);
+  height: var(--train);
+}
+
+.rail::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(var(--train) * 0.075);
+  background: linear-gradient(#d3d8df 45%, #4b5260 0);
+}
+
+.rail img {
+  position: absolute;
+  left: var(--at);
+  bottom: calc(var(--train) * -0.02);
+  height: 100%;
+  max-width: none;
+}
+
+/* The page's own scrollbar */
+.edge-bar {
+  zoom: var(--zoom);
+  inset: 0 0 0 auto;
+  width: 30px;
+  overflow: auto;
+  outline: 0;
+  color: var(--ink);
+
+  --rail-inset: 5px;
+  --rail-gap: 4px;
+}
+
+.edge-bar > i {
+  display: block;
+  height: 420%;
+}
+
+/* Link previews */
+.og {
+  --pad: 42px 50px 44px;
+  --logo: 34px;
+  --title: 78px;
+  --text: 31px;
+  --train: 104px;
+  --ground: 74px;
+  --at: 60px;
+  --zoom: 3.2;
+}
+
+.og .sign {
+  top: 48px;
+  left: 56px;
+}
+
+.og {
+  --middle: 440px;
+}
+
+.og .balloon {
+  translate: 96px -52px;
+}
+
+/* The next stop on the line, for the guides */
+.stop {
+  top: 128px;
+  left: 836px;
+  width: 210px;
+  height: 428px;
+}
+
+.stop span {
+  position: absolute;
+  inset: 40px calc(50% - 10px) 0;
+  background: linear-gradient(90deg, #fff 55%, #c9d6dd 0);
+}
+
+.stop i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 210px;
+  border-radius: 26px;
+  background: #fff;
+  font-size: 94px;
+  box-shadow:
+    inset 0 0 0 7px #fff,
+    inset 0 0 0 12px var(--red),
+    0 7px 0 #b9c7ce,
+    0 24px 44px rgb(12 18 48 / 0.3);
+}
+
+.og:not(.home) .turbine,
+.art:not(.home) .balloon {
+  display: none;
+}
+
+/* Far away, so they fit between the sign and the hills */
+.tall .turbine {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  scale: 0.5;
+}
+
+/* Posts */
+.wide {
+  --pad: 62px 72px 64px;
+  --logo: 44px;
+  --title: 128px;
+  --text: 38px;
+  --train: 176px;
+  --ground: 62px;
+  --at: 150px;
+}
+
+.tall {
+  --pad: 66px 72px 70px;
+  --logo: 52px;
+  --title: 164px;
+  --text: 44px;
+  --train: 214px;
+  --ground: 148px;
+  --at: -430px;
+}
+
+:is(.wide, .tall) .sign {
+  --edge: 9px;
+
+  top: 72px;
+  left: 72px;
+}
+
+.tall .sign {
+  right: 72px;
+}
+
+/* 1. The train */
+.art .hint {
+  inset: auto;
+  gap: 0.4em;
+  padding: 0.5em 0.95em 0.5em 0.75em;
+  font-size: 40px;
+}
+
+.launch.wide .hint {
+  left: 860px;
+  bottom: 262px;
+}
+
+.launch.tall {
+  --middle: 40px;
+}
+
+.launch.tall .hint {
+  right: 72px;
+  bottom: 396px;
+  font-size: 46px;
+}
+
+/* 2. The themes */
+.hills {
+  inset: auto 0 0;
+}
+
+.hills svg {
+  display: block;
+  width: 100%;
+  height: 170px;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.art .card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-radius: 24px;
+  box-shadow:
+    0 6px 0 #a9c6d4,
+    0 24px 44px rgb(14 59 80 / 0.24);
+}
+
+.card > b {
+  padding: 14px 22px 18px;
+  font: 700 34px/1 var(--display);
+}
+
+.view {
+  position: relative;
+  overflow: clip;
+}
+
+.view > .panel {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  zoom: 1.35;
+  overflow: hidden;
+}
+
+/* There is no room for the platforms here. */
+.view .stops span:last-child {
+  display: none;
+}
+
+.view .stops span:first-child {
+  flex: none;
+}
+
+.view > .panel:not(.bar, .glass) {
+  padding-right: 58px;
+}
+
+.view > .bar {
+  zoom: 2.4;
+  padding: 0;
+  overflow: auto;
+  background: none;
+}
+
+.view > .retro {
+  border: 0;
+  outline: 0;
+  background: #fff;
+}
+
+.view > .bar > i {
+  display: block;
+  height: 260%;
+}
+
+.themes.wide .sign {
+  bottom: 78px;
+  display: flex;
+  flex-direction: column;
+}
+
+.themes.wide .address {
+  margin-top: auto;
+}
+
+.themes.wide .shelf {
+  inset: 72px 72px 78px 690px;
+}
+
+.themes.wide {
+  --pad: 62px 60px 60px;
+  --title: 116px;
+  --text: 36px;
+}
+
+.themes.tall {
+  --title: 122px;
+  --pad: 50px 72px 52px;
+}
+
+.themes.tall .shelf {
+  inset: 640px 72px 56px;
+}
+
+/* 3. The size: so light that it left the ground */
+.light {
+  --title: 280px;
+}
+
+.art.light .sign h1 {
+  margin: 0.06em 0 0 -0.02em;
+  line-height: 0.9;
+}
+
+.art.light .sign p:not(.address) {
+  margin-top: 0.3em;
+  font-size: calc(var(--text) * 1.55);
+}
+
+.lift {
+  width: var(--lift);
+}
+
+.lift svg {
+  display: block;
+  width: 100%;
+}
+
+.load {
+  --rail-min: 34px;
+  --rail-max: 34px;
+
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -4px;
+  width: 24px;
+  height: 80px;
+  overflow: auto;
+  color: var(--ink);
+}
+
+.load > i {
+  display: block;
+  height: 300%;
+}
+
+.light.wide {
+  --middle: 21px;
+}
+
+.light.wide .turbine:nth-child(3 of .turbine) {
+  display: none;
+}
+
+.light.wide .sign {
+  top: 96px;
+}
+
+.light.wide .lift {
+  --lift: 356px;
+
+  top: 44px;
+  right: 170px;
+}
+
+.light.wide .load {
+  zoom: 3.8;
+}
+
+.light.tall {
+  --title: 318px;
+  --pad: 52px 72px 50px;
+  --middle: 10px;
+}
+
+.light.tall .lift {
+  --lift: 270px;
+
+  top: 690px;
+  right: 126px;
+}
+
+.light.tall .load {
+  zoom: 3.2;
+}
+
+/* 4. The stops */
+.map {
+  position: relative;
+}
+
+.map ol {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map li {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font: 700 40px/1 var(--display);
+}
+
+.map li i {
+  display: grid;
+  place-items: center;
+  border: 7px solid var(--red);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.way {
+  --rail-gap: 0px;
+  --rail-size: 18px;
+  --rail-min: 26px;
+  --rail-max: 26px;
+
+  position: absolute;
+  overflow: auto;
+  outline: 0;
+}
+
+.way > i {
+  display: block;
+}
+
+.route.wide {
+  --pad: 56px 72px 54px;
+  --title: 116px;
+  --train: 128px;
+}
+
+.route.wide .sign {
+  right: 72px;
+  top: 60px;
+}
+
+.route.wide .map {
+  margin: 50px 0 46px;
+}
+
+.route.wide .map ol {
+  display: flex;
+  justify-content: space-between;
+}
+
+.route.wide .map li:last-child {
+  margin-left: -34px;
+}
+
+.route.wide .map li {
+  gap: 18px;
+}
+
+.route.wide .map li i {
+  width: 104px;
+  height: 104px;
+  font-size: 46px;
+}
+
+.route.wide .way {
+  zoom: 3;
+  inset: 8px 12px auto;
+  height: 18px;
+}
+
+.route.wide .way > i {
+  width: 400%;
+  height: 1px;
+}
+
+.route.tall {
+  --pad: 52px 72px 50px;
+  --logo: 48px;
+  --title: 124px;
+  --text: 42px;
+  --train: 140px;
+  --ground: 78px;
+  --at: 90px;
+}
+
+.route.tall .sign {
+  top: 56px;
+}
+
+.route.tall .map {
+  margin: 36px 0 0;
+}
+
+.route.tall .map ol {
+  gap: 12px;
+}
+
+.route.tall .map li {
+  grid-template-columns: 60px 1fr;
+  justify-items: start;
+  gap: 24px;
+  font-size: 46px;
+}
+
+.route.tall .map li i {
+  width: 60px;
+  height: 60px;
+  border-width: 5px;
+  font-size: 28px;
+}
+
+.route.tall .way {
+  --rail-min: 40px;
+  --rail-max: 40px;
+
+  --rail-gap: 6px;
+
+  zoom: 4.4;
+  inset: 0 -5px 0 auto;
+  width: 34px;
+}
+
+.route.tall .way > i {
+  height: 400%;
+}
+
+/* Every theme side by side, for the README */
+.themes:not(.tall, .wide) .shelf {
+  inset: 48px 48px 60px;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 16px;
+}
+
+.themes:not(.tall, .wide) .card {
+  border-radius: 18px;
+  text-align: center;
+}
+
+.themes:not(.tall, .wide) .card > b {
+  padding: 12px 0 16px;
+  font-size: 22px;
+}
+
+.themes:not(.tall, .wide) .view > .panel:not(.bar) {
+  color: transparent;
+}
+
+.themes:not(.tall, .wide) .view > .panel:not(.bar) > :not(.tiles) {
+  display: none;
+}
+
+.themes:not(.tall, .wide) .view rail-track[axis='y'] {
+  inset-block-end: calc(50% - var(--_hit) / 2);
+}

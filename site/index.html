@@ -3,27 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RailCraft scrollbars</title>
+    <title>RailCraft: beautiful custom scrollbars for any website</title>
     <meta
       name="description"
       content="Beautiful custom scrollbars for any website. 14 themes, under 3 KB, no dependencies. Works with plain HTML, React, Vue, Angular, Svelte and Solid."
     />
-    <link rel="canonical" href="https://railcraft.tanimmahbub.com/" />
-    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./style.css" />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <header class="top">
-      <a class="brand" href="#start"><img src="./icon.svg" width="34" height="34" alt="" />RailCraft</a>
-      <nav aria-label="Sections">
-        <a href="#themes">Themes</a>
-        <a href="#playground">Playground</a>
-        <a href="#behaviour">Behaviour</a>
-        <a href="#setup">Setup</a>
-        <a href="#reference">Reference</a>
-      </nav>
-      <a class="btn dark small" href="https://github.com/TanimMahbub/RailCraft"><i data-icon="github"></i>GitHub</a>
-    </header>
+    <!-- top -->
 
     <main>
       <section class="hero" id="start">
@@ -31,8 +20,8 @@
         <div class="sign">
           <h1>Beautiful scrollbars for any website</h1>
           <p>
-            <b data-count="themes"></b> themes, <b data-size="core"></b> of JavaScript, nothing else to install. Plain
-            HTML or your framework.
+            <b data-count="themes"></b> custom scrollbar themes, <b data-size="core"></b> of JavaScript, nothing else to
+            install. Plain HTML or your framework.
           </p>
           <div class="actions">
             <a class="btn red" href="#themes"><i data-icon="down"></i>See the themes</a>
@@ -49,7 +38,7 @@
           <h2>Pick a bar and pull it</h2>
           <p>Every panel really scrolls, and every theme has its own arrows. “Try it” puts that theme on the scrollbar at the edge of your window.</p>
         </div>
-        <div class="cards" id="cards"></div>
+        <div class="cards" id="cards"><!-- cards --></div>
       </section>
 
       <section class="band meadow" id="playground">
@@ -161,6 +150,10 @@
           <div class="tabs" id="tabs" role="tablist" aria-label="Framework"></div>
           <div id="setup-code" role="tabpanel"></div>
         </div>
+        <div class="more">
+          <h3>Step by step, with a live sample</h3>
+          <!-- guides -->
+        </div>
       </section>
 
       <section class="band night" id="reference">
@@ -199,17 +192,7 @@
       </section>
     </main>
 
-    <footer class="night">
-      <div class="end">
-        <h2>End of the line</h2>
-        <p>RailCraft is free under the MIT licence.</p>
-        <div class="actions">
-          <a class="btn red" href="https://github.com/TanimMahbub/RailCraft"><i data-icon="github"></i>Get the code</a>
-        </div>
-      </div>
-      <div class="town" id="town"></div>
-      <a class="btn red to-top" id="to-top" href="#top" aria-label="Back to the top" title="Back to the top"><i data-icon="up"></i></a>
-    </footer>
-    <script type="module" src="./main.ts"></script>
+    <!-- end -->
+    <script type="module" src="/main.ts"></script>
   </body>
 </html>

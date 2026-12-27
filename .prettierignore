@@ -1,4 +1,5 @@
 dist
 site-dist
+share-images
 package-lock.json
 *.html

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React custom scrollbar: component and hook | RailCraft</title>
+    <meta
+      name="description"
+      content="Add a custom scrollbar to any React component. One component, one hook and 14 themes in under 3 KB, with no dependencies. Works with Next.js."
+    />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- top -->
+
+    <main>
+      <section class="band sky">
+        <div class="lead">
+          <div class="intro">
+            <p class="crumbs"><i data-icon="React"></i>React guide</p>
+            <h1>Custom scrollbars for React</h1>
+            <p>A component, a hook, or a few lines for the whole page. The browser still does the scrolling, so touch, the keyboard and your <code>onScroll</code> handlers work as before.</p>
+            <div class="actions">
+              <button class="btn code" type="button" data-copy="npm install railcraft">
+                <code>npm install railcraft</code><i data-icon="copy"></i>
+              </button>
+            </div>
+          </div>
+          <!-- try -->
+        </div>
+      </section>
+
+      <section class="band forest">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <ol class="steps">
+          <li>
+            <div><h2>Import the styles once</h2><p>In the file that starts your app, such as <code>main.jsx</code>, or <code>app/layout.jsx</code> in Next.js. Import only the themes you use.</p></div>
+            <!-- code -->
+import 'railcraft/railcraft.css';
+import 'railcraft/themes/glass.css';
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Wrap what scrolls</h2><p><code>&lt;RailCraft&gt;</code> is the scrolling box. Every other prop goes to the element, and <code>as="ul"</code> changes the tag.</p></div>
+            <!-- code -->
+import { RailCraft } from 'railcraft/react';
+
+export function Messages({ items }) {
+  return (
+    <RailCraft theme="glass" hide="leave" style={{ height: 320, overflow: 'auto' }}>
+      {items.map((item) => (
+        <p key={item.id}>{item.text}</p>
+      ))}
+    </RailCraft>
+  );
+}
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Or use the hook</h2><p>For an element you already have. It cleans up after itself when the component goes away.</p></div>
+            <!-- code -->
+import { useRef } from 'react';
+import { useRailCraft } from 'railcraft/react';
+
+export function Log({ lines }) {
+  const box = useRef(null);
+  useRailCraft(box, { theme: 'glass', arrows: true });
+
+  return <pre ref={box} className="log">{lines.join('\n')}</pre>;
+}
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>The scrollbar of the whole page</h2><p>Render this once, near the top of your app. In Next.js, put <code>'use client'</code> on its first line.</p></div>
+            <!-- code -->
+import { useEffect } from 'react';
+import { railcraft } from 'railcraft';
+
+export function PageScrollbar() {
+  useEffect(() => {
+    const rail = railcraft(document.body, { theme: 'glass' });
+    return () => rail.destroy();
+  }, []);
+
+  return null;
+}
+            <!-- /code -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="band night">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Good to know</h2>
+        </div>
+        <div class="notes">
+          <div><h3>Next.js and server components</h3><p><code>railcraft/react</code> is already marked with <code>'use client'</code>, so you can put <code>&lt;RailCraft&gt;</code> straight into a server component.</p></div>
+          <div><h3>Changing it later</h3><p><code>theme</code>, <code>hide</code>, <code>delay</code>, <code>cursor</code> and <code>arrows</code> can come from state. The bar changes in place and the scroll position stays.</p></div>
+          <div><h3>Scrolling from code</h3><p><code>&lt;RailCraft&gt;</code> passes its <code>ref</code> to the element. Call <code>ref.current.scrollTo()</code> as you always do.</p></div>
+          <div><h3>TypeScript</h3><p>The types are in the package. Theme names complete while you type, and your own names are allowed too.</p></div>
+          <div><h3>Nothing shows up?</h3><p>The box needs a limited height and more content than fits. Give it a <code>height</code> or a <code>max-height</code>, like any scrolling box.</p></div>
+          <div><h3>The bar covers my text</h3><p>It floats above the content and takes no space. Add some padding on that side of the box.</p></div>
+        </div>
+        <p class="next">Colours, sizes and every option are in the <a href="/#reference">reference</a>. To see all 14 themes at work, go to the <a href="/#themes">theme cards</a>.</p>
+      </section>
+    </main>
+
+    <!-- end -->
+    <script type="module" src="/guide.ts"></script>
+  </body>
+</html>

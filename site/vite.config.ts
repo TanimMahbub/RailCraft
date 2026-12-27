@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { defineConfig } from 'vite';
+import { finishPages, pages } from './pages.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = `${root}dist/`;
@@ -27,9 +28,21 @@ function sizes(): Record<string, number> {
   };
 }
 
+const site = fileURLToPath(new URL('.', import.meta.url));
+const known = sizes();
+
 export default defineConfig({
-  root: fileURLToPath(new URL('.', import.meta.url)),
-  base: './',
-  define: { __SIZES__: JSON.stringify(sizes()) },
-  build: { outDir: '../site-dist', emptyOutDir: true, assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
+  root: site,
+  appType: 'mpa',
+  define: { __SIZES__: JSON.stringify(known) },
+  plugins: [finishPages(known)],
+  build: {
+    outDir: '../site-dist',
+    emptyOutDir: true,
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 900,
+    rolldownOptions: {
+      input: ['404.html', ...pages.map((page) => `${page && `${page}/`}index.html`)].map((file) => site + file),
+    },
+  },
 });
