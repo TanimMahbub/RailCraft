@@ -1,18 +1,24 @@
 /*
  * The pictures for link previews and posts. `npm run share` draws them.
- * One unit (--u) is a hundredth of the picture's short side, so a card works in more than one shape.
+ * Every picture is a piece of the front page: its landscape by day, the white sign, the red train and the real scrollbar.
  */
 body {
   background: #444;
 }
 
 .art {
-  --u: 6.3px;
-
   position: relative;
   overflow: hidden;
-  color: #fff;
-  background: #0c1230;
+  background: linear-gradient(#bfe3f5, #eaf6fb 70%);
+}
+
+/* The edge of the platform, as below the landscape on the page */
+.art:not(.themes)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  background: #ffd257;
 }
 
 .art > * {
@@ -25,384 +31,580 @@ body {
 
 .scene svg {
   display: block;
-  width: 100%;
-  height: 100%;
 }
 
-.scene.turned svg {
-  scale: -1 1;
-}
-
-/* The far layers sit where the page puts them when the bay is on screen. */
+/* Where the layers stand when the wind turbines are in view */
 .scene .far {
-  transform: translateX(370px);
+  animation: none;
+  transform: translateX(560px);
 }
 
 .scene .middle {
-  transform: translateX(145px);
+  animation: none;
+  transform: translateX(var(--middle, 220px));
+}
+
+.art .turbine:nth-child(-n + 2 of .turbine) {
+  display: none;
+}
+
+/* The sign */
+.art .sign {
+  --edge: 7px;
+
+  width: auto;
+  padding: var(--pad);
+  border-radius: calc(var(--edge) * 3.4);
+  box-shadow:
+    inset 0 0 0 var(--edge) #fff,
+    inset 0 0 0 calc(var(--edge) * 1.75) var(--red),
+    0 var(--edge) 0 #b9c7ce,
+    0 30px 60px rgb(12 18 48 / 0.32);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: calc(1.7 * var(--u));
-  font: 700 calc(6.2 * var(--u)) / 1 var(--display);
+  gap: 0.36em;
+  font: 700 var(--logo) / 1 var(--display);
 }
 
 .logo img {
-  width: calc(7.4 * var(--u));
-  height: calc(7.4 * var(--u));
+  width: 1.24em;
+  height: 1.24em;
 }
 
-.art h1 {
-  font-size: calc(13.6 * var(--u));
-  line-height: 0.96;
-  letter-spacing: -0.005em;
+.art .sign h1 {
+  margin-top: 0.36em;
+  font-size: var(--title);
+  line-height: 0.98;
+  white-space: nowrap;
 }
 
-.art p {
-  font-size: calc(4.3 * var(--u));
-  line-height: 1.3;
-  text-wrap: balance;
+.art .sign p {
+  max-width: none;
+  margin: 0.62em 0 0;
+  font-size: var(--text);
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-/* The train on its rail, along the bottom */
-.track {
-  inset: auto 0 0;
-  height: calc(11.2 * var(--u));
+.art .sign .address {
+  font-weight: 600;
 }
 
-.track::before {
+/* The train on its rail */
+.rail {
+  inset: auto 0 var(--ground);
+  height: var(--train);
+}
+
+.rail::after {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(0.9 * var(--u));
+  inset: 100% 0 auto;
+  height: calc(var(--train) * 0.075);
   background: linear-gradient(#d3d8df 45%, #4b5260 0);
 }
 
-.track img {
+.rail img {
   position: absolute;
-  bottom: calc(100% - 0.25 * var(--u));
-  height: calc(12 * var(--u));
-}
-
-/* Real scrollbars, only larger */
-.bars {
-  display: flex;
-  gap: calc(1.9 * var(--u));
-}
-
-.slot {
-  flex: 1;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  text-align: center;
-}
-
-.slot b {
-  padding-top: calc(2.4 * var(--u));
-  font: 700 calc(2.7 * var(--u)) / 1 var(--display);
-}
-
-.bar {
-  border-radius: calc(2.6 * var(--u));
-  overflow: clip;
-  box-shadow:
-    0 0 0 calc(0.55 * var(--u)) #fff,
-    0 calc(1.5 * var(--u)) 0 calc(0.3 * var(--u)) #b9c7ce,
-    0 calc(4 * var(--u)) calc(7 * var(--u)) rgb(12 10 40 / 0.45);
-}
-
-.bar .panel {
-  zoom: var(--zoom);
-  width: 100%;
+  left: var(--at);
+  bottom: calc(var(--train) * -0.02);
   height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
+  max-width: none;
+}
+
+/* The page's own scrollbar */
+.edge-bar {
+  zoom: var(--zoom);
+  inset: 0 0 0 auto;
+  width: 30px;
   overflow: auto;
-}
-
-.bar :is(.line, .dots, .inset, .trail) {
+  outline: 0;
   color: var(--ink);
+
+  --rail-inset: 5px;
+  --rail-gap: 4px;
 }
 
-.bar .panel > i {
+.edge-bar > i {
   display: block;
-  height: 260%;
+  height: 420%;
 }
 
-.bar rail-track[axis='y'] {
-  inset-block-end: calc(50% - var(--_hit) / 2);
+/* Link previews */
+.og {
+  --pad: 42px 50px 44px;
+  --logo: 34px;
+  --title: 78px;
+  --text: 31px;
+  --train: 104px;
+  --ground: 74px;
+  --at: 60px;
+  --zoom: 3.2;
 }
 
-/* Hard edges, so the blur has something to blur. */
-.bar .panel.glass {
-  background: linear-gradient(
-    160deg,
-    #ffd9a0 24%,
-    #f59a55 24.5% 44%,
-    #e2554a 44.5% 62%,
-    #7a3e8e 62.5% 80%,
-    #2f3a7a 80.5%
-  );
-}
-
-/* Facts on small white signs */
-.signs {
-  display: flex;
-  gap: calc(1.6 * var(--u));
-}
-
-.signs span {
-  padding: calc(1.2 * var(--u)) calc(2.2 * var(--u)) calc(1.3 * var(--u));
-  border-radius: calc(1.5 * var(--u));
-  background: #fff;
-  box-shadow: 0 calc(0.6 * var(--u)) 0 #b9c7ce;
-  color: var(--ink);
-  font: 700 calc(4 * var(--u)) / 1.05 var(--display);
-  display: flex;
-  align-items: center;
-  gap: 0.35em;
-}
-
-/* The link preview */
-.og .logo {
+.og .sign {
   top: 48px;
   left: 56px;
 }
 
-.og h1 {
-  top: 118px;
-  left: 56px;
-  width: 520px;
+.og {
+  --middle: 440px;
 }
 
-.og .signs {
-  top: 394px;
-  left: 56px;
+.og .balloon {
+  translate: 96px -52px;
 }
 
-.og .bars {
-  --zoom: 2.5;
-
-  top: 56px;
-  right: 56px;
-  width: 520px;
-  height: 392px;
+/* The next stop on the line, for the guides */
+.stop {
+  top: 128px;
+  left: 836px;
+  width: 210px;
+  height: 428px;
 }
 
-.og .track img {
-  left: 56px;
+.stop span {
+  position: absolute;
+  inset: 40px calc(50% - 10px) 0;
+  background: linear-gradient(90deg, #fff 55%, #c9d6dd 0);
 }
 
-/* Every theme side by side, for the README */
-.themes:not(.tall, .wide) .bars {
-  --zoom: 2.3;
+.stop i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 210px;
+  border-radius: 26px;
+  background: #fff;
+  font-size: 94px;
+  box-shadow:
+    inset 0 0 0 7px #fff,
+    inset 0 0 0 12px var(--red),
+    0 7px 0 #b9c7ce,
+    0 24px 44px rgb(12 18 48 / 0.3);
+}
 
-  inset: 60px 56px 72px;
+.og:not(.home) .turbine,
+.art:not(.home) .balloon {
+  display: none;
+}
+
+/* Far away, so they fit between the sign and the hills */
+.tall .turbine {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  scale: 0.5;
 }
 
 /* Posts */
-.url {
-  font-weight: 600;
+.wide {
+  --pad: 62px 72px 64px;
+  --logo: 44px;
+  --title: 128px;
+  --text: 38px;
+  --train: 176px;
+  --ground: 62px;
+  --at: 150px;
 }
 
-.tall > * {
-  left: 80px;
+.tall {
+  --pad: 66px 72px 70px;
+  --logo: 52px;
+  --title: 164px;
+  --text: 44px;
+  --train: 214px;
+  --ground: 148px;
+  --at: -430px;
 }
 
-.wide > * {
-  left: 96px;
+:is(.wide, .tall) .sign {
+  --edge: 9px;
+
+  top: 72px;
+  left: 72px;
 }
 
-.art > :is(.scene, .track) {
-  left: 0;
+.tall .sign {
+  right: 72px;
 }
 
-.tall .logo,
-.wide .logo {
-  top: 76px;
+/* 1. The train */
+.art .hint {
+  inset: auto;
+  gap: 0.4em;
+  padding: 0.5em 0.95em 0.5em 0.75em;
+  font-size: 40px;
 }
 
-.tall .url {
-  bottom: 50px;
+.launch.wide .hint {
+  left: 860px;
+  bottom: 262px;
 }
 
-.wide .url {
-  bottom: 42px;
+.launch.tall {
+  --middle: 40px;
 }
 
-.tall h1 {
-  top: 184px;
+.launch.tall .hint {
+  right: 72px;
+  bottom: 396px;
+  font-size: 46px;
 }
 
-.wide h1 {
-  top: 178px;
+/* 2. The themes */
+.hills {
+  inset: auto 0 0;
 }
 
-.tall .track img {
-  left: 40px;
-}
-
-.wide .track img {
-  left: 96px;
-}
-
-.launch.tall h1 {
-  width: 760px;
-}
-
-.launch.tall p:not(.url) {
-  top: 486px;
-  width: 800px;
-}
-
-.launch.wide p:not(.url) {
-  top: 320px;
-  width: 760px;
-}
-
-.light h1 b {
+.hills svg {
   display: block;
-  font-size: 2.1em;
+  width: 100%;
+  height: 170px;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.art .card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-radius: 24px;
+  box-shadow:
+    0 6px 0 #a9c6d4,
+    0 24px 44px rgb(14 59 80 / 0.24);
+}
+
+.card > b {
+  padding: 14px 22px 18px;
+  font: 700 34px/1 var(--display);
+}
+
+.view {
+  position: relative;
+  overflow: clip;
+}
+
+.view > .panel {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  zoom: 1.35;
+  overflow: hidden;
+}
+
+/* There is no room for the platforms here. */
+.view .stops span:last-child {
+  display: none;
+}
+
+.view .stops span:first-child {
+  flex: none;
+}
+
+.view > .panel:not(.bar, .glass) {
+  padding-right: 58px;
+}
+
+.view > .bar {
+  zoom: 2.4;
+  padding: 0;
+  overflow: auto;
+  background: none;
+}
+
+.view > .retro {
+  border: 0;
+  outline: 0;
+  background: #fff;
+}
+
+.view > .bar > i {
+  display: block;
+  height: 260%;
+}
+
+.themes.wide .sign {
+  bottom: 78px;
+  display: flex;
+  flex-direction: column;
+}
+
+.themes.wide .address {
+  margin-top: auto;
+}
+
+.themes.wide .shelf {
+  inset: 72px 72px 78px 690px;
+}
+
+.themes.wide {
+  --pad: 62px 60px 60px;
+  --title: 116px;
+  --text: 36px;
+}
+
+.themes.tall {
+  --title: 122px;
+  --pad: 50px 72px 52px;
+}
+
+.themes.tall .shelf {
+  inset: 640px 72px 56px;
+}
+
+/* 3. The size: so light that it left the ground */
+.light {
+  --title: 280px;
+}
+
+.art.light .sign h1 {
+  margin: 0.06em 0 0 -0.02em;
   line-height: 0.9;
 }
 
-.light.tall p:not(.url) {
-  top: 622px;
+.art.light .sign p:not(.address) {
+  margin-top: 0.3em;
+  font-size: calc(var(--text) * 1.55);
 }
 
-.light.wide h1 {
-  top: 170px;
-  font-size: 104px;
+.lift {
+  width: var(--lift);
 }
 
-.light.wide p:not(.url) {
-  top: 490px;
+.lift svg {
+  display: block;
+  width: 100%;
 }
 
-.art.themes {
-  background: linear-gradient(#0c1230, #37407c);
-}
+.load {
+  --rail-min: 34px;
+  --rail-max: 34px;
 
-.themes.tall h1 {
-  width: 900px;
-}
-
-.themes.tall .bars {
-  --zoom: 2;
-
-  inset: 532px 80px 140px;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 36px 24px;
-}
-
-.themes.wide h1 {
-  top: 72px;
-  left: auto;
-  right: 96px;
-  font-size: 84px;
-}
-
-.themes.wide .bars {
-  --zoom: 2.6;
-
-  inset: 214px 96px 138px;
-}
-
-/* A line map with one stop for each framework */
-.route {
-  background: #f4f1e8;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -4px;
+  width: 24px;
+  height: 80px;
+  overflow: auto;
   color: var(--ink);
 }
 
-.route ol {
+.load > i {
+  display: block;
+  height: 300%;
+}
+
+.light.wide {
+  --middle: 21px;
+}
+
+.light.wide .turbine:nth-child(3 of .turbine) {
+  display: none;
+}
+
+.light.wide .sign {
+  top: 96px;
+}
+
+.light.wide .lift {
+  --lift: 356px;
+
+  top: 44px;
+  right: 170px;
+}
+
+.light.wide .load {
+  zoom: 3.8;
+}
+
+.light.tall {
+  --title: 318px;
+  --pad: 52px 72px 50px;
+  --middle: 10px;
+}
+
+.light.tall .lift {
+  --lift: 270px;
+
+  top: 690px;
+  right: 126px;
+}
+
+.light.tall .load {
+  zoom: 3.2;
+}
+
+/* 4. The stops */
+.map {
+  position: relative;
+}
+
+.map ol {
+  position: relative;
   display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.route ol::before {
-  content: '';
-  position: absolute;
-  border-radius: 99px;
-  background: var(--red);
-}
-
-.route li {
-  position: relative;
+.map li {
   display: grid;
   align-items: center;
-  font: 700 60px/1 var(--display);
+  justify-items: center;
+  font: 700 40px/1 var(--display);
 }
 
-.route li i {
+.map li i {
   display: grid;
   place-items: center;
-  width: 104px;
-  height: 104px;
-  border: 12px solid var(--ink);
+  border: 7px solid var(--red);
   border-radius: 50%;
   background: #fff;
-  font-size: 44px;
 }
 
-.route.tall ol {
-  inset: 490px 400px 140px 80px;
-  grid-auto-rows: 1fr;
+.way {
+  --rail-gap: 0px;
+  --rail-size: 18px;
+  --rail-min: 26px;
+  --rail-max: 26px;
+
+  position: absolute;
+  overflow: auto;
+  outline: 0;
 }
 
-.route.tall ol::before {
-  inset: 40px auto -400px 30px;
-  width: 20px;
+.way > i {
+  display: block;
 }
 
-.route.tall li {
-  grid-template-columns: 80px 1fr;
-  gap: 34px;
+.route.wide {
+  --pad: 56px 72px 54px;
+  --title: 116px;
+  --train: 128px;
 }
 
-.route.tall li i {
-  width: 80px;
-  height: 80px;
-  border-width: 9px;
-  font-size: 36px;
+.route.wide .sign {
+  right: 72px;
+  top: 60px;
 }
 
-.route.tall .url {
-  left: 194px;
+.route.wide .map {
+  margin: 50px 0 46px;
 }
 
-.route.tall .bars {
-  --zoom: 5.4;
-
-  inset: 500px 70px 60px auto;
-  width: 200px;
+.route.wide .map ol {
+  display: flex;
+  justify-content: space-between;
 }
 
-.route.wide ol {
-  inset: 440px 96px auto;
-  grid-template-columns: repeat(7, 1fr);
+.route.wide .map li:last-child {
+  margin-left: -34px;
 }
 
-.route.wide ol::before {
-  inset: 58px -200px auto 40px;
-  height: 28px;
+.route.wide .map li {
+  gap: 18px;
 }
 
-.route.wide li {
-  justify-items: start;
-  gap: 34px;
+.route.wide .map li i {
+  width: 104px;
+  height: 104px;
   font-size: 46px;
 }
 
-.route.wide li i {
-  width: 144px;
-  height: 144px;
-  border-width: 14px;
-  font-size: 62px;
+.route.wide .way {
+  zoom: 3;
+  inset: 8px 12px auto;
+  height: 18px;
+}
+
+.route.wide .way > i {
+  width: 400%;
+  height: 1px;
+}
+
+.route.tall {
+  --pad: 52px 72px 50px;
+  --logo: 48px;
+  --title: 124px;
+  --text: 42px;
+  --train: 140px;
+  --ground: 78px;
+  --at: 90px;
+}
+
+.route.tall .sign {
+  top: 56px;
+}
+
+.route.tall .map {
+  margin: 36px 0 0;
+}
+
+.route.tall .map ol {
+  gap: 12px;
+}
+
+.route.tall .map li {
+  grid-template-columns: 60px 1fr;
+  justify-items: start;
+  gap: 24px;
+  font-size: 46px;
+}
+
+.route.tall .map li i {
+  width: 60px;
+  height: 60px;
+  border-width: 5px;
+  font-size: 28px;
+}
+
+.route.tall .way {
+  --rail-min: 40px;
+  --rail-max: 40px;
+
+  --rail-gap: 6px;
+
+  zoom: 4.4;
+  inset: 0 -5px 0 auto;
+  width: 34px;
+}
+
+.route.tall .way > i {
+  height: 400%;
+}
+
+/* Every theme side by side, for the README */
+.themes:not(.tall, .wide) .shelf {
+  inset: 48px 48px 60px;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 16px;
+}
+
+.themes:not(.tall, .wide) .card {
+  border-radius: 18px;
+  text-align: center;
+}
+
+.themes:not(.tall, .wide) .card > b {
+  padding: 12px 0 16px;
+  font-size: 22px;
+}
+
+.themes:not(.tall, .wide) .view > .panel:not(.bar) {
+  color: transparent;
+}
+
+.themes:not(.tall, .wide) .view > .panel:not(.bar) > :not(.tiles) {
+  display: none;
+}
+
+.themes:not(.tall, .wide) .view rail-track[axis='y'] {
+  inset-block-end: calc(50% - var(--_hit) / 2);
 }

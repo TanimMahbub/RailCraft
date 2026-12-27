@@ -69,7 +69,7 @@ const tree = (x: number) => {
 const turbine = (x: number, tall: number, turn: number) => {
   const y = midTop(x) + 6;
   const blade = `<path d="M0 0q5 ${-tall * 0.2} 0 ${-tall * 0.55}q-4 ${tall * 0.3} 0 ${tall * 0.55}"/>`;
-  return `<g fill="#fff"><path d="M${x - 2} ${y}l1-${tall}h2l1 ${tall}z"/><g transform="translate(${x} ${y - tall}) rotate(${turn})">${[
+  return `<g class="turbine" fill="#fff"><path d="M${x - 2} ${y}l1-${tall}h2l1 ${tall}z"/><g transform="translate(${x} ${y - tall}) rotate(${turn})">${[
     0, 120, 240,
   ]
     .map((angle) => `<g transform="rotate(${angle})">${blade}</g>`)
@@ -125,7 +125,7 @@ export function panorama(): string {
   })}</g>
   <path fill="#2b2145" d="M2412 546h64l-9 13h-44zM2444 542v-44l26 38h-26z"/>
   ${land(midTop, 'mid')}${turbine(960, 150, 12)}${turbine(1060, 118, 50)}${turbine(1190, 168, 84)}${turbine(1310, 126, 30)}</g>
-  <g transform="translate(1720 268)"><path fill="#d8352a" d="M0-62c34 0 54 24 54 50 0 30-30 48-42 66h-24c-12-18-42-36-42-66 0-26 20-50 54-50z"/><path fill="#ffcf4a" d="M0-62c12 0 19 24 19 50 0 30-9 48-13 66h-12c-4-18-13-36-13-66 0-26 7-50 19-50z"/><path stroke="#54361f" stroke-width="1.5" d="M-11 55l3 15M11 55l-3 15"/><rect x="-10" y="70" width="20" height="13" rx="2" fill="#7a4e2b"/></g>
+  <g class="balloon" transform="translate(1720 268)"><path fill="#d8352a" d="M0-62c34 0 54 24 54 50 0 30-30 48-42 66h-24c-12-18-42-36-42-66 0-26 20-50 54-50z"/><path fill="#ffcf4a" d="M0-62c12 0 19 24 19 50 0 30-9 48-13 66h-12c-4-18-13-36-13-66 0-26 7-50 19-50z"/><path stroke="#54361f" stroke-width="1.5" d="M-11 55l3 15M11 55l-3 15"/><rect x="-10" y="70" width="20" height="13" rx="2" fill="#7a4e2b"/></g>
   ${times_(15, (i) => house(3400 + i * 62))}
   ${land(nearTop, 'near')}
   <g fill="url(#soil)">${times_(120, () => {

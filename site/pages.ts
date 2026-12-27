@@ -123,7 +123,7 @@ function head(html: string, slug: string) {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${picture}. Six large scrollbars in different styles, over a sunset with a red train." />
+    <meta property="og:image:alt" content="${picture}. A white station sign in a green landscape, with a red train and a large railway scrollbar." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/json+oembed" href="${SITE}/oembed/${slug || 'home'}.json" title="${title}" />
     <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
