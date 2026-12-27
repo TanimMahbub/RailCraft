@@ -1,0 +1,29 @@
+/* A bead on a wire. */
+rail-bars[theme='bead'] {
+  --_size: var(--rail-size, 14px);
+  --_wide: var(--rail-size-hover, 14px);
+  --_gap: var(--rail-gap, 5px);
+  --_inset: var(--rail-inset, 8px);
+  --_min: var(--_size);
+  --_max: var(--_size);
+  --_color: var(--rail-color, color-mix(in srgb, currentColor 78%, transparent));
+  --_color-on: var(--rail-color-hover, var(--rail-color, currentColor));
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 28%, transparent));
+  --_groove-on: var(--_groove);
+}
+
+rail-bars[theme='bead'] rail-track::before {
+  inset-block-end: calc(var(--_gap) + var(--_size) / 2 - 1px);
+  block-size: 2px;
+}
+
+/* The wire must not show through the bead. */
+rail-bars[theme='bead'] rail-handle::before {
+  background: linear-gradient(var(--_color), var(--_color)) Canvas;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--_color-on) 18%, transparent);
+  transition: box-shadow 0.18s;
+}
+
+rail-bars[theme='bead'] rail-track:is(:hover, [drag]) rail-handle::before {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--_color-on) 18%, transparent);
+}

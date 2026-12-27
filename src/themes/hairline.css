@@ -1,0 +1,9 @@
+/* Almost nothing, until you reach for it. */
+rail-bars[theme='hairline'] {
+  --_size: var(--rail-size, 2px);
+  --_wide: var(--rail-size-hover, 6px);
+  --_gap: var(--rail-gap, 2px);
+  --_inset: var(--rail-inset, 2px);
+  --_color: var(--rail-color, color-mix(in srgb, currentColor 55%, transparent));
+  --_groove-on: var(--rail-track-hover, transparent);
+}

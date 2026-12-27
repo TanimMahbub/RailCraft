@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>RailCraft theme sheet</title>
+  <style>
+    body { margin: 0; font: 13px/1.5 system-ui, sans-serif; display: grid; grid-template-columns: 1fr 1fr; }
+    section { padding: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+    .light { background: #fff; color: #1b1f24; }
+    .dark { background: #14171b; color: #e8eaed; }
+    .area { height: 190px; overflow: auto; padding: 8px; background: color-mix(in srgb, currentColor 5%, transparent); }
+    .area div { width: 340px; }
+  </style>
+  <section class="light"></section>
+  <section class="dark"></section>
+  <script type="module">
+    import { railcraft } from '../../src/index.ts';
+    import '../../src/railcraft.css';
+    const files = import.meta.glob('../../src/themes/*.css', { eager: true });
+    const names = ['line', ...Object.keys(files).map((f) => f.match(/([^/]+)\.css$/)[1])];
+    const single = new URLSearchParams(location.search).get('axis') === 'y';
+    for (const section of document.querySelectorAll('section')) {
+      for (const name of names) {
+        const el = document.createElement('div');
+        el.className = 'area';
+        el.innerHTML = `<div><b>${name}</b><br>${'The quick brown fox jumps over the lazy dog. '.repeat(26)}</div>`;
+        if (single) el.firstChild.style.width = 'auto';
+        section.append(el);
+        railcraft(el, { theme: name });
+      }
+    }
+    window.ready = true;
+  </script>
+</html>

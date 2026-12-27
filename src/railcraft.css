@@ -1,0 +1,203 @@
+/*
+ * RailCraft base and the default "line" theme.
+ *
+ * Set the public --rail-* variables on the scrolling element, or on any parent.
+ * The private --_* variables hold what the theme decided. Themes change those.
+ *
+ * The vertical bar uses a vertical writing mode, so for both bars "inline" runs
+ * along the rail and "block" runs across it. That is why each theme is written once.
+ */
+
+@property --rail-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+[data-railcraft] {
+  isolation: isolate;
+  scrollbar-width: none;
+}
+
+[data-railcraft]::-webkit-scrollbar {
+  display: none;
+}
+
+[data-railcraft-fix~='position'] {
+  position: relative;
+}
+
+[data-railcraft-fix~='overflow'] {
+  overflow: auto;
+}
+
+[data-railcraft-grab] {
+  scroll-behavior: auto !important;
+  scroll-snap-type: none !important;
+}
+
+rail-craft {
+  display: block;
+  overflow: auto;
+}
+
+rail-bars,
+rail-view,
+rail-track,
+rail-handle {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+}
+
+rail-bars {
+  --_size: var(--rail-size, 6px);
+  --_wide: var(--rail-size-hover, 10px);
+  --_gap: var(--rail-gap, 3px);
+  --_inset: var(--rail-inset, 4px);
+  --_min: var(--rail-min, 32px);
+  --_max: var(--rail-max, 100%);
+  --_radius: var(--rail-radius, 99px);
+  --_color: var(--rail-color, color-mix(in srgb, currentColor 42%, transparent));
+  --_color-on: var(--rail-color-hover, color-mix(in srgb, currentColor 68%, transparent));
+  --_groove: var(--rail-track, transparent);
+  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 10%, transparent));
+  --_hit: max(var(--_wide) + 2 * var(--_gap), 14px);
+
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483647;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+rail-bars[page] {
+  position: fixed;
+}
+
+/* Sticks to the visible part of the scroll area. The offsets cancel the padding. */
+rail-view {
+  position: sticky;
+  top: var(--_pt, 0);
+  inset-inline-start: var(--_ps, 0);
+  width: var(--_w, 100%);
+  height: var(--_h, 100%);
+  margin: 0 -1px -1px 0;
+}
+
+rail-track {
+  --_along: to bottom;
+  --_across: to right;
+
+  writing-mode: vertical-lr;
+  direction: ltr;
+  inset-inline: var(--_inset);
+  inset-block-end: 0;
+  block-size: var(--_hit);
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+rail-bars[rtl] rail-track {
+  --_across: to left;
+
+  writing-mode: vertical-rl;
+}
+
+rail-bars rail-track[axis='x'] {
+  --_along: to right;
+  --_across: to bottom;
+
+  writing-mode: horizontal-tb;
+}
+
+rail-bars[rtl] rail-track[axis='x'] {
+  --_along: to left;
+
+  direction: rtl;
+}
+
+rail-bars[both] rail-track {
+  inset-inline-end: var(--_hit);
+}
+
+rail-track[hidden] {
+  display: none;
+}
+
+rail-track:hover,
+rail-track[drag] {
+  --_size: var(--_wide);
+  --_color: var(--_color-on);
+  --_groove: var(--_groove-on);
+}
+
+rail-handle {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: clamp(var(--_min), var(--rail-ratio, 0) * 100%, var(--_max));
+}
+
+rail-track::before,
+rail-handle::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--_gap);
+  block-size: var(--_size);
+  border-radius: var(--_radius);
+  background: var(--_groove);
+}
+
+rail-handle::before {
+  background: var(--_color);
+}
+
+/* Fading out */
+rail-bars[hide='scroll']:not([on]) rail-track:not(:hover, [drag]),
+:not(:hover) > rail-bars[hide='leave']:not([on]) rail-track:not([drag]) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  rail-track {
+    transition: opacity 0.12s;
+  }
+
+  rail-bars[hide]:not([on]) rail-track:not(:hover, [drag]) {
+    transition-duration: 0.4s;
+  }
+
+  rail-track::before,
+  rail-handle::before {
+    transition:
+      block-size 0.18s,
+      background-color 0.18s;
+  }
+}
+
+/* The browser's own scrollbar is the better one here. */
+@media (forced-colors: active), (scripting: none) {
+  [data-railcraft] {
+    scrollbar-width: auto;
+  }
+
+  [data-railcraft]::-webkit-scrollbar {
+    display: initial;
+  }
+
+  rail-bars {
+    display: none;
+  }
+}
+
+@media print {
+  rail-bars {
+    display: none;
+  }
+}

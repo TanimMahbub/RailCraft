@@ -1,0 +1,90 @@
+/* Closed above the slider, open below it. */
+rail-bars[theme='zipper'] {
+  --rail-live: 1;
+  --_size: var(--rail-size, 18px);
+  --_wide: var(--rail-size-hover, 18px);
+  --_gap: var(--rail-gap, 2px);
+  --_inset: var(--rail-inset, 0px);
+  --_min: 34px;
+  --_max: 34px;
+  --_metal: var(--rail-color, #d2a24c);
+  --_tape: var(--rail-track, #27364d);
+}
+
+rail-bars[theme='zipper'] rail-track {
+  --_near: 12% 0 / 28% 6px repeat-y;
+  --_far: 88% 3px / 28% 6px repeat-y;
+  --_meet: 35% 0 / 42% 6px repeat-y;
+  --_mesh: 65% 3px / 42% 6px repeat-y;
+}
+
+rail-bars[theme='zipper'] rail-track[axis='x'] {
+  --_near: 0 12% / 6px 28% repeat-x;
+  --_far: 3px 88% / 6px 28% repeat-x;
+  --_meet: 0 35% / 6px 42% repeat-x;
+  --_mesh: 3px 65% / 6px 42% repeat-x;
+}
+
+rail-bars[theme='zipper'] rail-track::before,
+rail-bars[theme='zipper'] rail-track::after {
+  --_tooth: linear-gradient(
+    var(--_along),
+    var(--_metal) 2px,
+    color-mix(in srgb, var(--_metal) 55%, black) 2px 3px,
+    transparent 0
+  );
+
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: var(--_gap);
+  block-size: var(--_size);
+  border-radius: 0;
+}
+
+rail-bars[theme='zipper'] rail-track::before {
+  background:
+    var(--_tooth) var(--_near),
+    var(--_tooth) var(--_far),
+    linear-gradient(var(--_across), var(--_tape) 24%, transparent 0 76%, var(--_tape) 0);
+}
+
+rail-bars[theme='zipper'] rail-track::after {
+  inline-size: calc(var(--rail-progress) * (100% - 34px) + 17px);
+  background:
+    var(--_tooth) var(--_meet),
+    var(--_tooth) var(--_mesh),
+    var(--_tape);
+}
+
+rail-bars[theme='zipper'] rail-handle {
+  z-index: 1;
+}
+
+rail-bars[theme='zipper'] rail-handle::before {
+  inset-inline: 0 12px;
+  border-radius: 5px 5px 8px 8px;
+  background:
+    linear-gradient(var(--_across), rgb(255 255 255 / 0.55), transparent 35% 65%, rgb(0 0 0 / 0.3)),
+    var(--_metal);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.3),
+    0 1px 3px rgb(0 0 0 / 0.45);
+}
+
+/* The pull tab. */
+rail-bars[theme='zipper'] rail-handle::after {
+  content: '';
+  position: absolute;
+  inset-inline: 10px 0;
+  inset-block-end: calc(var(--_gap) + var(--_size) / 2 - 4px);
+  block-size: 8px;
+  border-radius: 3px 3px 4px 4px;
+  background:
+    radial-gradient(circle at center, var(--_tape) 1.6px, transparent 2.1px),
+    linear-gradient(var(--_across), rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.1)),
+    var(--_metal);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.3),
+    0 2px 3px rgb(0 0 0 / 0.4);
+}
