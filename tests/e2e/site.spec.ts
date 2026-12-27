@@ -52,3 +52,19 @@ for (const width of [390, 720, 1440]) {
     expect(problems).toEqual([]);
   });
 }
+
+test('nothing draws over the sticky top bar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto('http://localhost:4174/');
+  await expect(page.locator('.panel > rail-bars')).toHaveCount(14);
+  const shoot = async (under: string) => {
+    await page.locator(under).evaluate((el) => scrollBy(0, el.getBoundingClientRect().top - 20));
+    await expect(page.locator('.top [data-here]')).toHaveText('Playground');
+    return page.screenshot({ animations: 'disabled', clip: { x: 0, y: 0, width: 1440, height: 68 } });
+  };
+  const clear = await shoot('#playground .intro');
+  for (const under of ['#tiles', '#stage']) {
+    expect((await shoot(under)).equals(clear), `${under} stays below the top bar`).toBe(true);
+  }
+});

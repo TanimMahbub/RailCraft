@@ -48,6 +48,11 @@ legend {
   border: 0;
 }
 
+/* Keeps the scrollbar samples below the sticky top bar. */
+main {
+  isolation: isolate;
+}
+
 ul {
   list-style: none;
 }
