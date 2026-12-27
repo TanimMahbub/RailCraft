@@ -6,177 +6,185 @@
     <title>RailCraft scrollbars</title>
     <meta
       name="description"
-      content="Custom scrollbars for the web. 14 themes, about 2 KB, no dependencies. Works with plain HTML, React, Vue, Angular, Svelte and Solid."
+      content="Beautiful custom scrollbars for any website. 14 themes, about 2 KB, no dependencies. Works with plain HTML, React, Vue, Angular, Svelte and Solid."
     />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header class="hero">
-      <div class="panorama" id="panorama" tabindex="0" aria-label="Landscape from sunrise to night. Scroll it sideways."></div>
-      <div class="sign">
-        <h1>RailCraft</h1>
-        <p>
-          Custom scrollbars for the web. <b data-count="themes"></b> themes, <b data-size="core"></b> of
-          JavaScript, no dependencies.
-        </p>
-        <div class="install">
-          <code>npm install railcraft</code>
-          <button type="button" data-copy="npm install railcraft">Copy</button>
-        </div>
-        <p class="hint">The train is a scrollbar. Drag it.</p>
-      </div>
+    <header class="top">
+      <a class="brand" href="#start"><img src="./icon.svg" width="34" height="34" alt="" />RailCraft</a>
+      <nav aria-label="Sections">
+        <a href="#themes">Themes</a>
+        <a href="#playground">Playground</a>
+        <a href="#behaviour">Behaviour</a>
+        <a href="#setup">Setup</a>
+        <a href="#reference">Reference</a>
+      </nav>
+      <a class="btn dark small" href="https://github.com/TanimMahbub/RailCraft"><i data-icon="github"></i>GitHub</a>
     </header>
 
-    <nav class="scroll" aria-label="Sections">
-      <a href="#themes">Themes</a>
-      <a href="#playground">Playground</a>
-      <a href="#setup">Setup</a>
-      <a href="#weight">Weight</a>
-      <a href="#behaviour">Behaviour</a>
-      <a href="#reference">Reference</a>
-      <a class="out" href="https://github.com/TanimMahbub/RailCraft">GitHub</a>
-    </nav>
-
     <main>
-      <section class="band" id="themes">
-        <h2>Pick a bar and pull it</h2>
-        <p class="lead">
-          Every panel here really scrolls. Press “Use on this page” to put that theme on the scrollbar at the edge of
-          your window.
-        </p>
-        <div class="panels" id="panels"></div>
+      <section class="hero" id="start">
+        <div class="panorama" id="panorama" tabindex="0" aria-label="Landscape from sunrise to night. Scroll it sideways."></div>
+        <div class="sign">
+          <h1>Beautiful scrollbars for any website</h1>
+          <p>
+            <b data-count="themes"></b> themes, <b data-size="core"></b> of JavaScript, nothing else to install. Plain
+            HTML or your framework.
+          </p>
+          <div class="actions">
+            <a class="btn red" href="#themes"><i data-icon="down"></i>See the themes</a>
+            <button class="btn code" type="button" data-copy="npm install railcraft">
+              <code>npm install railcraft</code><i data-icon="copy"></i>
+            </button>
+          </div>
+        </div>
+        <p class="hint" id="hint"><i data-icon="hand"></i>Drag the train. It is a scrollbar.</p>
       </section>
 
-      <section class="band field" id="playground">
-        <h2>Make it yours</h2>
-        <p class="lead">Sizes and colours are CSS variables. Move the controls and copy the result.</p>
+      <section class="band sky" id="themes">
+        <div class="intro">
+          <h2>Pick a bar and pull it</h2>
+          <p>Every panel really scrolls. “Try it” puts that theme on the scrollbar at the edge of your window.</p>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="band meadow" id="playground">
+        <div class="edge" data-ridge="#8fc4c4 #2a7f78 1"></div>
+        <div class="intro">
+          <h2>Make it yours</h2>
+          <p>Sizes and colours are CSS variables. Move the controls, then copy the result.</p>
+        </div>
         <div class="play">
-          <div class="stage" id="stage"><div class="sheet" id="sheet"></div></div>
+          <div class="window" id="stage">
+            <div class="chrome"><i></i><i></i><i></i><span>yoursite.com</span></div>
+            <div class="sheet" id="sheet"></div>
+          </div>
           <form class="controls" id="controls">
-            <label for="p-theme">Theme<select id="p-theme" name="theme"></select></label>
-            <label for="p-hide"
-              >Fades out<select id="p-hide" name="hide">
-                <option value="never">Never</option>
-                <option value="scroll">After scrolling</option>
-                <option value="leave">When the pointer leaves</option>
-              </select></label
-            >
-            <label for="p-size">Thickness<span id="o-size"></span><input id="p-size" name="size" type="range" min="2" max="32" /></label>
-            <label for="p-gap">Distance from the edge<span id="o-gap"></span><input id="p-gap" name="gap" type="range" min="0" max="20" /></label>
-            <label for="p-color">Colour<span id="o-color"></span><input id="p-color" name="color" type="color" value="#d8352a" /></label>
-            <fieldset>
-              <legend>Preview</legend>
-              <label for="p-dark"><input id="p-dark" name="dark" type="checkbox" />Dark page</label>
-              <label for="p-wide"><input id="p-wide" name="wide" type="checkbox" checked />Sideways too</label>
-              <label for="p-rtl"><input id="p-rtl" name="rtl" type="checkbox" />Right to left</label>
+            <fieldset class="tiles-pick">
+              <legend>Theme <output id="o-theme"></output></legend>
+              <div id="tiles"></div>
             </fieldset>
-            <button type="reset">Reset</button>
+            <fieldset>
+              <legend>Fades out</legend>
+              <div class="segments">
+                <label><input type="radio" name="hide" value="never" checked /><span>Never</span></label>
+                <label><input type="radio" name="hide" value="scroll" /><span>After scrolling</span></label>
+                <label><input type="radio" name="hide" value="leave" /><span>On leave</span></label>
+              </div>
+            </fieldset>
+            <div class="pair">
+              <label for="p-size">Thickness <output id="o-size"></output><input id="p-size" name="size" type="range" min="2" max="32" /></label>
+              <label for="p-gap">Edge distance <output id="o-gap"></output><input id="p-gap" name="gap" type="range" min="0" max="20" /></label>
+            </div>
+            <fieldset>
+              <legend>Colour <output id="o-color"></output></legend>
+              <div class="swatches" id="swatches"></div>
+            </fieldset>
+            <div class="switches">
+              <label><input name="dark" type="checkbox" /><span>Dark page</span></label>
+              <label><input name="wide" type="checkbox" checked /><span>Sideways too</span></label>
+              <label><input name="rtl" type="checkbox" /><span>Right to left</span></label>
+            </div>
+            <button class="btn small" type="reset"><i data-icon="reset"></i>Start over</button>
           </form>
-          <div class="code" id="play-code"></div>
+          <div class="codes" id="play-code"></div>
         </div>
       </section>
 
-      <section class="band" id="setup">
-        <h2>Works in the stack you have</h2>
-        <p class="lead">One package. The framework versions are thin covers over the same core.</p>
-        <div class="tabs scroll" id="tabs" role="tablist" aria-label="Framework"></div>
-        <div class="code" id="setup-code" role="tabpanel"></div>
-      </section>
-
-      <section class="band field" id="weight">
-        <h2>Light enough to forget</h2>
-        <p class="lead">What each library adds to your page in JavaScript, minified and gzipped.</p>
-        <ul class="bars" id="bars"></ul>
-        <p class="small">
-          Measured in December 2026: SimpleBar 6.3.3, OverlayScrollbars 2.17.1, malihu 3.1.5 with the jQuery 1.11 it
-          ships with. RailCraft also needs <span data-size="css"></span> of CSS, and each extra theme adds under 1 KB.
-        </p>
-      </section>
-
-      <section class="band" id="behaviour">
-        <h2>The browser still does the scrolling</h2>
-        <div class="facts">
-          <div>
-            <h3>Nothing to relearn</h3>
-            <p>Wheel, touch, keyboard, find in page, anchors and scroll snapping work as before, because RailCraft never takes over scrolling.</p>
-          </div>
-          <div>
-            <h3>Smooth when the page is busy</h3>
-            <p>The browser moves the handle with scroll-driven animations. Older browsers use a small scroll listener.</p>
-          </div>
-          <div>
-            <h3>Your markup stays put</h3>
-            <p>No wrappers around your content. One element is added at the end of the scrolling box and removed again by <code>destroy()</code>.</p>
-          </div>
-          <div>
-            <h3>Fits light and dark pages</h3>
-            <p>Quiet themes take their colour from your text, so they follow any dark mode without a second theme.</p>
-          </div>
-          <div>
+      <section class="band forest" id="behaviour">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <div class="intro">
+          <h2>The browser still does the scrolling</h2>
+          <p>RailCraft only draws the bar and moves it. These three boxes are live too.</p>
+        </div>
+        <div class="demos">
+          <article>
+            <div class="box" id="grow"></div>
             <h3>Keeps up with your content</h3>
-            <p>Lists that grow, tabs that open and boxes that resize are noticed. There is no refresh call to remember.</p>
-          </div>
-          <div>
-            <h3>Steps aside when it should</h3>
-            <p>High contrast mode and pages without JavaScript get the native scrollbar back.</p>
-          </div>
+            <p>Lists that grow, tabs that open, boxes that resize. There is no refresh call to remember.</p>
+            <div class="actions">
+              <button class="btn small" type="button" id="more"><i data-icon="plus"></i>Add a message</button>
+              <button class="btn small" type="button" id="less"><i data-icon="minus"></i>Remove one</button>
+            </div>
+          </article>
+          <article>
+            <div class="box paper" id="mode"></div>
+            <h3>Follows your dark mode</h3>
+            <p>Quiet themes take their colour from your text, so one theme fits light and dark pages.</p>
+            <div class="actions">
+              <button class="btn small lamp" type="button" id="night" aria-pressed="false"><i data-icon="moon"></i>Dark page</button>
+            </div>
+          </article>
+          <article>
+            <div class="box board" id="board"></div>
+            <h3>Works inside itself</h3>
+            <p>Columns that scroll down, in a board that scrolls sideways. Each box gets its own bar.</p>
+          </article>
+        </div>
+        <ul class="facts">
+          <li><i data-icon="hand"></i><div><h3>Nothing to relearn</h3><p>Wheel, touch, keyboard, find in page and scroll snapping work as before.</p></div></li>
+          <li><i data-icon="bolt"></i><div><h3>Smooth on a busy page</h3><p>Scroll-driven animations move the handle. Older browsers use a small listener.</p></div></li>
+          <li><i data-icon="eye"></i><div><h3>Steps aside when it should</h3><p>High contrast mode and pages without JavaScript get the native scrollbar.</p></div></li>
+        </ul>
+      </section>
+
+      <section class="band deep" id="setup">
+        <div class="edge" data-ridge="#124a50 #0e3b43 7"></div>
+        <div class="intro">
+          <h2>Works in the stack you have</h2>
+          <p>One package. The framework versions are thin covers over the same core.</p>
+        </div>
+        <div class="editor">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Framework"></div>
+          <div id="setup-code" role="tabpanel"></div>
         </div>
       </section>
 
-      <section class="band field" id="reference">
-        <h2>All of it on one screen</h2>
-        <div class="reference">
-          <div>
-            <h3>Options</h3>
-            <dl>
-              <dt><code>theme</code></dt>
-              <dd>Name of the theme. <code>'line'</code> is built in, the others are one CSS file each.</dd>
-              <dt><code>hide</code></dt>
-              <dd><code>'never'</code>, <code>'scroll'</code> or <code>'leave'</code>. Starts as <code>'never'</code>.</dd>
-              <dt><code>delay</code></dt>
-              <dd>Milliseconds before it fades. Starts as <code>900</code>.</dd>
-            </dl>
-            <h3>Methods</h3>
-            <dl>
-              <dt><code>rail.update(options)</code></dt>
-              <dd>Changes the options.</dd>
-              <dt><code>rail.destroy()</code></dt>
-              <dd>Brings the native scrollbar back.</dd>
-            </dl>
-          </div>
-          <div>
-            <h3>CSS variables</h3>
-            <dl>
-              <dt><code>--rail-size</code></dt>
-              <dd>Thickness</dd>
-              <dt><code>--rail-size-hover</code></dt>
-              <dd>Thickness under the pointer</dd>
-              <dt><code>--rail-gap</code></dt>
-              <dd>Distance from the edge</dd>
-              <dt><code>--rail-inset</code></dt>
-              <dd>Space at both ends</dd>
-              <dt><code>--rail-min</code>, <code>--rail-max</code></dt>
-              <dd>Handle length limits</dd>
-              <dt><code>--rail-radius</code></dt>
-              <dd>Corner radius</dd>
-              <dt><code>--rail-color</code>, <code>--rail-color-hover</code></dt>
-              <dd>Handle colour</dd>
-              <dt><code>--rail-track</code>, <code>--rail-track-hover</code></dt>
-              <dd>Groove colour</dd>
-            </dl>
-          </div>
+      <section class="band night" id="reference">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Everything you can set</h2>
+        </div>
+        <div class="boards">
+          <table>
+            <caption>Options and methods</caption>
+            <tbody>
+              <tr><th scope="row">theme</th><td>Name of the theme. <code>'line'</code> is built in, the others are one CSS file each.</td></tr>
+              <tr><th scope="row">hide</th><td><code>'never'</code>, <code>'scroll'</code> or <code>'leave'</code>. Starts as <code>'never'</code>.</td></tr>
+              <tr><th scope="row">delay</th><td>Milliseconds before it fades. Starts as <code>900</code>.</td></tr>
+              <tr><th scope="row">update(options)</th><td>Changes the options later.</td></tr>
+              <tr><th scope="row">destroy()</th><td>Brings the native scrollbar back.</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>CSS variables</caption>
+            <tbody>
+              <tr><th scope="row">--rail-size</th><td>Thickness. Add <code>-hover</code> for under the pointer.</td></tr>
+              <tr><th scope="row">--rail-gap</th><td>Distance from the edge.</td></tr>
+              <tr><th scope="row">--rail-inset</th><td>Space at both ends.</td></tr>
+              <tr><th scope="row">--rail-min, --rail-max</th><td>Shortest and longest handle.</td></tr>
+              <tr><th scope="row">--rail-radius</th><td>Corner radius.</td></tr>
+              <tr><th scope="row">--rail-color</th><td>Handle colour. Also takes <code>-hover</code>.</td></tr>
+              <tr><th scope="row">--rail-track</th><td>Groove colour. Also takes <code>-hover</code>.</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
     </main>
 
-    <footer class="band">
-      <p>
-        RailCraft is free under the MIT licence. It began as a love of
-        <a href="https://manos.malihu.gr/jquery-custom-content-scroller/">malihu’s jQuery scrollbars</a>, rebuilt for
-        browsers that no longer need jQuery.
-      </p>
-      <p><a href="https://github.com/TanimMahbub/RailCraft">Source and issues on GitHub</a></p>
+    <footer class="night">
+      <div class="end">
+        <h2>End of the line</h2>
+        <p>RailCraft is free under the MIT licence.</p>
+        <div class="actions">
+          <a class="btn red" href="https://github.com/TanimMahbub/RailCraft"><i data-icon="github"></i>Get the code</a>
+          <a class="btn" href="#start"><i data-icon="up"></i>Back to the top</a>
+        </div>
+      </div>
+      <div class="town" id="town"></div>
     </footer>
     <script type="module" src="./main.ts"></script>
   </body>

@@ -1,4 +1,4 @@
-/** Draws the landscape behind the title: one long picture that runs from sunrise to night. */
+/** The drawings on the page: the landscape in the hero, the hills between sections and the town at the end. */
 
 const W = 4400;
 const H = 700;
@@ -68,23 +68,24 @@ const turbine = (x: number, tall: number, turn: number) => {
     .join('')}</g></g>`;
 };
 
-const house = (x: number) => {
+const house = (x: number, ground = nearTop(x) + 14, wall = '#0b102c') => {
   const wide = between(30, 58);
   const tall = between(50, 150);
-  const top = nearTop(x) + 14 - tall;
+  const top = ground - tall;
   let windows = '';
   for (let wy = top + 10; wy < top + tall - 14; wy += 15) {
     for (let wx = x + 7; wx < x + wide - 9; wx += 12) {
       if (random() > 0.42) windows += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="5" height="7"/>`;
     }
   }
-  const roof = random() > 0.5 ? `<path fill="#0b102c" d="M${x - 3} ${top}l${wide / 2 + 3}-18 ${wide / 2 + 3} 18z"/>` : '';
-  return `${roof}<rect fill="#0b102c" x="${x}" y="${top}" width="${wide}" height="${tall + 30}"/><g fill="#ffd57e">${windows}</g>`;
+  const roof = random() > 0.5 ? `<path fill="${wall}" d="M${x - 3} ${top}l${wide / 2 + 3}-18 ${wide / 2 + 3} 18z"/>` : '';
+  return `${roof}<rect fill="${wall}" x="${x}" y="${top}" width="${wide}" height="${tall + 30}"/><g fill="#ffd57e">${windows}</g>`;
 };
 
 const arch = (x: number) =>
   `<path d="M${x} ${TRACK + 6}h96v${H - TRACK}h-14v-14a34 34 0 0 0-68 0v14h-14z"/>`;
 
+/** The long landscape in the hero. It runs from sunrise to night. */
 export function panorama(): string {
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
   <defs>
@@ -124,4 +125,30 @@ export function panorama(): string {
   <path fill="url(#soil)" d="M0 ${TRACK + 8}h2420l70 ${H - TRACK}H0zM3300 ${TRACK + 8}H${W}V${H}H3230z"/>
   <g fill="#2b2145">${times_(9, (i) => arch(2420 + i * 98))}</g>
 </svg>`;
+}
+
+/** The edge between two sections: a far ridge, then a near one with trees in the next section's colour. */
+export function ridge(far: string, near: string, phase: number): string {
+  const farTop = (x: number) => 62 - 26 * Math.sin(x / 310 + phase) - 12 * Math.sin(x / 113 + phase * 2);
+  const nearTop = (x: number) => 104 - 20 * Math.sin(x / 260 + phase * 3) - 9 * Math.sin(x / 90 + phase);
+  const line = (top: (x: number) => number, fill: string) => {
+    let path = 'M0 150';
+    for (let x = 0; x <= 2400; x += 12) path += `L${x} ${top(x).toFixed(1)}`;
+    return `<path fill="${fill}" d="${path}V150Z"/>`;
+  };
+  const trees = times_(26, () => {
+    const x = between(10, 2390);
+    const y = nearTop(x) + 5;
+    const tall = between(16, 38);
+    return random() > 0.4
+      ? `<path d="M${x.toFixed(0)} ${(y - tall).toFixed(0)}l${(tall * 0.3).toFixed(1)} ${tall.toFixed(0)}h-${(tall * 0.6).toFixed(1)}z"/>`
+      : `<ellipse cx="${x.toFixed(0)}" cy="${(y - tall * 0.5).toFixed(0)}" rx="${(tall * 0.36).toFixed(1)}" ry="${(tall * 0.55).toFixed(1)}"/>`;
+  });
+  return `<svg viewBox="0 0 2400 150" preserveAspectRatio="xMinYMax slice" aria-hidden="true">${line(farTop, far)}<g fill="${near}">${trees}</g>${line(nearTop, near)}</svg>`;
+}
+
+/** The town at the end of the line. */
+export function town(wall: string): string {
+  const stars = times_(90, () => `<circle cx="${between(0, 2400).toFixed(0)}" cy="${between(0, 150).toFixed(0)}" r="${between(0.6, 1.8).toFixed(1)}" opacity="${between(0.3, 0.9).toFixed(2)}"/>`);
+  return `<svg viewBox="0 0 2400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff">${stars}</g>${times_(40, (i) => house(i * 61, 214, wall))}<path fill="${wall}" d="M0 212h2400v28H0z"/></svg>`;
 }
