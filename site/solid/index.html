@@ -70,14 +70,14 @@ const [theme, setTheme] = createSignal('glass');
             <!-- /code -->
           </li>
           <li>
-            <div><h2>The scrollbar of the whole page</h2><p>Call this in your root component.</p></div>
+            <div><h2>The scrollbar of the whole page</h2><p>Call this inside your root component.</p></div>
             <!-- code -->
-import { onCleanup, onMount } from 'solid-js';
+import { onSettled } from 'solid-js';
 import { railcraft } from 'railcraft';
 
-onMount(() => {
+onSettled(() => {
   const rail = railcraft(document.body, { theme: 'glass' });
-  onCleanup(() => rail.destroy());
+  return () => rail.destroy();
 });
             <!-- /code -->
           </li>
@@ -91,6 +91,7 @@ onMount(() => {
         </div>
         <div class="notes">
           <div><h3>SolidStart</h3><p>A <code>ref</code> only runs in the browser, so server rendering needs nothing extra.</p></div>
+          <div><h3>Solid 1</h3><p>Everything here works there too. Only <code>onSettled</code> is new in Solid 2, so use <code>onMount</code> with <code>onCleanup</code> instead.</p></div>
           <div><h3>An element you also need yourself</h3><p>Write <code>ref={(el) => { box = el; bar(el); }}</code>, with <code>const bar = rail({ … })</code> above it.</p></div>
           <div><h3>TypeScript</h3><p>The types are in the package. Theme names complete while you type, and your own names are allowed too.</p></div>
           <div><h3>Your own theme</h3><p>A theme is a few lines of CSS. The <a href="https://github.com/TanimMahbub/RailCraft#make-your-own-theme">README</a> has a short example.</p></div>
