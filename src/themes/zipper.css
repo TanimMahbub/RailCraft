@@ -9,7 +9,7 @@ rail-bars[theme='zipper'] {
   --_max: 34px;
   --_metal: var(--rail-color, #d2a24c);
   --_tape: var(--rail-track, #27364d);
-  --_button: var(--_wide);
+  --_button: calc(var(--_wide) - 4px);
   --_end: var(--_wide);
   --_ink: var(--rail-arrow-color, rgb(0 0 0 / 0.65));
   --_ink-on: var(--rail-arrow-color, #000);
@@ -67,14 +67,17 @@ rail-bars[theme='zipper'] rail-handle {
   z-index: 1;
 }
 
-rail-bars[theme='zipper'] rail-handle::before {
-  inset-inline: 0 12px;
-  border-radius: 5px 5px 8px 8px;
+rail-bars[theme='zipper'] :is(rail-handle, rail-arrow)::before {
   background:
     linear-gradient(var(--_across), rgb(255 255 255 / 0.55), transparent 35% 65%, rgb(0 0 0 / 0.3)), var(--_metal);
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.3),
     0 1px 3px rgb(0 0 0 / 0.45);
+}
+
+rail-bars[theme='zipper'] rail-handle::before {
+  inset-inline: 0 12px;
+  border-radius: 5px 5px 8px 8px;
 }
 
 /* The pull tab. */
@@ -95,17 +98,22 @@ rail-bars[theme='zipper'] rail-handle::after {
 }
 
 /* The metal stops, riveted to the tape. */
+rail-bars[theme='zipper'] rail-arrow {
+  margin-block: auto;
+  block-size: var(--_size);
+  background: var(--_tape);
+  scale: 1;
+}
+
 rail-bars[theme='zipper'] rail-arrow::before {
   content: '';
-  inline-size: 100%;
-  border-radius: 0;
-  background:
-    linear-gradient(var(--_across), rgb(255 255 255 / 0.5), transparent 40% 65%, rgb(0 0 0 / 0.25)) 50% / 14px 14px
-      no-repeat,
-    linear-gradient(var(--_metal), var(--_metal)) 50% / 14px 14px no-repeat,
-    var(--_tape);
+  border-radius: 4px;
 }
 
 rail-bars[theme='zipper'] rail-arrow::after {
   scale: 0.84;
+}
+
+rail-bars[theme='zipper'] rail-arrow[press]::after {
+  scale: 0.7;
 }

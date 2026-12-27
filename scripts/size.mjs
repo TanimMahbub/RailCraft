@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 const budgets = {
   'index.js': 2800,
   'railcraft.global.js': 3000,
-  'railcraft.css': 1650,
+  'railcraft.css': 1700,
   'element.js': 500,
   'react.js': 600,
   'vue.js': 600,

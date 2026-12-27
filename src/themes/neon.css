@@ -8,7 +8,7 @@ rail-bars[theme='neon'] {
   --_groove: var(--rail-track, color-mix(in srgb, var(--_neon) 20%, transparent));
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, var(--_neon) 32%, transparent));
   --_ink: var(--rail-arrow-color, color-mix(in srgb, var(--_neon) 70%, white));
-  --_ink-on: var(--rail-arrow-color, color-mix(in srgb, var(--_neon) 25%, white));
+  --_ink-on: var(--rail-arrow-color, color-mix(in srgb, var(--_neon) 35%, white));
 }
 
 rail-bars[theme='neon'] rail-handle::before {

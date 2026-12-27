@@ -23,7 +23,7 @@ rail-bars[theme='aurora'] rail-handle::before {
 /* The first arrow has the first colour, the last arrow the last one. */
 rail-bars[theme='aurora'] rail-arrow {
   --_ink: var(--rail-arrow-color, oklch(0.72 0.17 var(--rail-hue, 165)));
-  --_ink-on: color-mix(in oklch, var(--_ink) 72%, white);
+  --_ink-on: color-mix(in srgb, var(--_ink) 75%, currentColor);
 
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--_ink) 55%, transparent));
 }
