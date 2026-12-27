@@ -376,10 +376,16 @@ test('arrows: right to left', async ({ page }) => {
   expect(await scrolled(page)).toEqual([0, -60]);
 });
 
-test('arrows: never make a low box scroll further than its content', async ({ page }) => {
+test('arrows: both work in a very low box, and do not make it scroll further than its content', async ({ page }) => {
   await mount(page, TALL.replace('id="area"', 'id="area" style="height: 30px"'), { arrows: true });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await scrollTo(page, 9999);
   expect(await page.locator('#area').evaluate((el) => el.scrollHeight)).toBe(1500);
+  const { x, y } = (await page.locator('#area').boundingBox())!;
+  await page.mouse.click(x + 292, y + 7);
+  expect(await scrolled(page)).toEqual([1410, 0]);
+  await page.mouse.click(x + 292, y + 23);
+  expect(await scrolled(page)).toEqual([1470, 0]);
 });
 
 test('nested areas each get their own bar, and the inner one does not stretch the outer', async ({ page }) => {

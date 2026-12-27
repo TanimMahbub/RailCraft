@@ -107,7 +107,7 @@ rail-track {
 
   writing-mode: vertical-lr;
   direction: ltr;
-  inset-inline: calc(var(--_inset) + var(--_ends));
+  inset-inline: min(var(--_inset) + var(--_ends), 50%);
   inset-block-end: 0;
   block-size: var(--_hit);
   pointer-events: auto;
@@ -138,7 +138,7 @@ rail-bars[rtl] rail-track[axis='x'] {
 }
 
 rail-bars[both] rail-track {
-  inset-inline-end: calc(var(--_hit) + var(--_ends));
+  inset-inline-end: min(var(--_hit) + var(--_ends), 50%);
 }
 
 rail-track[hidden] {
