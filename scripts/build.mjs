@@ -70,4 +70,7 @@ for (const file of await readdir('dist/.ngc')) {
 }
 await rm('dist/.ngc', { recursive: true });
 
+// TypeScript 6 refuses to import a CSS file that has no types.
+await writeFile('dist/css.d.ts', 'export {};\n');
+
 console.log(`Built dist/ with ${themes.length} extra themes.`);

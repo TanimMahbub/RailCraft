@@ -80,9 +80,9 @@ for (const { theme, note, html } of panels) {
   const card = document.createElement('article');
   const size = theme === 'line' ? 'Built in' : `${__SIZES__[theme]} bytes`;
   card.className = `card is-${theme}`;
-  card.innerHTML = `<div class="panel ${theme}" tabindex="0" aria-label="${theme} theme sample">${html}</div>
+  card.innerHTML = `<div class="panel ${theme}" role="group" tabindex="0" aria-label="${theme} theme sample">${html}</div>
     <div class="plate"><h3>${theme}</h3><p>${note}. <small>${size}</small></p>
-    <button class="btn small lamp" type="button" data-theme="${theme}" aria-label="Try ${theme} on this page"></button></div>`;
+    <button class="btn small lamp" type="button" data-theme="${theme}"></button></div>`;
   cards.append(card);
   const area = card.querySelector<HTMLElement>('.panel')!;
   rail(area, { theme });
@@ -99,6 +99,7 @@ function use(theme: string) {
     const on = button.dataset.theme === theme;
     button.setAttribute('aria-pressed', `${on}`);
     button.textContent = on ? 'In use' : 'Try it';
+    button.setAttribute('aria-label', `${button.textContent}: ${button.dataset.theme}`);
   });
 }
 // On a phone the train would cover the text.

@@ -2,7 +2,7 @@
 
 A custom way to have the scrollbar. 14 themes, about 2.4 KB of JavaScript, no dependencies.
 
-**[See the themes and try the playground](https://tanimmahbub.github.io/RailCraft/)**
+**[See the themes and try the playground](https://railcraft.pages.dev/)**
 
 - The browser still does the scrolling. Wheel, touch, keyboard, find in page and scroll snapping work as before.
 - The browser also moves the handle, with scroll-driven animations, so it stays smooth on a busy page.

@@ -344,6 +344,30 @@ test('browsers without scroll timelines get the same result', async ({ page }) =
   expect(Math.abs(end.handleY.bottom - end.y.bottom)).toBeLessThanOrEqual(1);
 });
 
+test('a router that swaps the body can start the page bar again', async ({ page }) => {
+  await page.goto('core.html');
+  await page.waitForFunction(() => window.ready);
+  await page.evaluate(() => {
+    window.railcraft(document.body);
+    const next = document.createElement('body');
+    next.innerHTML = '<div style="height: 3000px"></div>';
+    document.body.replaceWith(next);
+    window.railcraft(document.body);
+  });
+  await expect(page.locator('body > rail-bars')).toHaveCount(1);
+  await expect(page.locator('body > rail-bars [axis=y]')).toBeVisible();
+});
+
+test('in a very low box the handle stays on its track', async ({ page }) => {
+  await mount(page, TALL.replace('id="area"', 'id="area" style="height: 24px"'));
+  for (const top of [0, 9999]) {
+    await scrollTo(page, top);
+    const { y, handleY } = await look(page);
+    expect(handleY.top).toBeGreaterThanOrEqual(y.top);
+    expect(handleY.bottom).toBeLessThanOrEqual(y.bottom);
+  }
+});
+
 test('high contrast mode gets the native scrollbar', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit', 'WebKit has no forced colours');
   await page.emulateMedia({ forcedColors: 'active' });

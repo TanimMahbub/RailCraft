@@ -141,7 +141,7 @@ rail-track[drag] {
 rail-handle {
   inset-block: 0;
   inset-inline-start: 0;
-  inline-size: clamp(var(--_min), var(--rail-ratio, 0) * 100%, var(--_max));
+  inline-size: min(clamp(var(--_min), var(--rail-ratio, 0) * 100%, var(--_max)), 100%);
 }
 
 rail-track::before,
