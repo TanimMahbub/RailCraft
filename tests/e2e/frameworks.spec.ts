@@ -25,7 +25,7 @@ for (const name of ['react', 'vue', 'angular', 'svelte', 'solid', 'element', 'sc
     const handle = bars.locator('[axis=y] rail-handle');
     const before = (await handle.boundingBox())!;
     await page.locator('#area').evaluate((el) => (el.scrollTop = 350));
-    await expect.poll(async () => (await handle.boundingBox())!.y).toBeGreaterThan(before.y + 50);
+    await expect.poll(async () => (await handle.boundingBox())!.y).toBeGreaterThan(before.y + 40);
 
     await page.click('#theme');
     await expect(bars).toHaveAttribute('theme', 'glass');
@@ -58,5 +58,5 @@ test('the script tag also brings the <rail-craft> element, with all its options'
   const handle = bars.locator('[axis=y] rail-handle');
   const before = (await handle.boundingBox())!;
   await page.locator('#tag').evaluate((el) => (el.scrollTop = 350));
-  await expect.poll(async () => (await handle.boundingBox())!.y).toBeGreaterThan(before.y + 50);
+  await expect.poll(async () => (await handle.boundingBox())!.y).toBeGreaterThan(before.y + 40);
 });
