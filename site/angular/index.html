@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Angular custom scrollbar: one directive | RailCraft</title>
+    <meta
+      name="description"
+      content="Add a custom scrollbar to any element in Angular. One standalone directive and 14 themes in under 3 KB, with no dependencies. For Angular 17 and later."
+    />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- top -->
+
+    <main>
+      <section class="band sky">
+        <div class="lead">
+          <div class="intro">
+            <p class="crumbs"><i data-icon="Angular"></i>Angular guide</p>
+            <h1>Custom scrollbars for Angular</h1>
+            <p>One standalone directive, or one line for the whole page. The browser still does the scrolling, so touch, the keyboard and your <code>(scroll)</code> handlers work as before.</p>
+            <div class="actions">
+              <button class="btn code" type="button" data-copy="npm install railcraft">
+                <code>npm install railcraft</code><i data-icon="copy"></i>
+              </button>
+            </div>
+          </div>
+          <!-- try -->
+        </div>
+      </section>
+
+      <section class="band forest">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <ol class="steps">
+          <li>
+            <div><h2>Add the styles once</h2><p>In <code>angular.json</code>, under <code>styles</code>. Add only the themes you use.</p></div>
+            <!-- code -->
+"styles": [
+  "node_modules/railcraft/dist/railcraft.css",
+  "node_modules/railcraft/dist/themes/glass.css",
+  "src/styles.css"
+]
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Put the directive on what scrolls</h2><p>The value of <code>railCraft</code> is the theme. The other options start with <code>rail</code>.</p></div>
+            <!-- code -->
+import { Component, input } from '@angular/core';
+import { RailCraft } from 'railcraft/angular';
+
+@Component({
+  selector: 'app-messages',
+  imports: [RailCraft],
+  template: `
+    <div railCraft="glass" railHide="leave" style="height: 320px; overflow: auto">
+      @for (item of items(); track item.id) {
+        <p>{{ item.text }}</p>
+      }
+    </div>
+  `,
+})
+export class Messages {
+  items = input.required<{ id: number; text: string }[]>();
+}
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Change it later</h2><p>Bind the options. The bar changes in place and the scroll position stays.</p></div>
+            <!-- code -->
+<div [railCraft]="theme()" [railArrows]="true" railCursor="grab" class="panel">
+  …
+</div>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>The scrollbar of the whole page</h2><p>In your root component. <code>afterNextRender</code> only runs in the browser, so server rendering is safe.</p></div>
+            <!-- code -->
+import { afterNextRender, Component } from '@angular/core';
+import { railcraft } from 'railcraft';
+
+@Component({ selector: 'app-root', template: `…` })
+export class App {
+  constructor() {
+    afterNextRender(() => {
+      railcraft(document.body, { theme: 'glass' });
+    });
+  }
+}
+            <!-- /code -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="band night">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Good to know</h2>
+        </div>
+        <div class="notes">
+          <div><h3>Angular 17 and 18</h3><p>Add <code>standalone: true</code> to your own component there. The directive is standalone in every version.</p></div>
+          <div><h3>Server rendering</h3><p>The directive marks the element on the server, and the bar starts in the browser.</p></div>
+          <div><h3>Every option</h3><p><code>railCraft</code>, <code>railHide</code>, <code>railDelay</code>, <code>railCursor</code> and <code>railArrows</code>.</p></div>
+          <div><h3>With modules</h3><p>List <code>RailCraft</code> under <code>imports</code> of the module, next to <code>CommonModule</code>.</p></div>
+          <div><h3>Nothing shows up?</h3><p>The box needs a limited height and more content than fits. Give it a <code>height</code> or a <code>max-height</code>, like any scrolling box.</p></div>
+          <div><h3>The bar covers my text</h3><p>It floats above the content and takes no space. Add some padding on that side of the box.</p></div>
+        </div>
+        <p class="next">Colours, sizes and every option are in the <a href="/#reference">reference</a>. To see all 14 themes at work, go to the <a href="/#themes">theme cards</a>.</p>
+      </section>
+    </main>
+
+    <!-- end -->
+    <script type="module" src="/guide.ts"></script>
+  </body>
+</html>

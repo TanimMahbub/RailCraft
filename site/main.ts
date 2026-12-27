@@ -1,41 +1,11 @@
-import '@fontsource/barlow/latin-400.css';
-import '@fontsource/barlow/latin-600.css';
-import '@fontsource/barlow-semi-condensed/latin-700.css';
-import '@fontsource/spline-sans-mono/latin-400.css';
-import { railcraft, type RailOptions } from '../src/index';
-import '../src/railcraft.css';
+import { type RailOptions, railcraft } from '../src/index';
+import { $, all, calm, copyable, rail } from './common';
+import { block } from './code';
 import { icons } from './icons';
-import { panels } from './panels';
-import { panorama, ridge, town } from './panorama';
+import { panorama } from './panorama';
 import { setup } from './setup';
 
-import.meta.glob('../src/themes/*.css', { eager: true });
-
-declare const __SIZES__: Record<string, number>;
-
 type Icon = keyof typeof icons;
-
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const all = <T extends HTMLElement>(selector: string, from: ParentNode = document) => [
-  ...from.querySelectorAll<T>(selector),
-];
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/** Every scrollbar on this page can be grabbed. */
-const rail = (el: HTMLElement, options?: RailOptions) => railcraft(el, { cursor: 'grab', ...options });
-const icon = (name: Icon) => `<i>${icons[name]}</i>`;
-
-// Icons, numbers and drawings that belong to the text in index.html
-all('[data-icon]').forEach((el) => (el.innerHTML = icons[el.dataset.icon as Icon]));
-all('[data-size]').forEach((el) => (el.textContent = `${(__SIZES__[el.dataset.size!] / 1000).toFixed(1)} KB`));
-all('[data-count]').forEach((el) => (el.textContent = `${panels.length}`));
-all('[data-ridge]').forEach((el) => {
-  const [far, near, phase] = el.dataset.ridge!.split(' ');
-  el.innerHTML = ridge(far, near, +phase);
-});
-$('town').innerHTML = town('#04151c');
-
-// The page's own scrollbar
-rail(document.body, { arrows: true });
 
 // The landscape
 const land = $('panorama');
@@ -61,33 +31,13 @@ if (!calm) {
   setTimeout(() => requestAnimationFrame(step), 500);
 }
 
-// The link of the section on screen
-const links = all<HTMLAnchorElement>('nav a');
-const sections = new IntersectionObserver(
-  (entries) =>
-    entries.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) document.body.toggleAttribute('data-dark', !target.matches('.hero, .sky'));
-      links.find((link) => link.hash === `#${target.id}`)?.toggleAttribute('data-here', isIntersecting);
-    }),
-  { rootMargin: '-45% 0px -55% 0px' },
-);
-all('main > section').forEach((section) => sections.observe(section));
-
-// The way back up shows once the landscape is out of sight.
-new IntersectionObserver(([{ isIntersecting }]) => $('to-top').classList.toggle('on', !isIntersecting)).observe(
-  $('start'),
-);
-
-// Themes
+// Themes. The cards are in the HTML already.
 const cards = $('cards');
-for (const { theme, note, html } of panels) {
-  const card = document.createElement('article');
-  const size = theme === 'line' ? 'Built in' : `${__SIZES__[theme]} bytes`;
-  card.className = `card is-${theme}`;
-  card.innerHTML = `<div class="panel ${theme}" role="group" tabindex="0" aria-label="${theme} theme sample">${html}</div>
-    <div class="plate"><h3>${theme}</h3><p>${note}. <small>${size}</small></p>
-    <button class="btn small lamp" type="button" data-theme="${theme}"></button></div>`;
-  cards.append(card);
+const themes = all('button', cards).map((button) => button.dataset.theme!);
+/** The text in each card, before it gets a scrollbar. */
+const samples = Object.fromEntries(themes.map((theme) => [theme, cards.querySelector(`.panel.${theme}`)!.innerHTML]));
+for (const theme of themes) {
+  const card = cards.querySelector(`.is-${theme}`)!;
   const area = card.querySelector<HTMLElement>('.panel')!;
   rail(area, { theme, arrows: true });
   // Some themes only show what they do once they are on the way.
@@ -110,71 +60,15 @@ function use(theme: string) {
 use(matchMedia('(width < 700px)').matches ? 'line' : 'railway');
 
 // Code
-const escape = (text: string) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
-
-/** Colours comments, strings, keywords and tag names. Enough for the short samples on this page. */
-const paint = (code: string) =>
-  code.replace(
-    /(\/\/.*|<!--.*?-->)|('[^']*'|"[^"]*")|\b(import|from|const|export|class|await)\b|(<\/?[\w-]+|--rail-[\w-]+)|([^'"/<\-\w]+|[\s\S])/g,
-    (part, comment, text, word, name) => {
-      const kind = comment ? 'c' : text ? 's' : word ? 'k' : name ? 'n' : '';
-      return kind ? `<span class="${kind}">${escape(part)}</span>` : escape(part);
-    },
-  );
-
 function showCode(host: HTMLElement, blocks: string[]) {
-  host.innerHTML = blocks
-    .map(
-      (code) =>
-        `<div class="block"><button class="btn dark small" type="button">${icon('copy')}Copy</button><pre tabindex="0">${paint(code)}</pre></div>`,
-    )
-    .join('');
-  all('.block', host).forEach((block, i) => {
-    block.querySelector('button')!.dataset.copy = blocks[i];
-    rail(block.querySelector('pre')!, { theme: 'hairline' });
-  });
+  host.innerHTML = blocks.map((code) => block(code, icons.copy)).join('');
+  copyable(host);
 }
-
-async function copy(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    // Some embedded pages only allow the older way.
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.style.cssText = 'position:fixed;top:0;opacity:0';
-    document.body.append(area);
-    area.select();
-    const done = document.execCommand('copy');
-    area.remove();
-    return done;
-  }
-}
-
-document.addEventListener('click', async ({ target }) => {
-  const button = (target as HTMLElement).closest<HTMLElement>('[data-copy]');
-  if (!button || button.style.minWidth) return;
-  const before = button.innerHTML;
-  const fixed = button.querySelector('code');
-  const say = (name: Icon, text: string) =>
-    (button.innerHTML = fixed ? `<code>${text}</code>${icon(name)}` : `${icon(name)}${text}`);
-  button.style.minWidth = `${button.offsetWidth}px`;
-  const copied = await copy(button.dataset.copy!);
-  say(copied ? 'check' : 'copy', copied ? 'Copied' : 'Copy failed');
-  button.classList.toggle('done', copied);
-  setTimeout(() => {
-    button.innerHTML = before;
-    button.classList.remove('done');
-    button.style.minWidth = '';
-  }, 1600);
-});
 
 // Playground
 const form = $<HTMLFormElement>('controls');
 const sheet = $('sheet');
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-const themes = panels.map(({ theme }) => theme);
 const colors = ['#d8352a', '#f2a51a', '#1f9d63', '#1683c9', '#7a4fd0', '#10222b'];
 
 // Each tile holds a still copy of the real scrollbar.
@@ -194,10 +88,7 @@ $('swatches').innerHTML =
         `<label title="${color}"><input type="radio" name="color" value="${color}" aria-label="${color}" /><span style="background:${color}"></span></label>`,
     )
     .join('')}`;
-sheet.innerHTML = `<div>${panels
-  .filter(({ theme }) => ['line', 'trail', 'aurora', 'bead'].includes(theme))
-  .map(({ html }) => `<section>${html}</section>`)
-  .join('')}</div>`;
+sheet.innerHTML = `<div>${['line', 'aurora', 'trail', 'bead'].map((theme) => `<section>${samples[theme]}</section>`).join('')}</div>`;
 
 /** Sliders the person moved. The others stay with the theme. */
 const touched = new Set<string>();
@@ -282,7 +173,7 @@ $('less').addEventListener('click', () => all('p', grow).at(-1)?.remove());
 
 // Behaviour: dark mode
 const mode = $('mode');
-mode.innerHTML = panels.find(({ theme }) => theme === 'trail')!.html;
+mode.innerHTML = samples.trail;
 rail(mode, { theme: 'inset' });
 $('night').addEventListener('click', ({ currentTarget }) => {
   const on = mode.classList.toggle('dark');
@@ -334,7 +225,7 @@ const names = Object.keys(setup);
 tabs.innerHTML = names
   .map(
     (name, i) =>
-      `<button type="button" role="tab" id="tab-${i}" aria-controls="setup-code">${icon(name as Icon)}${name}</button>`,
+      `<button type="button" role="tab" id="tab-${i}" aria-controls="setup-code"><i>${icons[name as Icon]}</i>${name}</button>`,
   )
   .join('');
 const tabList = all('button', tabs);

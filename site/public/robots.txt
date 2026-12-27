@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://railcraft.tanimmahbub.com/sitemap.xml

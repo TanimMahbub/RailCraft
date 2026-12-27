@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Svelte custom scrollbar: attachment and action | RailCraft</title>
+    <meta
+      name="description"
+      content="Add a custom scrollbar to any element in Svelte. One attachment or action and 14 themes in under 3 KB, with no dependencies. Works with SvelteKit."
+    />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- top -->
+
+    <main>
+      <section class="band sky">
+        <div class="lead">
+          <div class="intro">
+            <p class="crumbs"><i data-icon="Svelte"></i>Svelte guide</p>
+            <h1>Custom scrollbars for Svelte</h1>
+            <p>One attachment on the element that scrolls, or one line for the whole page. The browser still does the scrolling, so touch, the keyboard and your <code>onscroll</code> handlers work as before.</p>
+            <div class="actions">
+              <button class="btn code" type="button" data-copy="npm install railcraft">
+                <code>npm install railcraft</code><i data-icon="copy"></i>
+              </button>
+            </div>
+          </div>
+          <!-- try -->
+        </div>
+      </section>
+
+      <section class="band forest">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <ol class="steps">
+          <li>
+            <div><h2>Import the styles once</h2><p>In your root component, or in <code>+layout.svelte</code> in SvelteKit. Import only the themes you use.</p></div>
+            <!-- code -->
+<script>
+  import 'railcraft/railcraft.css';
+  import 'railcraft/themes/glass.css';
+</script>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Attach it to what scrolls</h2><p>It cleans up after itself when the element goes away. This needs Svelte 5.29 or later.</p></div>
+            <!-- code -->
+<script>
+  import { rail } from 'railcraft/svelte';
+
+  let { items } = $props();
+</script>
+
+<div {@attach rail({ theme: 'glass', hide: 'leave' })} style="height: 320px; overflow: auto">
+  {#each items as item (item.id)}
+    <p>{item.text}</p>
+  {/each}
+</div>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Or use the action</h2><p>It does the same in every version of Svelte, from 3 up.</p></div>
+            <!-- code -->
+<script>
+  import { railAction } from 'railcraft/svelte';
+</script>
+
+<ul use:railAction={{ theme: 'glass', arrows: true }} class="files">
+  …
+</ul>
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>The scrollbar of the whole page</h2><p>Put this in your root component, or in <code>+layout.svelte</code>.</p></div>
+            <!-- code -->
+<script>
+  import { railAction } from 'railcraft/svelte';
+</script>
+
+<svelte:body use:railAction={{ theme: 'glass' }} />
+            <!-- /code -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="band night">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Good to know</h2>
+        </div>
+        <div class="notes">
+          <div><h3>SvelteKit</h3><p>Attachments and actions only run in the browser, so server rendering needs nothing extra.</p></div>
+          <div><h3>Changing it later</h3><p>Use a state variable inside the options, such as <code>rail({ theme })</code>. Svelte puts the new one in place.</p></div>
+          <div><h3>TypeScript</h3><p>The types are in the package, for both ways of writing it.</p></div>
+          <div><h3>Your own theme</h3><p>A theme is a few lines of CSS. The <a href="https://github.com/TanimMahbub/RailCraft#make-your-own-theme">README</a> has a short example.</p></div>
+          <div><h3>Nothing shows up?</h3><p>The box needs a limited height and more content than fits. Give it a <code>height</code> or a <code>max-height</code>, like any scrolling box.</p></div>
+          <div><h3>The bar covers my text</h3><p>It floats above the content and takes no space. Add some padding on that side of the box.</p></div>
+        </div>
+        <p class="next">Colours, sizes and every option are in the <a href="/#reference">reference</a>. To see all 14 themes at work, go to the <a href="/#themes">theme cards</a>.</p>
+      </section>
+    </main>
+
+    <!-- end -->
+    <script type="module" src="/guide.ts"></script>
+  </body>
+</html>

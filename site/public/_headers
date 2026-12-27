@@ -1,0 +1,10 @@
+# Read by Cloudflare Pages. Search engines should only list the real address.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# These file names change with their content.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

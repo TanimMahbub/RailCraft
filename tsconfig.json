@@ -12,6 +12,8 @@
     "useDefineForClassFields": false,
     "skipLibCheck": true,
     "isolatedModules": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node", "vite/client"]
   },
   "include": ["src", "tests", "site"]

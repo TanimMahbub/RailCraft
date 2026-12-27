@@ -1222,6 +1222,7 @@ input[type='range']::-moz-range-thumb {
   border-radius: inherit;
   font-size: 16px;
   line-height: 1.65;
+  tab-size: 2;
 }
 
 .block .btn {
@@ -1484,6 +1485,183 @@ th {
   font: 400 16px/1.5 var(--mono);
 }
 
+/* Links to the guides */
+.guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.guides a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guides a:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.guides [aria-current] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.more {
+  display: grid;
+  gap: 18px;
+  margin-top: 44px;
+}
+
+/* A guide: the way in, with a live sample next to it */
+h1 {
+  font-size: clamp(40px, 5.4vw, 76px);
+}
+
+.lead {
+  display: grid;
+  gap: 40px 64px;
+  align-items: center;
+}
+
+.lead .intro {
+  margin: 0;
+  gap: 20px;
+}
+
+.lead .intro p:not(.crumbs) {
+  max-width: 46ch;
+}
+
+.lead .actions {
+  margin-top: 8px;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #35505d;
+  font-weight: 600;
+}
+
+.try .panel {
+  height: 320px;
+}
+
+.try fieldset {
+  padding: 18px 20px 20px;
+}
+
+.try legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.try .segments {
+  clear: both;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.try input {
+  position: absolute;
+  opacity: 0;
+}
+
+.try label {
+  position: relative;
+  cursor: pointer;
+}
+
+.try :focus-visible + span {
+  outline: 3px solid var(--ring);
+}
+
+/* Numbered steps: the words on one side, the code on the other */
+.steps {
+  display: grid;
+  gap: clamp(44px, 5vw, 72px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px 56px;
+  counter-increment: step;
+}
+
+.steps h2 {
+  font-size: clamp(28px, 2.6vw, 38px);
+}
+
+.steps h2::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border: 6px solid var(--red);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 25px;
+}
+
+.steps p {
+  max-width: 52ch;
+  margin-top: 12px;
+}
+
+.steps [id] {
+  scroll-margin-top: 160px;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 36px 48px;
+}
+
+.notes p {
+  margin-top: 8px;
+}
+
+.next {
+  margin-top: 56px;
+  font-size: 20px;
+}
+
+@media (min-width: 960px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .steps li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.lost .actions {
+  margin-top: 12px;
+}
+
+.lost + .band {
+  padding: 48px 0 0;
+}
+
 /* The end */
 footer {
   overflow: clip;
@@ -1497,9 +1675,12 @@ footer {
   text-align: center;
 }
 
-.end .actions {
+.end :is(.actions, .guides) {
   justify-content: center;
-  margin-top: 12px;
+}
+
+.end .actions {
+  margin: 12px 0 20px;
 }
 
 .town svg {

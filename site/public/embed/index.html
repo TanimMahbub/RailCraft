@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- The card that WordPress shows when somebody pastes a link to this site into a post. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>RailCraft</title>
+    <link rel="canonical" href="https://railcraft.tanimmahbub.com/" />
+    <style>
+      body {
+        margin: 0;
+      }
+
+      a,
+      img {
+        display: block;
+      }
+
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="https://railcraft.tanimmahbub.com/" target="_top"
+      ><img src="/og/home.jpg" width="1200" height="630" alt="RailCraft: beautiful custom scrollbars for any website"
+    /></a>
+    <script>
+      // /embed/?react is the card of the React guide.
+      const link = document.querySelector('a');
+      const page = /^\?([a-z]+)/.exec(location.search)?.[1];
+      if (page) {
+        link.href = `https://railcraft.tanimmahbub.com/${page}/`;
+        link.firstElementChild.src = `/og/${page}.jpg`;
+        link.firstElementChild.alt = `Custom scrollbars for ${page}`;
+      }
+
+      // WordPress sets the height of the card and follows its link for us, because the frame is locked down.
+      const secret = /secret=(\w+)/.exec(location.hash)?.[1];
+      const tell = (message, value) => parent.postMessage({ message, value, secret }, '*');
+      const fit = () => tell('height', Math.ceil(document.body.getBoundingClientRect().height));
+      if (secret && parent !== window) {
+        addEventListener('load', fit);
+        addEventListener('resize', fit);
+        addEventListener('message', ({ data }) => data?.message === 'ready' && fit());
+        link.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          tell('link', link.href);
+        });
+      }
+    </script>
+  </body>
+</html>

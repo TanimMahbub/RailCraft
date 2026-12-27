@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WordPress custom scrollbar without a plugin | RailCraft</title>
+    <meta
+      name="description"
+      content="Give your WordPress site a custom scrollbar without a plugin or jQuery. Copy one snippet, pick one of 14 themes, and use it on the page or on any block."
+    />
+    <!-- head -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- top -->
+
+    <main>
+      <section class="band sky">
+        <div class="lead">
+          <div class="intro">
+            <p class="crumbs"><i data-icon="WordPress"></i>WordPress guide</p>
+            <h1>Custom scrollbars for WordPress</h1>
+            <p>One snippet gives your whole site a new scrollbar. No plugin, no jQuery, no build step. It also works on a single block, in any theme.</p>
+            <div class="actions">
+              <a class="btn red" href="#snippet"><i data-icon="down"></i>Get the snippet</a>
+            </div>
+          </div>
+          <!-- try -->
+        </div>
+      </section>
+
+      <section class="band forest">
+        <div class="edge" data-ridge="#23706c #17575a 4"></div>
+        <ol class="steps">
+          <li>
+            <div><h2><span id="snippet">Add the snippet</span></h2><p>Put it at the end of <code>functions.php</code> in your child theme, or in a code snippets plugin. The last line is for the scrollbar of the whole page.</p></div>
+            <!-- code -->
+add_action( 'wp_enqueue_scripts', function () {
+	$rail = 'https://cdn.jsdelivr.net/npm/railcraft@0.1/dist/';
+
+	wp_enqueue_style( 'railcraft', $rail . 'railcraft.css', array(), null );
+	wp_enqueue_style( 'railcraft-theme', $rail . 'themes/glass.css', array( 'railcraft' ), null );
+	wp_enqueue_script( 'railcraft', $rail . 'railcraft.global.js', array(), null, true );
+
+	wp_add_inline_script( 'railcraft', "railcraft( document.body, { theme: 'glass' } );" );
+} );
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Or put it on one block</h2><p>Give the block a class, such as <code>scroll-box</code>, under Advanced, Additional CSS class. Then use this in place of the last line of the snippet.</p></div>
+            <!-- code -->
+wp_add_inline_style( 'railcraft', '
+	.scroll-box { height: 320px; overflow: auto; padding-right: 32px; }
+' );
+
+wp_add_inline_script( 'railcraft', "
+	document.querySelectorAll( '.scroll-box' ).forEach( function ( box ) {
+		railcraft( box, { theme: 'glass', hide: 'leave' } );
+	} );
+" );
+            <!-- /code -->
+          </li>
+          <li>
+            <div><h2>Or write it as HTML</h2><p>With the snippet in place, a Custom HTML block can hold a scrolling box of its own.</p></div>
+            <!-- code -->
+<rail-craft theme="glass" hide="leave" style="height: 320px">
+  <p>Everything in here scrolls.</p>
+</rail-craft>
+            <!-- /code -->
+          </li>
+        </ol>
+      </section>
+
+      <section class="band night">
+        <div class="edge" data-ridge="#0b303a #08242e 9"></div>
+        <div class="intro">
+          <h2>Good to know</h2>
+        </div>
+        <div class="notes">
+          <div><h3>Page builders</h3><p>Most of them have a field for CSS classes on a section or container. Use the second snippet with that class.</p></div>
+          <div><h3>Block themes</h3><p>They have no <code>functions.php</code> to edit in the admin. A code snippets plugin works there, and so does a child theme.</p></div>
+          <div><h3>Hosting the files yourself</h3><p>Copy the <code>dist</code> folder of the package into your child theme, and point <code>$rail</code> at it with <code>get_stylesheet_directory_uri()</code>.</p></div>
+          <div><h3>Sharing this page</h3><p>Paste its address into a post, and WordPress shows it as a card with a picture.</p></div>
+          <div><h3>Nothing shows up?</h3><p>The box needs a limited height and more content than fits. Give it a <code>height</code> or a <code>max-height</code>, like any scrolling box.</p></div>
+          <div><h3>The bar covers my text</h3><p>It floats above the content and takes no space. Add some padding on that side of the box.</p></div>
+        </div>
+        <p class="next">Colours, sizes and every option are in the <a href="/#reference">reference</a>. To see all 14 themes at work, go to the <a href="/#themes">theme cards</a>.</p>
+      </section>
+    </main>
+
+    <!-- end -->
+    <script type="module" src="/guide.ts"></script>
+  </body>
+</html>

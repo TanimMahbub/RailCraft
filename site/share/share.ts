@@ -1,4 +1,4 @@
-/** Draws one picture at a time: /share/?card=og. `npm run share` saves them all. */
+/** Draws one picture at a time: /share/?card=og-home. `npm run share` saves them all. */
 import '@fontsource/barlow/latin-400.css';
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow-semi-condensed/latin-700.css';
@@ -6,6 +6,7 @@ import '@fontsource/spline-sans-mono/latin-400.css';
 import { railcraft } from '../../src/index';
 import '../../src/railcraft.css';
 import { icons } from '../icons';
+import { guides } from '../pages';
 import { panorama } from '../panorama';
 import train from '../train.svg?url';
 
@@ -61,6 +62,19 @@ const stops: [keyof typeof icons, string][] = [
 ];
 const url = '<p class="url">railcraft.tanimmahbub.com</p>';
 
+/** The picture that shows up next to a link. One for the front page and one for each guide. */
+const preview = (title: string, facts: string[]) => ({
+  size: [1200, 630] as [number, number],
+  html: `${scene(2560, 1333, true)}${logo}<h1>${title}</h1>${signs(...facts)}${bars([
+    ['railway', 0.1],
+    ['zipper', 0.45],
+    ['neon', 0.8],
+    ['bead', 0.3],
+    ['glass', 0.62],
+    ['aurora', 0.4],
+  ])}${track}`,
+});
+
 /** Each post comes tall, for LinkedIn, Facebook and Instagram, and wide, for X. */
 const post = (name: string, html: (wide: boolean) => string) => ({
   [`${name}-tall`]: { size: [1080, 1350] as [number, number], html: html(false) },
@@ -87,21 +101,16 @@ const cards: Record<string, { size: [number, number]; html: string }> = {
         .join('')}</ol>${wide ? '' : bars([['railway', 0.3]])}${url}`,
   ),
   themes: { size: [1600, 520], html: bars(every) },
-  og: {
-    size: [1200, 630],
-    html: `${scene(2560, 1333, true)}${logo}<h1>Beautiful scrollbars for any website</h1>
-      ${signs('14 themes', core, 'No dependencies')}${bars([
-        ['railway', 0.1],
-        ['zipper', 0.45],
-        ['neon', 0.8],
-        ['bead', 0.3],
-        ['glass', 0.62],
-        ['aurora', 0.4],
-      ])}${track}`,
-  },
+  'og-home': preview('Beautiful scrollbars for any website', ['14 themes', core, 'No dependencies']),
+  ...Object.fromEntries(
+    Object.entries(guides).map(([slug, name]) => [
+      `og-${slug}`,
+      preview(`Custom scrollbars for ${name}`, [`<i>${icons[name]}</i>${name}`, '14 themes', core]),
+    ]),
+  ),
 };
 
-const name = new URLSearchParams(location.search).get('card') ?? 'og';
+const name = new URLSearchParams(location.search).get('card') ?? 'og-home';
 const { size, html } = cards[name];
 const art = document.createElement('main');
 art.className = `art ${name.replace('-', ' ')}`;

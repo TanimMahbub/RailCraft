@@ -162,6 +162,9 @@ body {
   box-shadow: 0 calc(0.6 * var(--u)) 0 #b9c7ce;
   color: var(--ink);
   font: 700 calc(4 * var(--u)) / 1.05 var(--display);
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
 }
 
 /* The link preview */
