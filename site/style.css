@@ -404,8 +404,9 @@ rail-bars[theme='express'] {
 }
 
 rail-bars[theme='express'] rail-track::before {
+  inset-block: auto calc(var(--_gap) - 5px);
+  margin: 0;
   block-size: 5px;
-  inset-block-end: calc(var(--_gap) - 5px);
   border-radius: 0;
   background: linear-gradient(#c9ced6 2px, #4b5260 0);
 }

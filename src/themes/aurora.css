@@ -2,11 +2,9 @@
 rail-bars[theme='aurora'] {
   --rail-live: 1;
   --_size: var(--rail-size, 8px);
-  --_wide: var(--rail-size-hover, 12px);
-  --_gap: var(--rail-gap, 4px);
+  --_wide: var(--rail-size-hover, max(var(--_size), 12px));
+  --_gap: var(--rail-gap, 3px);
   --_min: var(--rail-min, 44px);
-  --_ink: var(--rail-arrow-color, oklch(0.72 0.17 var(--rail-hue, 165)));
-  --_ink-on: var(--_ink);
   --_shape: var(--_bold);
 }
 
@@ -16,14 +14,20 @@ rail-bars[theme='aurora'] rail-track {
 
 rail-bars[theme='aurora'] rail-handle::before {
   --_start: oklch(0.74 0.17 var(--_hue));
-  --_end: oklch(0.66 0.21 calc(var(--_hue) + 55));
+  --_stop: oklch(0.66 0.21 calc(var(--_hue) + 55));
 
-  background: linear-gradient(var(--_along), var(--_start), var(--_end));
-  box-shadow: 0 0 14px -1px color-mix(in srgb, var(--_end) 70%, transparent);
+  background: linear-gradient(var(--_along), var(--_start), var(--_stop));
+  box-shadow: 0 0 14px -1px color-mix(in srgb, var(--_stop) 70%, transparent);
 }
 
 /* The first arrow has the first colour, the last arrow the last one. */
+rail-bars[theme='aurora'] rail-arrow {
+  --_ink: var(--rail-arrow-color, oklch(0.72 0.17 var(--rail-hue, 165)));
+  --_ink-on: color-mix(in oklch, var(--_ink) 72%, white);
+
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--_ink) 55%, transparent));
+}
+
 rail-bars[theme='aurora'] rail-arrow[to='end'] {
-  --_ink: var(--rail-arrow-color, oklch(0.66 0.21 calc(var(--rail-hue, 165) + 180)));
-  --_ink-on: var(--_ink);
+  --_ink: var(--rail-arrow-color, oklch(0.68 0.21 calc(var(--rail-hue, 165) + 180)));
 }

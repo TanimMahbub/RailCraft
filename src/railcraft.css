@@ -54,7 +54,7 @@ rail-arrow {
 
 rail-bars {
   --_size: var(--rail-size, 6px);
-  --_wide: var(--rail-size-hover, 10px);
+  --_wide: var(--rail-size-hover, max(var(--_size), 10px));
   --_gap: var(--rail-gap, 3px);
   --_inset: var(--rail-inset, 4px);
   --_min: var(--rail-min, 32px);
@@ -66,14 +66,18 @@ rail-bars {
   --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 10%, transparent));
   --_hit: max(var(--_wide) + 2 * var(--_gap), 14px);
   --_ends: 0px;
-  --_end: max(20px, var(--_size) + 6px);
-  --_glyph: 10px;
+  --_button: max(var(--_wide), 14px);
+  --_end: max(var(--_button) + 6px, 20px);
   --_ink: var(--rail-arrow-color, var(--_color));
   --_ink-on: var(--rail-arrow-color, var(--_color-on));
-  --_chevron: polygon(50% 18%, 100% 66%, 85% 82%, 50% 48%, 15% 82%, 0 66%);
-  --_arrow: polygon(50% 0, 95% 45%, 82% 58%, 59% 35%, 59% 100%, 41% 100%, 41% 35%, 18% 58%, 5% 45%);
-  --_bold: polygon(50% 0, 100% 52%, 70% 52%, 70% 100%, 30% 100%, 30% 52%, 0 52%);
-  --_triangle: polygon(50% 15%, 100% 85%, 0 85%);
+  --_chevron: path('M1.3 7.3l4-4a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1-1.4 1.4L6 5.4 2.7 8.7a1 1 0 0 1-1.4-1.4z');
+  --_arrow: path(
+    'M5.4 1.3a.9.9 0 0 1 1.2 0l3.7 3.7A.9.9 0 0 1 9 6.2L6.9 4v6.2a.9.9 0 0 1-1.8 0V4L3 6.2A.9.9 0 0 1 1.7 5z'
+  );
+  --_bold: path(
+    'M5.3 1.4a1 1 0 0 1 1.4 0l4 4.1a.9.9 0 0 1-.6 1.5H8.4v2.8a1 1 0 0 1-1 1H4.6a1 1 0 0 1-1-1V7H1.9a.9.9 0 0 1-.6-1.5z'
+  );
+  --_triangle: path('M5.2 3a1 1 0 0 1 1.6 0l3.5 4.7a1 1 0 0 1-.8 1.6h-7a1 1 0 0 1-.8-1.6z');
   --_shape: var(--_chevron);
 
   top: 0;
@@ -158,12 +162,13 @@ rail-handle {
   inline-size: min(clamp(var(--_min), var(--rail-ratio, 0) * 100%, var(--_max)), 100%);
 }
 
+/* Centred, so the middle never moves while the bar grows under the pointer. */
 rail-track::before,
 rail-handle::before {
   content: '';
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: var(--_gap);
+  inset: 0;
+  margin-block: auto;
   block-size: var(--_size);
   border-radius: var(--_radius);
   background: var(--_groove);
@@ -212,19 +217,18 @@ rail-arrow[to='end'] {
 rail-arrow::before,
 rail-arrow::after {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: var(--_gap);
-  inline-size: var(--_size);
-  block-size: var(--_size);
-  margin-inline: auto;
+  inset: 0;
+  margin: auto;
+  inline-size: var(--_button);
+  block-size: var(--_button);
   border-radius: var(--_radius);
 }
 
+/* The shapes are drawn on 12 by 12 pixels and point up. */
 rail-arrow::after {
   content: '';
-  inset-block-end: max(1px, var(--_gap) + (var(--_size) - var(--_glyph)) / 2);
-  inline-size: var(--_glyph);
-  block-size: var(--_glyph);
+  inline-size: 12px;
+  block-size: 12px;
   border-radius: 0;
   background: var(--_ink);
   clip-path: var(--_shape);
@@ -235,8 +239,8 @@ rail-arrow:is(:hover, [press])::after {
   background: var(--_ink-on);
 }
 
-rail-arrow[press]::after {
-  scale: 0.8;
+rail-arrow[press] {
+  scale: 0.86;
 }
 
 /* The mouse pointer. With "grab", the empty track keeps the pointing hand, because a click there jumps. */
@@ -268,18 +272,13 @@ rail-bars[hide='scroll']:not([on]) rail-track:not(:hover, [drag]),
     transition-duration: 0.4s;
   }
 
-  rail-arrow::after {
-    transition:
-      inset 0.18s,
-      scale 0.1s,
-      background-color 0.18s;
-  }
-
+  rail-arrow,
+  rail-arrow::before,
+  rail-arrow::after,
   rail-track::before,
   rail-handle::before {
-    transition:
-      block-size 0.18s,
-      background-color 0.18s;
+    transition: 0.18s;
+    transition-property: inline-size, block-size, background-color, border-color, box-shadow, filter, scale;
   }
 }
 

@@ -1,17 +1,17 @@
 /* The one RailCraft is named after. Seen from above. */
 rail-bars[theme='railway'] {
   --_size: var(--rail-size, 16px);
-  --_wide: var(--rail-size-hover, 16px);
+  --_wide: var(--rail-size-hover, var(--_size));
   --_gap: var(--rail-gap, 3px);
   --_inset: var(--rail-inset, 0px);
   --_min: var(--rail-min, 52px);
   --_max: var(--rail-max, 96px);
   --_train: var(--rail-color, #c4262e);
-  --_groove: var(--rail-track, color-mix(in srgb, currentColor 24%, transparent));
-  --_groove-on: var(--rail-track-hover, color-mix(in srgb, currentColor 34%, transparent));
-  --_glyph: 8px;
-  --_ink: var(--rail-arrow-color, #fff);
-  --_ink-on: var(--_ink);
+  --_button: max(var(--_wide) + 2px, 18px);
+  --_groove: var(--rail-track, color-mix(in srgb, currentColor 26%, transparent));
+  --_groove-on: var(--rail-track-hover, var(--_groove));
+  --_ink: var(--rail-arrow-color, #1d2733);
+  --_ink-on: var(--rail-arrow-color, #fff);
 }
 
 /* Two rails on top of the sleepers. */
@@ -35,7 +35,6 @@ rail-bars[theme='railway'] rail-track::before {
 rail-bars[theme='railway'] rail-handle::before {
   --_glass: #1d2733;
 
-  inset-block-end: calc(var(--_gap) + 1px);
   block-size: calc(var(--_size) - 2px);
   border-radius: 6px;
   background:
@@ -53,10 +52,16 @@ rail-bars[theme='railway'] rail-handle::before {
     0 1px 5px rgb(0 0 0 / 0.4);
 }
 
-/* A round signal at each end of the line. */
+/* An enamel sign at each end of the line. It turns to the train's colour under the pointer. */
 rail-bars[theme='railway'] rail-arrow::before {
   content: '';
+  box-sizing: border-box;
+  border: 2px solid var(--_train);
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--_train) 74%, #fff 80% 88%, var(--_train) 94%);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+rail-bars[theme='railway'] rail-arrow:is(:hover, [press])::before {
+  background: var(--_train);
 }

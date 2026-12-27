@@ -1,18 +1,18 @@
 /* Square, grey and proud of it. */
 rail-bars[theme='retro'] {
   --_size: var(--rail-size, 16px);
-  --_wide: var(--rail-size-hover, 16px);
+  --_wide: var(--rail-size-hover, var(--_size));
   --_gap: var(--rail-gap, 0px);
   --_inset: var(--rail-inset, 0px);
   --_radius: var(--rail-radius, 0px);
   --_min: var(--rail-min, 24px);
-  --_hit: calc(var(--_size) + 2 * var(--_gap));
+  --_hit: calc(var(--_wide) + 2 * var(--_gap));
+  --_button: var(--_wide);
+  --_end: var(--_wide);
   --_face: var(--rail-color, #c3c3c3);
-  --_end: var(--_size);
-  --_glyph: 8px;
   --_ink: var(--rail-arrow-color, #0a0a0a);
   --_ink-on: var(--_ink);
-  --_shape: var(--_triangle);
+  --_shape: path('M5 4h2v1h1v1h1v1h1v1H2V7h1V6h1V5h1z');
 }
 
 rail-bars[theme='retro'] rail-track::before {
@@ -32,12 +32,19 @@ rail-bars[theme='retro'] rail-arrow::before {
   content: '';
 }
 
-/* Pushed in. */
+/* Pushed in, at once, as it was back then. */
+rail-bars[theme='retro'] rail-arrow {
+  scale: 1;
+}
+
+rail-bars[theme='retro'] rail-arrow::before {
+  transition: none;
+}
+
 rail-bars[theme='retro'] rail-arrow[press]::before {
   box-shadow: inset 0 0 0 1px #808080;
 }
 
 rail-bars[theme='retro'] rail-arrow[press]::after {
-  scale: 1;
   translate: 1px 1px;
 }
