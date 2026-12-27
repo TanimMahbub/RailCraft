@@ -231,6 +231,7 @@ export function railcraft(target: string | HTMLElement, options: RailOptions = {
   const rail: Rail = {
     el,
     update(next) {
+      if (signal.aborted) return;
       if (next) {
         const theme = next.theme || 'line';
         delay = next.delay ?? 900;

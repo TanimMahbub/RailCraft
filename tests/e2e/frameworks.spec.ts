@@ -5,6 +5,9 @@ for (const name of ['react', 'vue', 'angular', 'svelte', 'solid', 'element', 'sc
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
     page.on('console', (message) => {
+      // Firefox before 159 says this about any page that moves something in a scroll listener,
+      // which is what RailCraft has to do there.
+      if (message.text().includes('scroll-linked positioning effect')) return;
       if (['error', 'warning'].includes(message.type())) problems.push(message.text());
     });
 

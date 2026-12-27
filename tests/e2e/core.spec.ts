@@ -142,7 +142,8 @@ test('dragging the handle scrolls, and the press does not reach the page', async
   await page.mouse.move(x + 90, box.y + 5 + (y.height - handleY.height) / 2, { steps: 4 });
   await settle(page);
   expect(Math.abs((await look(page)).scrollTop - 600)).toBeLessThanOrEqual(6);
-  await page.mouse.move(x, box.y + 900);
+  // Past the end of the track, but still inside the window.
+  await page.mouse.move(x, box.y + 600);
   await settle(page);
   expect((await look(page)).scrollTop).toBe(1200);
   await page.mouse.up();
@@ -256,6 +257,7 @@ test('calling it twice updates, and destroy leaves nothing behind', async ({ pag
     const theme = el.querySelector('rail-bars')!.getAttribute('theme');
     const count = el.querySelectorAll('rail-bars').length;
     one.destroy();
+    one.update({ theme: 'neon' });
     return { same: one === two, theme, count, html: document.querySelector('#stage')!.innerHTML };
   });
   expect(result).toEqual({ same: true, theme: 'glass', count: 1, html: TALL });
@@ -319,5 +321,6 @@ test('high contrast mode gets the native scrollbar', async ({ page, browserName 
   await page.emulateMedia({ forcedColors: 'active' });
   await mount(page, TALL);
   await expect(page.locator('#area > rail-bars')).toBeHidden();
-  await expect(page.locator('#area')).toHaveCSS('scrollbar-width', 'auto');
+  // Playwright hides every scrollbar in headless Firefox, so the value says nothing there.
+  if (browserName !== 'firefox') await expect(page.locator('#area')).toHaveCSS('scrollbar-width', 'auto');
 });

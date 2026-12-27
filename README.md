@@ -199,7 +199,7 @@ npm install
 npm run dev          # the demo site
 npm run build:site   # dist/ and site-dist/
 npm test             # server rendering and theme rules
-npm run test:e2e     # real browsers, after build:site
+npm run test:e2e     # real browsers, after build:site and `npx playwright install`
 npm run size         # fails if a file grows too big
 ```
 
