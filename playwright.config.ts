@@ -6,7 +6,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: 'http://localhost:4173', viewport: { width: 1000, height: 700 } },
+  use: { baseURL: 'http://localhost:4173/tests/pages/', viewport: { width: 1000, height: 700 } },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 700 } } },
     // This machine may only have Chromium. CI installs and runs all three.
@@ -17,9 +17,17 @@ export default defineConfig({
         ]
       : []),
   ],
-  webServer: {
-    command: 'npx vite tests/pages --port 4173 --strictPort',
-    url: 'http://localhost:4173/core.html',
-    reuseExistingServer: !process.env.CI,
-  },
+  // Both servers read built files, so run `npm run build:site` first.
+  webServer: [
+    {
+      command: 'npx vite --config tests/pages/vite.config.ts --port 4173 --strictPort',
+      url: 'http://localhost:4173/tests/pages/core.html',
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: 'npx vite preview site --port 4174 --strictPort',
+      url: 'http://localhost:4174/',
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 });

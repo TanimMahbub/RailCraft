@@ -12,7 +12,7 @@
     "useDefineForClassFields": false,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
   "include": ["src", "tests", "site"]
 }

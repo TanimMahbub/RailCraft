@@ -10,7 +10,7 @@ declare global {
 
 /** Puts `html` on the page and gives `#area` a scrollbar. */
 async function mount(page: Page, html: string, options: object = {}) {
-  await page.goto('/core.html');
+  await page.goto('core.html');
   await page.waitForFunction(() => window.ready);
   await page.evaluate(
     ([markup, opts]) => {
@@ -100,7 +100,7 @@ for (const [name, style] of [
 ]) {
   test(`stays pinned and leaves the scroll size alone: ${name}`, async ({ page }) => {
     const html = `<div id="area" class="area" style="${style}"><div class="tall wide" style="flex: none"></div></div>`;
-    await page.goto('/core.html');
+    await page.goto('core.html');
     await page.waitForFunction(() => window.ready);
     const before = await page.evaluate((markup) => {
       document.querySelector('#stage')!.innerHTML = markup;
@@ -269,7 +269,7 @@ test('calling it twice updates, and destroy leaves nothing behind', async ({ pag
 });
 
 test('it works inside a dialog in the top layer', async ({ page }) => {
-  await page.goto('/core.html');
+  await page.goto('core.html');
   await page.waitForFunction(() => window.ready);
   await page.evaluate(() => {
     document.querySelector('#stage')!.innerHTML =
@@ -285,7 +285,7 @@ test('it works inside a dialog in the top layer', async ({ page }) => {
 });
 
 test('the whole page can have one, and a scroll lock hides it', async ({ page }) => {
-  await page.goto('/core.html');
+  await page.goto('core.html');
   await page.waitForFunction(() => window.ready);
   await page.evaluate(() => {
     document.querySelector('#stage')!.innerHTML = '<div style="height: 3000px">long</div>';

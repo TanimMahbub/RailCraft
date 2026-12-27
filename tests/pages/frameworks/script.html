@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>RailCraft from a script tag</title>
+  <link rel="stylesheet" href="/dist/railcraft.css" />
+  <link rel="stylesheet" href="/dist/themes/glass.css" />
+  <script src="/dist/railcraft.global.js"></script>
+  <div id="app">
+    <button id="theme">theme</button><button id="remove">remove</button>
+    <div id="area" data-railcraft="line" data-rail-hide="leave" style="height: 200px; overflow: auto">
+      <div style="height: 900px">content</div>
+    </div>
+  </div>
+  <script>
+    document.querySelector('#theme').onclick = () => railcraft('#area', { theme: 'glass', hide: 'leave' });
+    document.querySelector('#remove').onclick = () => railcraft('#area').destroy();
+  </script>
+</html>

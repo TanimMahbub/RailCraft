@@ -1,0 +1,40 @@
+import { expect, test } from '@playwright/test';
+
+for (const width of [390, 720, 1440]) {
+  test(`the demo site works at ${width}px`, async ({ page }) => {
+    const problems: string[] = [];
+    page.on('pageerror', (error) => problems.push(error.message));
+    page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('http://localhost:4174/');
+
+    await expect(page.locator('.panel > rail-bars')).toHaveCount(14);
+    const spare = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(spare).toBe(0);
+
+    // Drag the train.
+    const land = page.locator('#panorama');
+    const train = (await land.locator('[axis=x] rail-handle').boundingBox())!;
+    const at = [train.x + train.width * 0.7, train.y + train.height * 0.4] as const;
+    await page.mouse.move(...at);
+    await page.mouse.down();
+    await page.mouse.move(at[0] + width * 0.3, at[1], { steps: 4 });
+    await page.mouse.up();
+    expect(await land.evaluate((el) => el.scrollLeft)).toBeGreaterThan(300);
+
+    // Put another theme on the page.
+    await page.locator('figure', { has: page.locator('.panel.neon') }).getByRole('button').click();
+    await expect(page.locator('body > rail-bars')).toHaveAttribute('theme', 'neon');
+
+    // Change a setting and read the code it gives.
+    await page.selectOption('#p-theme', 'bead');
+    await page.locator('#p-size').fill('20');
+    await expect(page.locator('#play-code')).toContainText("theme: 'bead'");
+    await expect(page.locator('#play-code')).toContainText('--rail-size: 20px');
+
+    await page.getByRole('tab', { name: 'Angular' }).click();
+    await expect(page.locator('#setup-code')).toContainText("from 'railcraft/angular'");
+    expect(problems).toEqual([]);
+  });
+}
