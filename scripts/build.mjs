@@ -1,0 +1,69 @@
+// Builds everything that goes to npm into dist/.
+import { execFile } from 'node:child_process';
+import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+import { browserslistToTargets, transform } from 'lightningcss';
+import { build } from 'vite';
+
+const run = promisify(execFile);
+const targets = browserslistToTargets(['chrome 111', 'safari 16.4', 'firefox 113']);
+const external = ['react', 'vue', 'solid-js', '@angular/core', './index.js'];
+
+await rm('dist', { recursive: true, force: true });
+await mkdir('dist/themes', { recursive: true });
+
+const onLog = (level, log, next) => {
+  // Rolldown does keep "use client" at the top of react.js. scripts/size.mjs checks that.
+  if (log.code !== 'MODULE_LEVEL_DIRECTIVE') next(level, log);
+};
+
+const bundle = (entry, format, name, minify) =>
+  build({
+    configFile: false,
+    publicDir: false,
+    logLevel: 'warn',
+    build: {
+      target: 'es2022',
+      outDir: 'dist',
+      emptyOutDir: false,
+      minify,
+      lib: { entry: `src/${entry}.ts`, formats: [format], name: 'RailCraft', fileName: () => name },
+      rolldownOptions: { onLog, external: format === 'es' ? external : [] },
+    },
+  });
+
+const minifyCss = async (from, to) => {
+  const { code } = transform({
+    filename: from,
+    code: await readFile(from),
+    minify: true,
+    targets,
+  });
+  await writeFile(to, code);
+  return code.toString();
+};
+
+const themes = (await readdir('src/themes')).filter((file) => file.endsWith('.css')).sort();
+
+await Promise.all([
+  ...['index', 'element', 'react', 'vue', 'svelte', 'solid'].map((entry) =>
+    bundle(entry, 'es', `${entry}.js`, true),
+  ),
+  bundle('global', 'iife', 'railcraft.global.js', true),
+  // Angular's own compiler writes the format that Angular apps expect from a library.
+  // The same run writes the type definitions of every entry.
+  run('npx', ['ngc', '-p', 'tsconfig.build.json']),
+  minifyCss('src/railcraft.css', 'dist/railcraft.css'),
+  Promise.all(themes.map((file) => minifyCss(`src/themes/${file}`, `dist/themes/${file}`))).then(
+    (all) => writeFile('dist/themes/all.css', all.join('')),
+  ),
+]);
+
+for (const file of await readdir('dist/.ngc')) {
+  if (file.endsWith('.d.ts') || file === 'angular.js') {
+    await rename(`dist/.ngc/${file}`, `dist/${file}`);
+  }
+}
+await rm('dist/.ngc', { recursive: true });
+
+console.log(`Built dist/ with ${themes.length} extra themes.`);

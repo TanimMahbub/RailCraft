@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>RailCraft core test page</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 sans-serif; }
+    .area { width: 300px; height: 300px; overflow: auto; }
+    .tall { height: 1500px; width: 100px; background: linear-gradient(#cde, #edc); }
+    .wide { width: 1500px; }
+  </style>
+  <div id="stage"></div>
+  <script type="module">
+    import { railcraft } from '../../src/index.ts';
+    import '../../src/railcraft.css';
+    window.railcraft = railcraft;
+    window.ready = true;
+  </script>
+</html>

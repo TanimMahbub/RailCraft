@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist/.ngc",
+    "declaration": true,
+    "stripInternal": true,
+    "removeComments": false,
+    "types": []
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial",
+    "strictInjectionParameters": true
+  },
+  "include": [],
+  "files": ["src/index.ts", "src/element.ts", "src/react.ts", "src/vue.ts", "src/svelte.ts", "src/solid.ts", "src/angular.ts"]
+}
