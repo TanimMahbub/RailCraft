@@ -9,6 +9,11 @@ import { panels } from './panels.ts';
 
 export const SITE = 'https://railcraft.tanimmahbub.com';
 
+/** Who made it, and since when. The year is the one in LICENSE. */
+const author = { name: 'Tanim Mahbub', url: 'https://tanimmahbub.com/' };
+const year = 2026;
+const byline = `<a href="${author.url}" rel="author">${author.name}</a>`;
+
 /** The guides. Each has its own folder, and its own picture in public/og. */
 export const guides = {
   react: 'React',
@@ -46,13 +51,14 @@ const guideLinks = (here = '') =>
 const end = (slug: string) => `<footer class="night">
       <div class="end">
         <h2>End of the line</h2>
-        <p>RailCraft is free under the MIT licence.</p>
+        <p>Created by ${byline}. Free under the MIT licence.</p>
         <div class="actions">
           <a class="btn red" href="https://github.com/TanimMahbub/RailCraft">${icon('github')}Get the code</a>
         </div>
         <nav aria-label="Guides">${guideLinks(slug)}</nav>
       </div>
       <div class="town" id="town"></div>
+      <p class="copyright">© ${year} ${byline}</p>
       <a class="btn red to-top" id="to-top" href="#top" aria-label="Back to the top" title="Back to the top">${icon('up')}</a>
     </footer>`;
 
@@ -102,7 +108,9 @@ function head(html: string, slug: string) {
     codeRepository: 'https://github.com/TanimMahbub/RailCraft',
     programmingLanguage: 'TypeScript',
     license: 'https://opensource.org/license/mit',
-    author: { '@type': 'Person', name: 'Tanim Mahbub', url: 'https://github.com/TanimMahbub' },
+    author: { '@type': 'Person', ...author, sameAs: 'https://github.com/TanimMahbub' },
+    copyrightHolder: { '@type': 'Person', ...author },
+    copyrightYear: year,
   };
   const facts = slug
     ? {
@@ -114,6 +122,8 @@ function head(html: string, slug: string) {
       }
     : { '@graph': [{ '@type': 'WebSite', name: 'RailCraft', url }, code] };
   return `<link rel="canonical" href="${url}" />
+    <meta name="author" content="${author.name}" />
+    <link rel="author" href="${author.url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RailCraft" />
     <meta property="og:url" content="${url}" />
@@ -143,6 +153,8 @@ const oembed = (slug: string) => {
     provider_name: 'RailCraft',
     provider_url: `${SITE}/`,
     title,
+    author_name: author.name,
+    author_url: author.url,
     width: 600,
     height: 315,
     thumbnail_url: `${SITE}/og/${slug || 'home'}.jpg`,

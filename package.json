@@ -25,7 +25,10 @@
     "no-dependencies"
   ],
   "license": "MIT",
-  "author": "Tanim Mahbub",
+  "author": {
+    "name": "Tanim Mahbub",
+    "url": "https://tanimmahbub.com/"
+  },
   "homepage": "https://railcraft.tanimmahbub.com/",
   "repository": {
     "type": "git",
