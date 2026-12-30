@@ -2,6 +2,8 @@
 
 Beautiful custom scrollbars for any website. 14 themes, about 2.7 KB of JavaScript, no dependencies.
 
+Created by [Tanim Mahbub](https://tanimmahbub.com/).
+
 [![Fourteen scrollbars side by side: a train on its track, frosted glass, a neon tube, a zipper, a ruler and more](https://railcraft.tanimmahbub.com/themes.jpg)](https://railcraft.tanimmahbub.com/)
 
 **[See the themes and try the playground](https://railcraft.tanimmahbub.com/)**
@@ -234,4 +236,6 @@ npm run format       # one code style for every file
 To [malihu custom scrollbar](https://github.com/malihu/malihu-custom-scrollbar-plugin) by Manos Malihutsakis, for the
 idea that scrollbars can be beautiful, and to [OverlayScrollbars](https://github.com/KingSora/OverlayScrollbars).
 
-MIT licence.
+## Copyright
+
+© 2026 [Tanim Mahbub](https://tanimmahbub.com/). Free under the [MIT licence](https://github.com/TanimMahbub/RailCraft/blob/main/LICENSE).

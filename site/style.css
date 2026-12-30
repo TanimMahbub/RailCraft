@@ -1683,12 +1683,34 @@ footer {
   justify-content: center;
 }
 
+.end p {
+  text-wrap: balance;
+}
+
 .end .actions {
   margin: 12px 0 20px;
 }
 
 .town svg {
   height: clamp(150px, 16vw, 240px);
+}
+
+/* The ground under the town */
+.copyright {
+  position: relative;
+  margin-top: -1px;
+  padding: 7px var(--side) 26px;
+  background: #04151c;
+  text-align: center;
+}
+
+footer p a {
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+footer p a:hover {
+  color: var(--ring);
 }
 
 @media (max-width: 1000px) {

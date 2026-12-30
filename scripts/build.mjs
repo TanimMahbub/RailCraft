@@ -36,6 +36,11 @@ const bundle = (entry, format, name, minify) =>
     },
   });
 
+// People load this one file straight from a CDN, so it says who made it. The other files are left without it,
+// because it would end up in every app that uses them.
+const { author, license } = JSON.parse(await readFile('package.json', 'utf8'));
+const notice = `/*! RailCraft | Copyright (c) 2026 ${author.name} | ${author.url} | ${license} */`;
+
 const minifyCss = async (from, to) => {
   const { code } = transform({
     filename: from,
@@ -60,6 +65,9 @@ await Promise.all([
     writeFile('dist/themes/all.css', all.join('')),
   ),
 ]);
+
+const script = await readFile('dist/railcraft.global.js', 'utf8');
+await writeFile('dist/railcraft.global.js', `${notice}\n${script}`);
 
 for (const file of await readdir('dist/.ngc')) {
   if (file.endsWith('.d.ts') || file === 'angular.js') {

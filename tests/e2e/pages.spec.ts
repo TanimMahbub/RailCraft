@@ -33,6 +33,13 @@ for (const slug of slugs) {
     expect(await meta('twitter:card')).toBe('summary_large_image');
     JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
 
+    // Who made it, with a link, on every page.
+    expect(await meta('author')).toBe('Tanim Mahbub');
+    await expect(page.locator('.copyright')).toHaveText('© 2026 Tanim Mahbub');
+    const names = page.locator('footer').getByRole('link', { name: 'Tanim Mahbub' });
+    await expect(names).toHaveCount(2);
+    for (const name of await names.all()) await expect(name).toHaveAttribute('href', 'https://tanimmahbub.com/');
+
     const picture = (await meta('og:image'))!;
     expect(picture).toMatch(`${site}/og/`);
     const file = await request.get(picture.replace(site, local));
